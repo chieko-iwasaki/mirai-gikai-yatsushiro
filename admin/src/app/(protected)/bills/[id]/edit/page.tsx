@@ -1,6 +1,11 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BillVotesManager } from "@/features/bill-votes/client/components/bill-votes-manager";
+import {
+  getBillVoteByBillId,
+  getCurrentRosterPoliticians,
+} from "@/features/bill-votes/server/loaders/get-bill-vote-by-bill-id";
 import { BillEditForm } from "@/features/bills-edit/client/components/bill-edit-form";
 import { BillTagsForm } from "@/features/bills-edit/client/components/bill-tags-form";
 import { getBillById } from "@/features/bills-edit/server/loaders/get-bill-by-id";
@@ -28,6 +33,8 @@ export default async function BillEditPage({ params }: BillEditPageProps) {
     selectedTagIds,
     councilSessions,
     committees,
+    existingVote,
+    roster,
   ] = await Promise.all([
     getBillById(id),
     getStancesByBillId(id),
@@ -36,6 +43,8 @@ export default async function BillEditPage({ params }: BillEditPageProps) {
     getBillTagIds(id),
     loadCouncilSessions(),
     loadCommittees(),
+    getBillVoteByBillId(id),
+    getCurrentRosterPoliticians(),
   ]);
 
   if (!bill) {
@@ -70,6 +79,13 @@ export default async function BillEditPage({ params }: BillEditPageProps) {
           billStatus={bill.status}
           factions={factions}
           stances={stances}
+        />
+        <BillVotesManager
+          billId={bill.id}
+          defaultBillNumber={bill.bill_number}
+          defaultTargetTitle={bill.name}
+          existingVote={existingVote}
+          roster={roster}
         />
         <BillTagsForm
           billId={bill.id}

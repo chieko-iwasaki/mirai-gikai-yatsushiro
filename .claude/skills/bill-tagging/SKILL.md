@@ -59,9 +59,9 @@ bills_tags       … 議案×タグの中間テーブル（PK: bill_id + tag_id�
 
 ## タグ設計（例）
 
-`featured_priority` 付きタグの例。ID は環境ごとに違うので **必ずDBから引く**（下記ワークフロー参照）。
+`featured_priority` 付きタグは自治体ごとに数個に絞る運用を推奨する。ID は環境ごとに違うので **必ずDBから引く**（下記ワークフロー参照）。
 
-`featured_priority` の昇順が **トップページ「タグ別議案一覧」の表示順** になる（`findFeaturedTags()` が `order by featured_priority asc`）。市民に身近なテーマを上に置くため、現状は以下の順。
+`featured_priority` の昇順が **トップページ「タグ別議案一覧」の表示順** になる（`findFeaturedTags()` が `order by featured_priority asc`）。市民に身近なテーマを上に置くため、以下の順を例とする（実際のラベル・順序は自治体ごとに決める）。
 
 | priority | label | 対象（description） |
 |---|---|---|
@@ -78,7 +78,7 @@ bills_tags       … 議案×タグの中間テーブル（PK: bill_id + tag_id�
 
 ### 分類のあたり（キーワード目安）
 
-議案タグは上記のような少数の大分類に集約する。
+語彙は一般質問カテゴリ分類（`general-questions` スキルがあればそのカテゴリ）が参考になる。ただし議案タグは上記のような少数のタグに集約する。
 
 | タグ | 拾う内容の例 |
 |---|---|
@@ -93,7 +93,7 @@ bills_tags       … 議案×タグの中間テーブル（PK: bill_id + tag_id�
 
 ## ワークフロー
 
-DB接続の規約は `db-access` スキルに従う。**本番URL・キーは `.env.production` から読む**（`db-access` スキルにハードコードされたURLは古い場合がある）。
+DB接続の規約は `db-access` スキルに従う。**本番URL・キーは `.env.production` から読む**（`db-access` スキルにハードコードされたURLは古い場合がある。必ず自分の環境の `.env.production` の値を使う）。
 
 ### Step 0: 認証ヘッダを設定ファイルに（キーをargvに出さない）
 
@@ -123,8 +123,10 @@ curl -s --config "$CURL_AUTH" "$SUPABASE_URL/rest/v1/tags?select=id,label,featur
 ### Step 2: 対象議案を内容ごと取得
 
 ```bash
-curl -s --config "$CURL_AUTH" "$SUPABASE_URL/rest/v1/bills?select=id,name,is_featured,bill_contents(title,summary)&council_session_id=eq.<SESSION_ID>&publish_status=eq.published&order=created_at.asc"
+curl -s --config "$CURL_AUTH" "$SUPABASE_URL/rest/v1/bills?select=id,name,is_featured,bill_contents(title,summary)&council_session_id=eq.<SESSION_ID>&publish_status=eq.published&source=eq.meeting&order=created_at.asc"
 ```
+
+> `source=eq.meeting` で議案だけに絞る。`source = 'topic'` の行はトピックスのAIインタビュー受け皿で議案ではない（docs/20261021_1800_全体共通ルールmaster-workflow.md）。
 
 ### Step 3: 分類してユーザーにレビュー提示（必須）
 

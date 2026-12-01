@@ -4,8 +4,8 @@ import { useState } from "react";
 import type { BillWithContent } from "../../../shared/types";
 import { BillCard } from "./bill-card";
 import {
-  type ArticleCategoryOption,
   BillCategoryFilter,
+  type ArticleCategoryOption,
 } from "./bill-category-filter";
 
 interface BillListProps {

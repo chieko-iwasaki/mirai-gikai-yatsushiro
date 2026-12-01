@@ -109,25 +109,22 @@ export const politicians: PoliticianInsert[] = [
   {
     name: "市議 太郎",
     name_kana: "しぎ たろう",
-    terms_count: 3,
-    committee_names: ["総務委員会（サンプル）"],
-    website_url: "https://example.com/politicians/taro",
-    bio: "架空のサンプル議員です。",
+    election_count: 3,
+    standing_committee: "総務委員会（サンプル）",
+    homepage: "https://example.com/politicians/taro",
   },
   {
     name: "議会 花子",
     name_kana: "ぎかい はなこ",
-    terms_count: 1,
-    committee_names: ["福祉保健委員会（サンプル）"],
-    website_url: "https://example.com/politicians/hanako",
-    bio: "架空のサンプル議員です。",
+    election_count: 1,
+    standing_committee: "福祉保健委員会（サンプル）",
+    homepage: "https://example.com/politicians/hanako",
   },
   {
     name: "条例 次郎",
     name_kana: "じょうれい じろう",
-    terms_count: 2,
-    committee_names: ["建設環境委員会（サンプル）"],
-    bio: "架空のサンプル議員です。",
+    election_count: 2,
+    standing_committee: "建設環境委員会（サンプル）",
   },
 ];
 

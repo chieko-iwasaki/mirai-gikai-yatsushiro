@@ -31,7 +31,7 @@ export interface InterviewPromptInput {
   currentStage: "chat" | "summary" | "summary_complete";
   askedQuestionIds: Set<string>;
   remainingMinutes?: number | null;
-  /** 聞き役AIの口調（未指定の場合はサイト設定の口調を使用） */
+  /** 聞き役AIの口調（未指定時は siteConfig.interviewTone） */
   tone?: InterviewToneConfig;
 }
 

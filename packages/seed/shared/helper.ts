@@ -37,6 +37,13 @@ export async function clearAllData(supabase: AdminClient) {
 
   console.log("🧹 Clearing existing data...");
 
+  // 議員への参照を持つ履歴テーブル（id が bigint のため個別に削除）
+  await supabase.from("office_terms").delete().gt("id", 0);
+  await supabase
+    .from("politician_speech_highlights")
+    .delete()
+    .neq("id", "00000000-0000-0000-0000-000000000000");
+
   for (const table of TABLES_TO_CLEAR) {
     await supabase
       .from(table)

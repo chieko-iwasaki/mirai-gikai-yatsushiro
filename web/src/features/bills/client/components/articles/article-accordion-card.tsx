@@ -1,13 +1,16 @@
 "use client";
 
+import { getRelatedLinks } from "@mirai-gikai/shared/bills/related-links";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import type { BillArticle, TopicSourceRef } from "../../../shared/types";
 import { getCategoryLabel } from "../../../shared/utils/article-category";
 import { buildSessionPath } from "../../../shared/utils/build-session-path";
 import { getStatusBadgeClass } from "../../../shared/utils/get-status-badge-class";
+import { TopicVoicesSection } from "./topic-voices-section";
 
 interface ArticleAccordionCardProps {
   article: BillArticle;
@@ -15,6 +18,7 @@ interface ArticleAccordionCardProps {
 
 export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const relatedLinks = getRelatedLinks(article);
 
   return (
     <div
@@ -22,34 +26,30 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
       className="w-full rounded-lg border border-mirai-border bg-white overflow-hidden"
     >
       {/* ヘッダー（常に表示） */}
-      <div className="p-4 sm:p-6 flex items-start justify-between gap-3">
-        <div className="flex-1 min-w-0">
+      <div className="p-4 sm:p-6 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3">
+        <div className="min-w-0">
           {/* カテゴリバッジ */}
-          <div className="mb-2">
-            <span className="inline-flex items-center rounded-full bg-brand-light px-3 py-1 text-xs font-medium text-brand">
-              {getCategoryLabel(article.category)}
-            </span>
-            <span className="text-xs text-mirai-text-secondary ml-2">
-              議決日: {formatDate(article.decision_date)}
-            </span>
-            <span className="text-xs text-mirai-text-secondary ml-2">
-              | サイト公開日:{" "}
+          <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <div className="inline-flex items-center">
+              <NewPostBadge
+                contentType="bill_articles"
+                contentId={article.id}
+              />
+              <span className="inline-flex items-center rounded-full bg-brand-light px-3 py-1 text-xs font-medium text-brand">
+                {getCategoryLabel(article.category)}
+              </span>
+            </div>
+            {article.decision_date && (
+              <span className="text-xs text-mirai-text-secondary">
+                議決日: {formatDate(article.decision_date)}
+              </span>
+            )}
+            <span className="text-xs text-mirai-text-secondary">
+              {article.decision_date && "| "}サイト公開日:{" "}
               {article.published_date
                 ? formatDate(article.published_date)
                 : "未設定"}
             </span>
-          </div>
-
-          {/* ステータス + タイトル */}
-          <div className="flex items-start gap-2 mb-3">
-            <span
-              className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold text-white flex-shrink-0 ${getStatusBadgeClass(article.status_class || article.status_label)}`}
-            >
-              {article.status_label}
-            </span>
-            <h3 className="text-base sm:text-lg font-bold text-mirai-text leading-snug break-words">
-              {article.title}
-            </h3>
           </div>
         </div>
 
@@ -58,7 +58,7 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
           type="button"
           variant="ghost"
           onClick={() => setIsOpen(!isOpen)}
-          className="flex-shrink-0 flex flex-col items-center gap-1 h-auto p-1.5 hover:bg-transparent hover:opacity-70"
+          className="col-start-2 row-start-1 sm:row-span-2 flex-shrink-0 flex flex-col items-center gap-1 h-auto p-1.5 hover:bg-transparent hover:opacity-70"
         >
           {isOpen ? (
             <ChevronUp className="size-5 text-brand" />
@@ -71,6 +71,18 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
             ポイント
           </span>
         </Button>
+
+        {/* ステータス + タイトル */}
+        <div className="col-span-2 sm:col-span-1 sm:col-start-1 flex flex-col items-start gap-2 mb-3 sm:flex-row">
+          <span
+            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold text-white flex-shrink-0 ${getStatusBadgeClass(article.status_class || article.status_label)}`}
+          >
+            {article.status_label}
+          </span>
+          <h3 className="w-full min-w-0 text-base sm:text-lg font-bold text-mirai-text leading-snug break-words">
+            {article.title}
+          </h3>
+        </div>
       </div>
 
       {/* 要約（フルサイズ） */}
@@ -79,7 +91,7 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
         article.summary_line_3) && (
         <div className="px-4 sm:px-6 pb-4 border-t border-gray-200">
           <p className="text-xs font-bold text-gray-700 mb-2">
-            📢 この取り組みを3行でいうと？
+            📢 この取り組みの３つの要点は？
           </p>
           <div className="bg-gradient-to-r from-brand-light to-blue-50 border-l-4 border-brand rounded p-3 space-y-1">
             {article.summary_line_1 && (
@@ -196,20 +208,26 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
           )}
 
           {/* 正確な根拠と関連リンク */}
-          {article.link_url && (
+          {relatedLinks.length > 0 && (
             <div className="border-l-4 border-green-400 bg-green-50 rounded p-3">
               <p className="text-xs font-bold text-green-700 mb-2">
                 🔗 正確な根拠と関連リンク
               </p>
-              <a
-                href={article.link_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm font-medium text-green-600 hover:underline"
-              >
-                {article.link_label || "詳しく見る"}
-                <span>→</span>
-              </a>
+              <ul className="space-y-2">
+                {relatedLinks.map((link, index) => (
+                  <li key={`${link.url}-${index}`}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-green-600 hover:underline"
+                    >
+                      {link.label || "詳しく見る"}
+                      <span>→</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
@@ -229,7 +247,9 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
                       href={buildSessionPath(ref)}
                       className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline"
                     >
-                      {ref.session_label}
+                      {ref.meeting_title || ref.meeting_type}
+                      {"・"}
+                      {ref.date ? formatDate(ref.date) : ref.session_label}
                       {ref.bill_number ? ` ${ref.bill_number}` : ""}
                       <span>→</span>
                     </Link>
@@ -240,7 +260,12 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
                     )}
                     {ref.detail_bill_id && (
                       <Link
-                        href={`/committees/bill-pickups/${ref.detail_bill_id}`}
+                        href={{
+                          pathname: `/committees/bill-pickups/${ref.detail_bill_id}`,
+                          query: ref.detail_topic_id
+                            ? { topic: ref.detail_topic_id }
+                            : undefined,
+                        }}
                         className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
                       >
                         {ref.bill_number ?? "議案"}の詳細ページを見る →
@@ -271,6 +296,12 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
           </div>
         </div>
       )}
+
+      {/* 管理者が採用したAIインタビューの「生の声」 */}
+      <TopicVoicesSection
+        articleId={article.id}
+        voices={article.voices ?? []}
+      />
 
       {/* AI インタビューボタン（公開中のインタビューがある場合のみ表示） */}
       {article.interview_bill_id && (

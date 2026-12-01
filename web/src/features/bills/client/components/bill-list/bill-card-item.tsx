@@ -1,8 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
 import {
   AlertCircle,
   ChevronDown,
@@ -13,6 +10,9 @@ import {
   Sparkles,
   ThumbsUp,
 } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -21,7 +21,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { siteConfig } from "@/config/site.config";
+import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
 import {
@@ -30,6 +30,7 @@ import {
 } from "../../../shared/utils/parse-bill-content-entries";
 import { BillStatusBadge } from "./bill-status-badge";
 import { BillTag } from "./bill-tag";
+import { siteConfig } from "@/config/site.config";
 
 interface BillCardProps {
   bill: BillWithContent;
@@ -104,6 +105,7 @@ export function BillCard({ bill, onOpenAiModal }: BillCardProps) {
       <CardHeader className="space-y-3 p-5 pb-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
+            <NewPostBadge contentType="bills" contentId={bill.id} />
             <BillStatusBadge status={bill.status} className="w-fit" />
             {bill.tags.map((tag) => (
               <BillTag key={tag.id} tag={tag} />
@@ -197,7 +199,7 @@ export function BillCard({ bill, onOpenAiModal }: BillCardProps) {
               <h3 className="mb-2 font-bold">議論で出た意見</h3>
               <div className="grid gap-3 sm:grid-cols-2">
                 {supportingArguments.length > 0 && (
-                  <div className="space-y-2 rounded-md border                   border-trend-up/20 bg-trend-up-bg/40 p-3">
+                  <div className="space-y-2 rounded-md border border-trend-up/20 bg-trend-up-bg/40 p-3">
                     <h4 className="flex items-center gap-1.5 font-bold text-trend-up">
                       <ThumbsUp aria-hidden="true" className="size-4" />
                       期待・推進の声
@@ -206,7 +208,7 @@ export function BillCard({ bill, onOpenAiModal }: BillCardProps) {
                   </div>
                 )}
                 {cautiousArguments.length > 0 && (
-                  <div className="space-y-2 rounded-md border                   border-trend-down/20 bg-trend-down-bg/40 p-3">
+                  <div className="space-y-2 rounded-md border border-trend-down/20 bg-trend-down-bg/40 p-3">
                     <h4 className="flex items-center gap-1.5 font-bold text-trend-down">
                       <AlertCircle aria-hidden="true" className="size-4" />
                       慎重・懸念の声

@@ -1,3 +1,4 @@
+import type { RelatedLink } from "@mirai-gikai/shared/bills/related-links";
 import type { Database, Json } from "@mirai-gikai/supabase";
 
 // Database types
@@ -31,18 +32,31 @@ export type TopicSourceRef = {
   bill_name: string | null;
   evidence_quote: string | null;
   detail_bill_id?: string | null;
+  detail_topic_id?: string | null;
 };
 
 export type BillArticle = Omit<
   Database["public"]["Tables"]["bill_articles"]["Row"],
-  "source_refs"
+  "source_refs" | "interview_bill_id" | "related_links"
 > & {
+  related_links?: RelatedLink[] | null;
   published_date: string | null;
   source_refs?: TopicSourceRef[] | null;
   /** 記事タイトルと同名の公開済み議案の bills.id */
   related_bill_id?: string | null;
   /** 記事と同名の議案に公開中のAIインタビューがある場合、その bills.id */
   interview_bill_id?: string | null;
+  /** 管理者が「生の声」に採用したAIインタビュー回答（本人・管理者とも公開済み） */
+  voices?: TopicVoice[];
+};
+
+// トピックス記事に掲載するAIインタビューの「生の声」
+export type TopicVoice = {
+  reportId: string;
+  municipalityConnectionLabel: string | null;
+  stance: string | null;
+  roleLabel: string | null;
+  summary: string;
 };
 export type BillArticleInsert =
   Database["public"]["Tables"]["bill_articles"]["Insert"];
@@ -55,7 +69,7 @@ export type StanceTypeEnum = Database["public"]["Enums"]["stance_type_enum"];
 export type ArticleCategoryEnum =
   Database["public"]["Enums"]["article_category_enum"];
 
-// mirai_stances テーブルは現行スキーマに存在しないが、
+// mirai_stances テーブルは地方議会DB上には存在しないが、
 // stance-styles.ts と関連テストが参照するためローカル型として定義する
 export type MiraiStance = {
   id: string;

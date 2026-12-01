@@ -3,7 +3,9 @@
 import { ArrowLeft, CalendarDays, Link2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { PhotoBackground } from "@/components/layouts/photo-background";
 import { Button } from "@/components/ui/button";
+import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import type { BillPickupItem } from "../../shared/utils/build-bill-pickup-items";
 import {
   filterBillPickupItems,
@@ -14,6 +16,7 @@ import {
 type Props = {
   items: BillPickupItem[];
   detailMode?: boolean;
+  detailTitle?: string;
 };
 
 function formatDate(date: string): string {
@@ -48,6 +51,48 @@ function getCategoryTagClass(category: string): string {
   }
 }
 
+function getStatusLabel(status: string | null): string {
+  switch (status) {
+    case "preparing":
+      return "議案上程前";
+    case "submitted":
+      return "上程済み";
+    case "in_committee":
+      return "委員会審査中";
+    case "plenary_session":
+      return "本会議採決中";
+    case "approved":
+      return "可決";
+    case "rejected":
+      return "否決";
+    case "adopted":
+      return "採択";
+    case "partially_adopted":
+      return "趣旨採択";
+    case "reported":
+      return "専決処分報告";
+    default:
+      return "";
+  }
+}
+
+function getStatusBadgeClass(status: string | null): string {
+  switch (status) {
+    case "approved":
+    case "adopted":
+    case "reported":
+      return "bg-primary text-white";
+    case "rejected":
+      return "bg-gray-700 text-white";
+    case "submitted":
+    case "in_committee":
+    case "plenary_session":
+      return "bg-primary/20 text-primary-accent";
+    default:
+      return "hidden";
+  }
+}
+
 function getSessionHref(
   meetingType: string,
   meetingId: number,
@@ -57,7 +102,11 @@ function getSessionHref(
   return `/committees/${meetingPath}/${meetingId}/${sessionId}`;
 }
 
-export function BillPickupsView({ items, detailMode = false }: Props) {
+export function BillPickupsView({
+  items,
+  detailMode = false,
+  detailTitle,
+}: Props) {
   const [activeCategory, setActiveCategory] = useState("すべて");
   const categories = [
     "子育て・教育",
@@ -77,7 +126,8 @@ export function BillPickupsView({ items, detailMode = false }: Props) {
         {detailMode ? "議案一覧へ戻る" : "本会議・委員会一覧へ戻る"}
       </Link>
 
-      <header className="rounded-2xl bg-gradient-to-br from-mirai-gradient-start to-mirai-gradient-end px-6 py-6">
+      <header className="relative isolate overflow-hidden rounded-2xl px-6 py-6">
+        <PhotoBackground tone="pink" />
         <p className="text-xs font-medium text-primary-accent">ピックアップ</p>
         <h1 className="mt-2 text-xl font-bold text-mirai-text sm:text-2xl">
           {detailMode ? "議案詳細" : "議案一覧"}
@@ -143,9 +193,26 @@ export function BillPickupsView({ items, detailMode = false }: Props) {
                   >
                     <div className="p-6">
                       <div className="flex flex-wrap items-center gap-2">
+                        <NewPostBadge
+                          contentType="bills"
+                          contentId={item.billId}
+                          relatedPublications={item.relatedTopicArticleIds.map(
+                            (id) => ({
+                              contentType: "bill_articles",
+                              contentId: id,
+                            })
+                          )}
+                        />
                         <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary-accent">
                           {item.kind}
                         </span>
+                        {item.status && getStatusLabel(item.status) && (
+                          <span
+                            className={`rounded-full px-3 py-1 text-xs font-bold ${getStatusBadgeClass(item.status)}`}
+                          >
+                            {getStatusLabel(item.status)}
+                          </span>
+                        )}
                         {formatBillPickupNumber(
                           firstReference.billNumber,
                           firstReference.date
@@ -159,16 +226,20 @@ export function BillPickupsView({ items, detailMode = false }: Props) {
                         )}
                       </div>
                       <h2 className="mt-2 text-xl font-bold leading-snug text-mirai-text group-hover:text-primary-accent">
-                        {getBillPickupHeading(
-                          firstReference.billName,
-                          item.description,
-                          item.relatedTopicTitles
-                        )}
+                        {detailMode && detailTitle
+                          ? detailTitle
+                          : getBillPickupHeading(
+                              firstReference.billName,
+                              item.description,
+                              item.relatedTopicTitles,
+                              item.title
+                            )}
                       </h2>
                       {getBillPickupHeading(
                         firstReference.billName,
                         item.description,
-                        item.relatedTopicTitles
+                        item.relatedTopicTitles,
+                        item.title
                       ) !== firstReference.billName && (
                         <p className="mt-1 text-xs text-mirai-text-muted">
                           正式名称：{firstReference.billName}
@@ -186,10 +257,37 @@ export function BillPickupsView({ items, detailMode = false }: Props) {
                           ))}
                         </div>
                       )}
-                      {item.description && (
-                        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-mirai-text-secondary">
-                          {item.description}
+                      {item.description ? (
+                        <p className="mt-3 text-sm leading-relaxed text-mirai-text-secondary">
+                          <span className="line-clamp-3">
+                            {item.description}
+                          </span>
+                          {!detailMode && (
+                            <>
+                              {" "}
+                              <Link
+                                href={`/committees/bill-pickups/${item.billId}`}
+                                className="inline-flex items-center gap-0.5 text-sm font-semibold text-primary-accent hover:underline"
+                              >
+                                詳細を見る
+                                <Link2
+                                  aria-hidden="true"
+                                  className="size-3.5"
+                                />
+                              </Link>
+                            </>
+                          )}
                         </p>
+                      ) : (
+                        !detailMode && (
+                          <Link
+                            href={`/committees/bill-pickups/${item.billId}`}
+                            className="mt-3 inline-flex items-center gap-0.5 text-sm font-semibold text-primary-accent hover:underline"
+                          >
+                            詳細を見る
+                            <Link2 aria-hidden="true" className="size-3.5" />
+                          </Link>
+                        )
                       )}
                       {item.updatedAt && (
                         <p className="mt-3 text-xs text-mirai-text-muted">
@@ -199,15 +297,6 @@ export function BillPickupsView({ items, detailMode = false }: Props) {
                       <p className="mt-3 text-xs text-mirai-text-muted">
                         関連する議事録 {item.references.length}件
                       </p>
-                      {!detailMode && (
-                        <Link
-                          href={`/committees/bill-pickups/${item.billId}`}
-                          className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary-accent"
-                        >
-                          詳細ページを見る
-                          <Link2 aria-hidden="true" className="size-3.5" />
-                        </Link>
-                      )}
                     </div>
 
                     <ul className="space-y-2 border-t border-mirai-border px-6 py-4">

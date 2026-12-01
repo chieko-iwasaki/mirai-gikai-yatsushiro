@@ -183,7 +183,7 @@ export function CouncilSessionItem({ session }: CouncilSessionItemProps) {
               type="url"
               value={editCouncilUrl}
               onChange={(e) => setEditCouncilUrl(e.target.value)}
-              placeholder={`議会URL（${siteConfig.councilBaseUrl || "https://..."}）`}
+              placeholder={`議会URL（${siteConfig.councilBaseUrl || "https://"}...）`}
               disabled={isSubmitting}
             />
           </div>

@@ -8,6 +8,7 @@ import {
   buildNicknameDialogText,
   buildPersonaLabel,
   buildSpeakingStyle,
+  localizeTone,
   resolveInterviewTone,
 } from "./interview-tone";
 
@@ -15,10 +16,14 @@ const oita = INTERVIEW_TONE_PRESETS.oita;
 const standard = INTERVIEW_TONE_PRESETS.standard;
 
 describe("resolveInterviewTone", () => {
-  it("未指定・未知の値は標準語プリセットになる", () => {
-    expect(resolveInterviewTone(undefined)).toBe(standard);
-    expect(resolveInterviewTone("unknown")).toBe(standard);
-    expect(resolveInterviewTone("constructor")).toBe(standard);
+  it("未指定・未知の値は既定（大分弁）プリセットになる", () => {
+    expect(resolveInterviewTone(undefined)).toBe(oita);
+    expect(resolveInterviewTone("unknown")).toBe(oita);
+    expect(resolveInterviewTone("constructor")).toBe(oita);
+  });
+
+  it("standard を指定すると標準語プリセットになる", () => {
+    expect(resolveInterviewTone("standard")).toBe(standard);
   });
 
   it("oita を指定すると大分弁プリセットになる", () => {
@@ -61,8 +66,16 @@ describe("プロンプト文言の組み立て", () => {
 
 describe("画面文言の組み立て", () => {
   it("匿名ニックネームを説明文に埋め込む", () => {
-    expect(buildNicknameDialogText(oita)).toContain("「大分市民さん」");
-    expect(buildNicknameDialogText(standard)).toContain("「市民さん」");
+    const localize = (tone: typeof oita) =>
+      localizeTone(tone, {
+        resident: "大分市民",
+        councilName: "大分市議会",
+        cityName: "大分市",
+      });
+    expect(buildNicknameDialogText(localize(oita))).toContain("「大分市民さん」");
+    expect(buildNicknameDialogText(localize(standard))).toContain(
+      "「大分市民さん」"
+    );
   });
 
   it("議案名が無い場合は「この取り組み」になる", () => {

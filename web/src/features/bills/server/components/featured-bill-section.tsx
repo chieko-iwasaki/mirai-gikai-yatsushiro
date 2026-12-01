@@ -1,6 +1,6 @@
-import { siteConfig } from "@/config/site.config";
 import type { BillWithContent } from "../../shared/types";
 import { BillCard } from "../../client/components/bill-list/bill-card";
+import { siteConfig } from "@/config/site.config";
 
 interface FeaturedBillSectionProps {
   bills: BillWithContent[];

@@ -1,5 +1,6 @@
 import {
   type InterviewToneConfig,
+  localizeTone,
   resolveInterviewTone,
 } from "./interview-tone";
 
@@ -36,8 +37,19 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
   const cityName = pick(env.cityName, "○○市");
   const councilName = pick(env.councilName, `${cityName}議会`);
   const siteName = pick(env.siteName, `みらいぎかいっち＠${cityName}`);
-  const interviewTone: InterviewToneConfig = resolveInterviewTone(
-    env.interviewTone
+  // 「大分市」→「大分市民」、「○○町」→「○○町民」、「○○県」→「○○県民」
+  const residentLabel = `${cityName}民`;
+  // 「○○市」→「市長」、「○○町」→「町長」、「○○村」→「村長」、「○○県」→「知事」
+  const mayorLabel = cityName.endsWith("県")
+    ? "知事"
+    : cityName.endsWith("町")
+      ? "町長"
+      : cityName.endsWith("村")
+        ? "村長"
+        : "市長";
+  const interviewTone: InterviewToneConfig = localizeTone(
+    resolveInterviewTone(env.interviewTone),
+    { resident: residentLabel, councilName, cityName }
   );
 
   return {
@@ -48,15 +60,16 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
     ),
     cityName,
     councilName,
-    /** 住民の呼称（AIプロンプト等で使用）例: 市民 / 町民 / 県民 */
-    residentLabel: "市民",
+    /** 住民の呼称（AIプロンプト等で使用）例: 大分市民 / ○○町民 / ○○県民 */
+    residentLabel,
+    /** 首長の役職名 例: 市長 / 町長 / 村長 / 知事 */
+    mayorLabel,
     /**
      * 会期スケジュール（DBの定例会に加えて、トップの開会ステータスに使用）
      * 例: { name: "令和8年第4回", start_date: "2026-11-30", end_date: "2026-12-14" }
      */
     councilSchedule: [] as CouncilScheduleItem[],
-    catchphrase:
-      interviewTone.catchphrase ?? `${councilName}、いま何してる？`,
+    catchphrase: interviewTone.catchphrase,
     subCatchphrase: "むずかしい議会をわかりやすく。",
     keywords: [
       "みらいぎかいっち",
@@ -87,7 +100,9 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
       report: "",
       aboutNote: "",
       /** AGPL-3.0: 公開サイトのソースコード（フォーク先のリポジトリURLに変更する）。フッターにリンク表示 */
-      sourceCode: "https://github.com/shiosasa/mirai-gikai-template",
+      github: "https://github.com/shiosasa/mirai-gikai-template",
+      /** 地域ポータルサイトのURL（空の場合は非表示） */
+      localPortal: "",
       /** 運営元（チームみらい）の紹介・寄附ページ。showTeamMiraiSection が true のときのみ使用 */
       teamAbout: "https://team-mir.ai/about",
       donation: "https://team-mir.ai/support/donation",

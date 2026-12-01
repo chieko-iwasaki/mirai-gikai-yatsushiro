@@ -3,19 +3,29 @@
  * アプリケーション全体で使用する環境変数を一元管理
  */
 
-if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+import { resolveWebUrl } from "./utils/resolve-web-url";
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+if (!supabaseUrl) {
   throw new Error("環境変数 NEXT_PUBLIC_SUPABASE_URL が設定されていません");
 }
-if (!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+if (!supabaseAnonKey) {
   throw new Error(
     "環境変数 NEXT_PUBLIC_SUPABASE_ANON_KEY が設定されていません"
   );
 }
 
 export const env = {
-  webUrl: process.env.NEXT_PUBLIC_WEB_URL || "http://localhost:3000",
-  supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
-  supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  webUrl: resolveWebUrl(
+    process.env.NEXT_PUBLIC_WEB_URL,
+    process.env.VERCEL === "1",
+    process.env.NEXT_PUBLIC_PRODUCTION_WEB_URL
+  ),
+  supabaseUrl,
+  supabaseAnonKey,
   revalidateSecret: process.env.REVALIDATE_SECRET,
   langfuse: {
     publicKey: process.env.LANGFUSE_PUBLIC_KEY,

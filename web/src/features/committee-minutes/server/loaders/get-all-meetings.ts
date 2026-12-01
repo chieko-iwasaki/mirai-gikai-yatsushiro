@@ -5,7 +5,7 @@ import {
 } from "../repositories/meeting-repository";
 
 export async function getAllMeetingsAndCommittees() {
-  // すべての会議データ（本会議も委員会も）を meetings テーブルから一括取得する
+  // すべての会議データ（本会議も委員会も）を、新しい meetings テーブルから一括取得する
   const meetings = await findAllMeetings();
 
   const meetingsByType = buildMeetingArchives(meetings);

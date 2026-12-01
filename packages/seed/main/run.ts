@@ -63,9 +63,8 @@ async function seedDatabase() {
           politicians.map((politician, index) => ({
             ...politician,
             seat_number: index + 1,
-            is_published: true,
-            data_verified_at: new Date().toISOString(),
-            faction_id: insertedFactions[index % insertedFactions.length].id,
+            is_current: true,
+            faction: insertedFactions[index % insertedFactions.length].name,
           }))
         )
         .select("id")

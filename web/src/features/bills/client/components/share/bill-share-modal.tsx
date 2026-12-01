@@ -9,6 +9,7 @@ import {
   shareOnThreads,
   shareOnTwitter,
 } from "@/features/bills/client/utils/share-handlers";
+import { siteConfig } from "@/config/site.config";
 
 interface BillShareModalProps {
   isOpen: boolean;
@@ -103,7 +104,7 @@ export function BillShareModal({
         {/* シェアセクション */}
         <div className="flex flex-col items-center gap-4 w-full">
           <p className="text-base font-bold text-gray-800 text-center">
-            シェアして議会の議論をオープンに
+            シェアして{siteConfig.councilName}の議論をオープンに
           </p>
 
           {/* SNSアイコン */}

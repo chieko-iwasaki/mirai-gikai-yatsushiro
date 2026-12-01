@@ -6,6 +6,7 @@ import { groupBillsByTag } from "../../shared/utils/group-bills-by-tag";
 import type { BillWithContent } from "../../shared/types";
 import { FeaturedBillSection } from "./featured-bill-section";
 import { BillsByTagSection } from "./bills-by-tag-section";
+import { siteConfig } from "@/config/site.config";
 
 interface SessionBillsPageProps {
   session: CouncilSession;
@@ -70,7 +71,7 @@ export function SessionBillsPage({ session, bills }: SessionBillsPageProps) {
         </section>
       )}
 
-      {/* 議会リンク */}
+      {/* 議会公式サイトへのリンク */}
       {session.council_url && (
         <div className="flex items-center gap-1 text-[13px] font-medium text-mirai-text">
           {startDate.getFullYear()}年{session.name}に上程された全ての議案は
@@ -80,7 +81,7 @@ export function SessionBillsPage({ session, bills }: SessionBillsPageProps) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1"
           >
-            議会情報へ
+            {siteConfig.councilName}情報へ
             <ExternalLink className="h-3 w-3" />
           </a>
         </div>

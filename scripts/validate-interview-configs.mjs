@@ -90,7 +90,9 @@ for (const file of files) {
     // 上の個別チェックで検出済みのはずだが念のため全体も見る
   }
   if (/県民/.test(JSON.stringify(data))) {
-    console.warn(`${prefix} ⚠ 「県民」が含まれている（市民向けの自治体では「市民」が正）`);
+    console.warn(
+      `${prefix} ⚠ 「県民」が含まれている（市町村版なら「市民」「町民」が正）`
+    );
     warnings++;
   }
 

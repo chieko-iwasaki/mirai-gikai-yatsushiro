@@ -1,5 +1,5 @@
-import { siteConfig } from "@/config/site.config";
 import { getCategoryLabel } from "@/features/bills/shared/utils/article-category";
+import { siteConfig } from "@/config/site.config";
 
 export type BillPickupMeetingInput = {
   id: number;
@@ -32,10 +32,13 @@ export type BillPickupReference = {
 
 export type BillPickupItem = {
   billId: string;
+  title: string | null;
   description: string | null;
   kind: BillPickupKind;
   updatedAt: string | null;
+  status: string | null;
   categories: string[];
+  relatedTopicArticleIds: string[];
   relatedTopicTitles: string[];
   references: BillPickupReference[];
 };
@@ -49,6 +52,7 @@ type PickupArticleReference = {
 };
 
 type PickupArticleCategory = {
+  id: string;
   title: string;
   category: string | null;
   source_refs?: PickupArticleReference[] | null;
@@ -79,10 +83,13 @@ export function buildBillPickupItems(
         if (!item) {
           item = {
             billId: bill.billId,
+            title: null,
             description: bill.description?.trim() || null,
             kind: getBillPickupKind(bill.number, bill.name),
             updatedAt: null,
+            status: null,
             categories: [],
+            relatedTopicArticleIds: [],
             relatedTopicTitles: [],
             references: [],
           };
@@ -116,6 +123,16 @@ export function buildBillPickupItems(
   return Array.from(items.values());
 }
 
+export function addBillPickupTitles(
+  items: BillPickupItem[],
+  titleByBillId: Map<string, string>
+): BillPickupItem[] {
+  return items.map((item) => ({
+    ...item,
+    title: titleByBillId.get(item.billId)?.trim() || null,
+  }));
+}
+
 export function addBillPickupUpdatedAt(
   items: BillPickupItem[],
   updatedAtByBillId: Map<string, string>
@@ -123,6 +140,31 @@ export function addBillPickupUpdatedAt(
   return items.map((item) => ({
     ...item,
     updatedAt: updatedAtByBillId.get(item.billId) ?? null,
+  }));
+}
+
+/**
+ * 更新日の新しい順に並べる（更新日が無いものは末尾、同日時は元の順を維持）
+ */
+export function sortBillPickupItemsByUpdatedAt(
+  items: BillPickupItem[]
+): BillPickupItem[] {
+  const toTime = (value: string | null) => {
+    const time = value ? Date.parse(value) : Number.NaN;
+    return Number.isNaN(time) ? Number.NEGATIVE_INFINITY : time;
+  };
+  return [...items].sort((a, b) => toTime(b.updatedAt) - toTime(a.updatedAt));
+}
+
+export function addBillPickupStatuses(
+  items: BillPickupItem[],
+  statusByBillId: Map<string, string | null>
+): BillPickupItem[] {
+  return items.map((item) => ({
+    ...item,
+    status: statusByBillId.has(item.billId)
+      ? (statusByBillId.get(item.billId) ?? null)
+      : null,
   }));
 }
 
@@ -155,9 +197,32 @@ export function addBillPickupCategories(
             .filter((category) => BILL_PICKUP_CATEGORIES.has(category))
         ),
       ],
+      relatedTopicArticleIds: [
+        ...new Set(relatedArticles.map((article) => article.id)),
+      ],
       relatedTopicTitles: [
         ...new Set(relatedArticles.map((article) => article.title)),
       ],
+    };
+  });
+}
+
+/**
+ * 議案に紐づくタグ（bills_tags）のラベルをカテゴリとして追加する。
+ * トピックス記事が無い議案でもカテゴリバッジを表示できるようにするための補完経路。
+ */
+export function addBillPickupTagCategories(
+  items: BillPickupItem[],
+  tagLabelsByBillId: Map<string, string[]>
+): BillPickupItem[] {
+  return items.map((item) => {
+    const tagCategories = (tagLabelsByBillId.get(item.billId) ?? []).filter(
+      (label) => BILL_PICKUP_CATEGORIES.has(label)
+    );
+    if (tagCategories.length === 0) return item;
+    return {
+      ...item,
+      categories: [...new Set([...item.categories, ...tagCategories])],
     };
   });
 }
@@ -175,8 +240,12 @@ export function getBillPickupKind(
 export function getBillPickupHeading(
   billName: string,
   description: string | null,
-  relatedTopicTitles: string[] = []
+  relatedTopicTitles: string[] = [],
+  simpleTitle: string | null = null
 ): string {
+  const title = simpleTitle?.trim();
+  if (title) return title;
+
   if (!billName.includes("一般会計予算")) return billName;
 
   const fiscalYear = billName.match(/令和\d+年度/)?.[0];
@@ -192,7 +261,7 @@ export function getBillPickupHeading(
     .find((program) => program);
   if (relatedProgram) return `${fiscalYear}予算（${relatedProgram}）`;
 
-  if (description?.includes("市全体")) {
+  if (/[市町村県]全体/.test(description ?? "")) {
     return `${siteConfig.cityName}全体の${fiscalYear}予算`;
   }
 

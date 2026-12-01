@@ -28,8 +28,8 @@ export type InterviewToneConfig = {
   nicknameDialogText: string;
   /** 議案カードの「市民の声」見出し */
   citizenVoiceHeading: string;
-  /** トップページのキャッチコピー（null の場合は siteConfig.catchphrase） */
-  catchphrase: string | null;
+  /** トップページのキャッチコピー（{councilName} は議会名に置換） */
+  catchphrase: string;
   /** トップページの議案セクション見出し */
   homeAgendaHeading: string;
   /** ニックネーム入力ダイアログのタイトル */
@@ -55,13 +55,13 @@ const STANDARD_TONE: InterviewToneConfig = {
   softQuestionExamples: ["どんなきっかけがありましたか？", "どう感じましたか？"],
   greetingExample:
     "来てくださってありがとうございます！「{billTitle}」について、気軽にあなたの本音を聞かせてください。",
-  anonymousNickname: "市民さん",
+  anonymousNickname: "{resident}さん",
   nicknamePlaceholder: "例: みらい子（未入力でもOK）",
   consentPlaceholder: "例：まちが好き",
   nicknameDialogText:
     "AI聞き役がお呼びする名前を入力してください。匿名でも大丈夫です。未入力のときは「{anonymousNickname}」とお呼びします。",
   citizenVoiceHeading: "市民の声",
-  catchphrase: null,
+  catchphrase: "{councilName}、いま何してる？",
   homeAgendaHeading: "議会で話し合われていること",
   nicknameDialogTitle: "ニックネームを教えてください",
   nicknamePrivacyNote:
@@ -89,13 +89,13 @@ const OITA_TONE: InterviewToneConfig = {
   softQuestionExamples: ["どんなきっかけがあったん？", "どう感じたん？"],
   greetingExample:
     "あ、来てくれてありがとう！『{billTitle}』について、ざっくばらんにあなたの本音を教えてほしいっちゃ。",
-  anonymousNickname: "大分市民さん",
+  anonymousNickname: "{resident}さん",
   nicknamePlaceholder: "例: おおいた太郎、みらい子（未入力でもOK）",
   consentPlaceholder: "例：おおいた好き",
   nicknameDialogText:
     "大分弁AI聞き役がお呼びする名前を入力してな。匿名でもいいんよ。未入力のときは「{anonymousNickname}」ってお呼びするけんな。",
   citizenVoiceHeading: "市民の声（大分弁のリアルな声）",
-  catchphrase: "おおいたん市議会、いま何しよん？",
+  catchphrase: "{councilName}、いま何しよん？",
   homeAgendaHeading: "議会で話し合われよんこと",
   nicknameDialogTitle: "ニックネームを教えてな",
   nicknamePrivacyNote: "本名や住所、電話番号なんかの個人情報は書かんでな。",
@@ -113,13 +113,43 @@ export const INTERVIEW_TONE_PRESETS: Record<
   oita: OITA_TONE,
 };
 
+/** 未指定のときの口調（大分県内の自治体向けに大分弁を既定とする） */
+const DEFAULT_TONE = OITA_TONE;
+
 export function resolveInterviewTone(
   id: string | undefined | null
 ): InterviewToneConfig {
   if (id && Object.prototype.hasOwnProperty.call(INTERVIEW_TONE_PRESETS, id)) {
     return INTERVIEW_TONE_PRESETS[id as InterviewToneId];
   }
-  return STANDARD_TONE;
+  return DEFAULT_TONE;
+}
+
+export type ToneMunicipality = {
+  /** 住民の呼称 例: 大分市民 / ○○町民 */
+  resident: string;
+  councilName: string;
+  cityName: string;
+};
+
+/** 口調の文言に含まれる {resident} {councilName} {cityName} を自治体の値に置換する */
+export function localizeTone(
+  tone: InterviewToneConfig,
+  municipality: ToneMunicipality
+): InterviewToneConfig {
+  const replace = (text: string) =>
+    text
+      .replaceAll("{resident}", municipality.resident)
+      .replaceAll("{councilName}", municipality.councilName)
+      .replaceAll("{cityName}", municipality.cityName);
+  return {
+    ...tone,
+    anonymousNickname: replace(tone.anonymousNickname),
+    nicknameDialogText: replace(tone.nicknameDialogText),
+    catchphrase: replace(tone.catchphrase),
+    homeAgendaHeading: replace(tone.homeAgendaHeading),
+    chatWelcomeMessage: replace(tone.chatWelcomeMessage),
+  };
 }
 
 function quoteList(items: readonly string[]): string {

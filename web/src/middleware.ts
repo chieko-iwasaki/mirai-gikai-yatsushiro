@@ -1,10 +1,10 @@
 import { type NextRequest, NextResponse } from "next/server";
 import {
   DIFFICULTY_COOKIE_NAME,
-  DIFFICULTY_COOKIE_OPTIONS,
   type DifficultyLevelEnum,
   VALID_DIFFICULTY_LEVELS,
 } from "./features/bill-difficulty/shared/types";
+import { parseDifficultyLevel } from "./features/bill-difficulty/shared/utils/parse-difficulty-level";
 import {
   createUnauthorizedResponse,
   getBasicAuthConfig,
@@ -13,9 +13,12 @@ import {
 } from "./lib/basic-auth";
 
 export function middleware(request: NextRequest) {
-  // /dev routes: 本番では404、開発ではauthスキップ
+  // /dev routes: 本番では404、開発およびVercelプレビューでは許可
   if (request.nextUrl.pathname.startsWith("/dev")) {
-    if (process.env.NODE_ENV !== "development") {
+    const isDevOrPreview =
+      process.env.NODE_ENV === "development" ||
+      process.env.VERCEL_ENV === "preview";
+    if (!isDevOrPreview) {
       return NextResponse.redirect(new URL("/not-found", request.url));
     }
     return NextResponse.next();
@@ -57,24 +60,14 @@ export function isValidDifficultyLevel(
 }
 
 /**
- * URLパラメータからdifficultyを取得し、Cookieにセット
+ * 現在のページの難易度だけをServer Componentsへ渡す。
+ * ブラウザに残っている旧Cookieは使わず、URL指定がなければnormal。
  */
 function _handleDifficultyCookie(request: NextRequest): NextResponse {
   const { searchParams } = new URL(request.url);
-  const difficulty = searchParams.get("difficulty");
-
-  const response = NextResponse.next();
-
-  // 有効なdifficulty値の場合、Cookieにセット
-  if (isValidDifficultyLevel(difficulty)) {
-    response.cookies.set(
-      DIFFICULTY_COOKIE_NAME,
-      difficulty,
-      DIFFICULTY_COOKIE_OPTIONS
-    );
-  }
-
-  return response;
+  const difficulty = parseDifficultyLevel(searchParams.get("difficulty"));
+  request.cookies.set(DIFFICULTY_COOKIE_NAME, difficulty);
+  return NextResponse.next({ request: { headers: request.headers } });
 }
 
 export function isHtmlAcceptHeader(accept: string): boolean {

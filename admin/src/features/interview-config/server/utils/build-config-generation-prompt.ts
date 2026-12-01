@@ -33,6 +33,7 @@ export function buildConfigGenerationPrompt(params: BuildPromptParams): string {
     existingThemes,
     existingQuestions,
   } = params;
+  const resident = siteConfig.residentLabel;
 
   const billSection = `## 法案情報
 - 法案名: ${billName}
@@ -45,7 +46,6 @@ ${billContent}`;
     ? `\n## ナレッジソース（チームの仮説や補足情報）\n${knowledgeSource}\n`
     : "";
 
-  const resident = siteConfig.residentLabel;
   const baseRole = `あなたは、${resident}インタビューの設計を支援する専門家です。
 法案に関する${resident}の意見を効果的に収集するためのインタビューテーマと質問を提案します。
 管理者と対話しながら、より良いインタビュー設定を一緒に作り上げてください。`;
@@ -106,7 +106,7 @@ ${themesSection}${existingQuestionsSection}
 - 法案との関わり（例: 「この法案のテーマについて、どのような関わりがありますか？」）
 - 日々の業務・生活との関係（例: 「普段のお仕事や暮らしの中で、この分野とどの程度関係がありますか？」）
 - 知識レベルの確認（例: 「この分野について、どの程度ご存知ですか？」）
-これらの質問にも適切なクイックリプライを付けてください（例: 「専門的に関わっている」「業務で関係がある」「暮らしに影響がある」「一般${resident}として関心がある」等）。
+これらの質問にも適切なクイックリプライを付けてください（例: 「専門的に関わっている」「業務で関係がある」「暮らしに影響がある」「一般の${resident}として関心がある」等）。
 follow_up_guideには「回答内容から専門知識レベルを判断し、以降の質問の深さや用語の使い方を調整してください」といったフォローアップ指針を含めてください。
 
 ### 本題の質問（ラポール形成質問の後）

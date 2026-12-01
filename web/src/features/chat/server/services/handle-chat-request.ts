@@ -2,12 +2,13 @@ import { openai } from "@ai-sdk/openai";
 import type { Database } from "@mirai-gikai/supabase";
 import {
   convertToModelMessages,
+  type LanguageModel,
   streamText,
   tool,
-  type LanguageModel,
   type UIMessage,
 } from "ai";
 import { z } from "zod";
+import { siteConfig } from "@/config/site.config";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import type { BillWithContent } from "@/features/bills/shared/types";
 import {
@@ -23,15 +24,28 @@ import {
   createPromptProvider,
   type PromptProvider,
 } from "@/lib/prompt";
-import { AI_MODELS } from "@/lib/ai/models";
+import { getDefaultPrompt } from "@/lib/prompt/default-prompts";
+import { resolveChatModel } from "../utils/resolve-chat-model";
 import { getUsageCostUsd, recordChatUsage } from "./cost-tracker";
+
+export type BudgetChatContext = {
+  departmentName: string;
+  direction?: string | null;
+  totalBudget?: number | null;
+  themes?: Array<{
+    title: string;
+    aiSummary?: string | null;
+    initiatives?: Array<{ title: string; description?: string | null }>;
+  }>;
+};
 
 export type ChatMessageMetadata = {
   billContext?: BillWithContent;
   hasInterviewConfig?: boolean;
   pageContext?: {
-    type: "home" | "bill";
+    type: "home" | "bill" | "budget";
     bills?: Array<{ id: string; name: string; summary?: string }>;
+    budget?: BudgetChatContext;
   };
   difficultyLevel: DifficultyLevelEnum;
   sessionId: string;
@@ -85,9 +99,7 @@ export async function handleChatRequest({
     promptProvider
   );
   // Model configuration
-  const model = deps?.model ?? AI_MODELS.gpt4o;
-  const modelName =
-    typeof model === "string" ? model : (model.modelId ?? "unknown");
+  const { model, modelName } = resolveChatModel(deps?.model);
 
   // Determine if interview suggestion should be enabled
   const shouldSuggestInterview = await determineShouldSuggestInterview(
@@ -185,6 +197,11 @@ async function buildPrompt(
   context: ChatMessageMetadata,
   promptProvider: PromptProvider
 ) {
+  // Budget チャットはインラインプロンプトを使用（Langfuse登録不要）
+  if (context.pageContext?.type === "budget") {
+    return buildBudgetPrompt(context);
+  }
+
   // Determine prompt name
   const promptName =
     context.pageContext?.type === "home"
@@ -202,17 +219,60 @@ async function buildPrompt(
           billContent: context.billContext?.bill_content?.content ?? "",
         };
 
-  // Fetch prompt from Langfuse
+  // Fetch prompt from Langfuse (with fallback to default built-in prompt)
   try {
     const promptResult = await promptProvider.getPrompt(promptName, variables);
     return { promptName, promptResult };
   } catch (error) {
-    console.error("Prompt fetch error:", error);
-    throw new ChatError(
-      ChatErrorCode.PROMPT_FETCH_FAILED,
-      error instanceof Error ? error.message : String(error)
+    console.warn(
+      `[Chat Prompt] Prompt fetch failed for "${promptName}", using built-in default:`,
+      error
     );
+    const fallbackResult = getDefaultPrompt(promptName, variables);
+    return { promptName, promptResult: fallbackResult };
   }
+}
+
+/**
+ * 予算概要チャット用のインラインプロンプトを生成
+ */
+function buildBudgetPrompt(context: ChatMessageMetadata) {
+  const budget = context.pageContext?.budget;
+  const promptName = "budget-chat-system";
+
+  const themesText =
+    budget?.themes
+      ?.map((t) => {
+        const initiatives = t.initiatives
+          ?.map(
+            (i) => `  - ${i.title}${i.description ? `：${i.description}` : ""}`
+          )
+          .join("\n");
+        return `【${t.title}】${t.aiSummary ? `\n${t.aiSummary}` : ""}${initiatives ? `\n施策:\n${initiatives}` : ""}`;
+      })
+      .join("\n\n") ?? "";
+
+  const content = `あなたは${siteConfig.cityName}の予算概要を${siteConfig.residentLabel}にわかりやすく説明するAIアシスタントです。
+
+## 対象局の情報
+- 局名: ${budget?.departmentName ?? ""}
+- 予算総額: ${budget?.totalBudget ? `${(budget.totalBudget / 10000).toFixed(0)}億円` : "不明"}
+- 今年度の方向性: ${budget?.direction ?? ""}
+
+## 重点テーマと施策
+${themesText}
+
+## 回答ガイドライン
+- ${siteConfig.residentLabel}目線でわかりやすく、具体的に説明してください
+- 専門用語は噛み砕いて説明してください
+- 「この施策は自分にどう関係するか」という視点を意識してください
+- 上記の情報に基づいて回答し、情報がない場合は正直にその旨を伝えてください
+- 予算額の比較や施策の背景など、${siteConfig.residentLabel}が気になりそうな点を補足してください`;
+
+  return {
+    promptName,
+    promptResult: { content, metadata: promptName },
+  };
 }
 
 /**

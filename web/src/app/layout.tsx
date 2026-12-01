@@ -5,6 +5,7 @@ import NextTopLoader from "nextjs-toploader";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site.config";
 import { env } from "@/lib/env";
+import { NewPostProvider } from "@/features/new-posts/client/components/new-post-provider";
 
 const notoSansJP = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
@@ -34,6 +35,7 @@ export const metadata: Metadata = {
     icon: siteConfig.assets.icon,
     apple: siteConfig.assets.icon,
   },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     title: siteConfig.siteName,
     description: siteConfig.siteDescription,
@@ -78,8 +80,8 @@ export default function RootLayout({
       <body
         className={`${notoSansJP.variable} ${lexendGiga.variable} font-sans antialiased bg-mirai-surface-light`}
       >
-        <NextTopLoader showSpinner={false} color="#2aa693" />
-        {children}
+        <NextTopLoader showSpinner={false} color={siteConfig.themeColor} />
+        <NewPostProvider>{children}</NewPostProvider>
       </body>
     </html>
   );

@@ -1,9 +1,10 @@
 import { CalendarDays, ChevronDown } from "lucide-react";
-import { formatJapaneseDate } from "@/features/committee-minutes/shared/utils/format-japanese-date";
-import { getAllMeetingsAndCommittees } from "@/features/committee-minutes/server/loaders/get-all-meetings";
-import { Container } from "@/components/layouts/container";
-import { siteConfig } from "@/config/site.config";
 import Link from "next/link";
+import { Container } from "@/components/layouts/container";
+import { getAllMeetingsAndCommittees } from "@/features/committee-minutes/server/loaders/get-all-meetings";
+import { formatJapaneseDate } from "@/features/committee-minutes/shared/utils/format-japanese-date";
+import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
+import { siteConfig } from "@/config/site.config";
 
 export const metadata = {
   title: `委員会 | ${siteConfig.siteName}`,
@@ -62,6 +63,10 @@ export default async function CommitteeDetailPage({
                     {formatJapaneseDate(session.date || committee.date)}
                   </div>
                   <h3 className="font-bold text-mirai-text">
+                    <NewPostBadge
+                      contentType="meeting_sessions"
+                      contentId={session.id}
+                    />
                     {session.session_title
                       ? `${committee.term}${session.session_title}`
                       : committee.title}
@@ -74,7 +79,7 @@ export default async function CommitteeDetailPage({
               {session.summary && (
                 <div>
                   <h4 className="text-sm font-semibold text-mirai-text mb-2">
-                    📋 要約
+                    📋 かんたんな要約
                   </h4>
                   <p className="text-sm text-mirai-text-secondary">
                     {session.summary}

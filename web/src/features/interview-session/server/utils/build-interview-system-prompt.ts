@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { InterviewToneConfig } from "@mirai-gikai/shared/config/interview-tone";
 import type { BillWithContent } from "@/features/bills/shared/types";
 import type { getInterviewConfig } from "@/features/interview-config/server/loaders/get-interview-config";
 import type { getInterviewQuestions } from "@/features/interview-config/server/loaders/get-interview-questions";
@@ -24,6 +25,7 @@ export function buildInterviewSystemPrompt({
   currentStage,
   askedQuestionIds,
   remainingMinutes,
+  tone,
 }: {
   bill: BillWithContent | null;
   interviewConfig: Awaited<ReturnType<typeof getInterviewConfig>>;
@@ -32,6 +34,7 @@ export function buildInterviewSystemPrompt({
   currentStage: "chat" | "summary" | "summary_complete";
   askedQuestionIds: Set<string>;
   remainingMinutes?: number | null;
+  tone?: InterviewToneConfig;
 }): string {
   // DBの設定からモードを取得
   const mode = interviewConfig?.mode ?? "loop";
@@ -45,6 +48,7 @@ export function buildInterviewSystemPrompt({
     currentStage,
     askedQuestionIds,
     remainingMinutes,
+    tone,
   });
 }
 

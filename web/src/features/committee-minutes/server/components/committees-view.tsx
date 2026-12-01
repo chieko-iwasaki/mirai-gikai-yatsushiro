@@ -1,8 +1,10 @@
 import "server-only";
 import { ChevronRight, Landmark } from "lucide-react";
 import Link from "next/link";
-import { siteConfig } from "@/config/site.config";
+import { PhotoBackground } from "@/components/layouts/photo-background";
+import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import type { MeetingArchive } from "../repositories/meeting-repository";
+import { siteConfig } from "@/config/site.config";
 
 type Props = {
   plenaryMeetings: MeetingArchive[];
@@ -38,7 +40,8 @@ export function CommitteesView({
 
   return (
     <div className="flex flex-col gap-10">
-      <header className="rounded-2xl bg-gradient-to-br from-mirai-gradient-start to-mirai-gradient-end px-6 py-6 flex flex-col gap-3">
+      <header className="relative isolate overflow-hidden rounded-2xl px-6 py-6 flex flex-col gap-3">
+        <PhotoBackground variant="contain" tone="pink" />
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-primary-accent bg-white/70 rounded-full px-3 py-1 w-fit">
           <Landmark className="w-3.5 h-3.5" />
           本会議・委員会アーカイブ
@@ -88,7 +91,15 @@ export function CommitteesView({
                     本会議
                   </span>
                 </div>
-                <div className="font-bold text-mirai-text text-lg">本会議</div>
+                <div className="font-bold text-mirai-text text-lg">
+                  <NewPostBadge
+                    contentType="meeting_sessions"
+                    contentId={plenaryMeetings.flatMap((meeting) =>
+                      meeting.sessions.map((session) => session.id)
+                    )}
+                  />
+                  本会議
+                </div>
                 <div className="mt-1 text-xs text-mirai-text-muted">
                   {plenaryMeetings.length}件の開催記録
                 </div>
@@ -109,6 +120,10 @@ export function CommitteesView({
                   </span>
                 </div>
                 <div className="font-bold text-mirai-text text-lg">
+                  <NewPostBadge
+                    contentType="meeting_sessions"
+                    contentId={meeting.sessions.map((session) => session.id)}
+                  />
                   {meeting.title}
                 </div>
                 <div className="mt-1 text-xs text-mirai-text-muted">

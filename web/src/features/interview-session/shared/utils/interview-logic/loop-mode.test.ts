@@ -29,6 +29,7 @@ const makeBill = (
   status_order: BILL_STATUS_ORDER.submitted,
   publish_status_order: 2,
   thumbnail_url: null,
+  source: "meeting",
   source_url: null,
   created_at: new Date().toISOString(),
   updated_at: new Date().toISOString(),
@@ -73,6 +74,29 @@ const baseParams: InterviewPromptInput = {
 };
 
 describe("buildLoopModeSystemPrompt", () => {
+  it("大分弁プリセットの口調がプロンプトに反映される", () => {
+    const result = buildLoopModeSystemPrompt({
+      ...baseParams,
+      tone: INTERVIEW_TONE_PRESETS.oita,
+    });
+
+    expect(result).toContain("大分弁の聞き役AI");
+    expect(result).toContain("なるほどな！");
+    expect(result).toContain("なんでそう思うん？");
+  });
+
+  it("標準語プリセットでは方言の表現が含まれない", () => {
+    const result = buildLoopModeSystemPrompt({
+      ...baseParams,
+      tone: INTERVIEW_TONE_PRESETS.standard,
+    });
+
+    expect(result).toContain("「聞き役AI」");
+    expect(result).not.toContain("大分");
+    expect(result).not.toContain("方言");
+    expect(result).toContain("なぜそう思うのですか？");
+  });
+
   it("法案情報がプロンプトに含まれる", () => {
     const result = buildLoopModeSystemPrompt(baseParams);
 
@@ -248,22 +272,6 @@ describe("buildLoopModeSystemPrompt", () => {
     });
 
     expect(result).toContain("完了済み");
-  });
-
-  it("口調プリセットに応じてペルソナが切り替わる", () => {
-    const oita = buildLoopModeSystemPrompt({
-      ...baseParams,
-      tone: INTERVIEW_TONE_PRESETS.oita,
-    });
-    expect(oita).toContain("大分弁の聞き役AI");
-    expect(oita).toContain("九州・大分弁");
-
-    const standard = buildLoopModeSystemPrompt({
-      ...baseParams,
-      tone: INTERVIEW_TONE_PRESETS.standard,
-    });
-    expect(standard).toContain("「聞き役AI」");
-    expect(standard).not.toContain("大分弁");
   });
 });
 
