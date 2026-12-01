@@ -20,6 +20,7 @@ import {
   homepageImageAccept,
   homepageImageLimit,
 } from "../../shared/utils/image-file";
+import { resolvePreviewUrl } from "../../shared/utils/resolve-preview-url";
 import { cn } from "@/lib/utils";
 
 const sections = [
@@ -28,10 +29,12 @@ const sections = [
 
 export function HomepageForm({
   initial,
+  webUrl = "",
   onSave,
   onUpload,
 }: {
   initial: HomepageRecord;
+  webUrl?: string;
   onSave: (
     content: HomepageContent,
     revision: number
@@ -350,7 +353,7 @@ export function HomepageForm({
                           <dd className="whitespace-pre-wrap break-words">
                             {field.kind === "image" ? (
                               <Image
-                                src={preview[key]}
+                                src={resolvePreviewUrl(preview[key], webUrl)}
                                 alt={`${field.label}プレビュー`}
                                 width={640}
                                 height={240}
