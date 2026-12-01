@@ -22,16 +22,17 @@ cd ../mirai-gikai-<branch-name> && pnpm install --frozen-lockfile
 
 - **目的**: 開発ブランチを常にクリーンに保ち、作業の分離と並列作業を容易にする
 
-### 大分市版「みらいぎかいっち」専用リポジトリ
-本リポジトリは大分市議会向けの市民情報サイト「みらいぎかいっち＠大分市」専用リポジトリです。
-福岡版等の他地域向けコードは含まれず、全ての機能・コンテンツは大分市仕様で実装します。
+### 自治体議会向けテンプレートリポジトリ
+本リポジトリは、特定の自治体に依存しない「みらいぎかいっち」型の市民向け議会情報サイトのテンプレートです。
+自治体名・サイト名・AI インタビューの口調などは `packages/shared/src/config/site-config.ts`（または `NEXT_PUBLIC_*` 環境変数）で切り替えます。
+特定の自治体名・地域固有の文言をコードに直書きせず、必ず `siteConfig` から取得すること。
 
 ### 実装完了後は即PR作成
 実装完了後は「コミットしますか？」等の確認を挟まず、コミット → push → PR作成まで一気に進めること。ユーザーへの確認は不要。
 
-**ベースブランチは大分版のブランチ（`oita-city/develop` 等）**。`fukuoka-pref/develop` や `kawasaki/develop` へのPRは出さないこと。
+**ベースブランチはリポジトリの既定ブランチ**とする（`gh repo view --json defaultBranchRef` で確認）。
 ```bash
-gh pr create --base oita-city/develop ...
+gh pr create --base <既定ブランチ> ...
 ```
 
 ### レビューはCodeRabbit

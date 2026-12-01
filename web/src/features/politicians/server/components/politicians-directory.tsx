@@ -13,8 +13,8 @@ export async function PoliticiansDirectory() {
 
   return (
     <main className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
-      <header className="mb-8 border-b border-oita-pink-accent pb-5">
-        <p className="text-sm font-semibold text-oita-pink">
+      <header className="mb-8       border-b border-brand-accent pb-5">
+        <p className="text-sm font-semibold text-brand">
           {siteConfig.councilName}
         </p>
         <h1 className="mt-2 text-2xl font-bold text-mirai-text">議員紹介</h1>
@@ -31,7 +31,7 @@ export async function PoliticiansDirectory() {
         <div className="space-y-10">
           {factionGroups.map((group) => (
             <section key={group.key} aria-label={group.displayName}>
-              <div className="mb-4 flex items-baseline gap-3 border-l-4 border-oita-pink pl-3">
+              <div className="mb-4 flex items-baseline gap-3 border-l-4 border-brand pl-3">
                 <h2 className="text-lg font-bold text-mirai-text">
                   {group.displayName}
                 </h2>
@@ -52,7 +52,7 @@ export async function PoliticiansDirectory() {
                             src={politician.image_url ?? undefined}
                             alt=""
                           />
-                          <AvatarFallback className="bg-oita-pink-light text-oita-pink">
+                          <AvatarFallback className="bg-brand-light text-brand">
                             {politician.name.slice(0, 1)}
                           </AvatarFallback>
                         </Avatar>

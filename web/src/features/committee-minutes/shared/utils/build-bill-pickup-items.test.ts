@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { siteConfig } from "@/config/site.config";
 import {
   addBillPickupCategories,
   addBillPickupUpdatedAt,
@@ -251,7 +252,7 @@ describe("buildBillPickupItems", () => {
         "令和8年度大分市一般会計予算",
         "来年度（令和8年度）の大分市全体の基本的な予算を定めるもの。"
       )
-    ).toBe("大分市全体の令和8年度予算");
+    ).toBe(`${siteConfig.cityName}全体の令和8年度予算`);
     expect(
       getBillPickupHeading("令和8年度大分市一般会計予算", "来年度の予算案。", [
         "【有害鳥獣捕獲事業】イノシシ被害から暮らしを守る！議会が予算増額と新技術導入を提言",

@@ -3,7 +3,10 @@
 import { useState } from "react";
 import type { BillWithContent } from "../../../shared/types";
 import { BillCard } from "./bill-card";
-import { BillCategoryFilter, type OitaCategory } from "./bill-category-filter";
+import {
+  type ArticleCategoryOption,
+  BillCategoryFilter,
+} from "./bill-category-filter";
 
 interface BillListProps {
   bills: BillWithContent[];
@@ -12,7 +15,7 @@ interface BillListProps {
 
 export function BillList({ bills, onOpenAiModal }: BillListProps) {
   const [selectedCategory, setSelectedCategory] =
-    useState<OitaCategory>("すべて");
+    useState<ArticleCategoryOption>("すべて");
 
   const filteredBills = bills.filter((bill) => {
     if (selectedCategory === "すべて") return true;

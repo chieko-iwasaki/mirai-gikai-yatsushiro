@@ -66,11 +66,11 @@ export async function PoliticianProfile({ id }: PoliticianProfileProps) {
         議員紹介へ戻る
       </Link>
 
-      <section className="mt-6 border-b border-oita-pink-accent pb-7">
+      <section className="mt-6 border-b border-brand-accent pb-7">
         <div className="flex items-center gap-5">
           <Avatar className="size-20 shrink-0">
             <AvatarImage src={politician.image_url ?? undefined} alt="" />
-            <AvatarFallback className="bg-oita-pink-light text-xl text-oita-pink">
+            <AvatarFallback className="bg-brand-light text-xl text-brand">
               {politician.name.slice(0, 1)}
             </AvatarFallback>
           </Avatar>

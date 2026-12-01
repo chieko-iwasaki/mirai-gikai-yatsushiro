@@ -1,6 +1,7 @@
 import "server-only";
 
 import { generateObject } from "ai";
+import { siteConfig } from "@/config/site.config";
 import {
   TOPIC_ANALYSIS_MAX_CONCURRENCY,
   TOPIC_ANALYSIS_MODEL,
@@ -58,7 +59,7 @@ async function generateSingleTopicReport(
   const result = await generateObject({
     model: TOPIC_ANALYSIS_MODEL,
     schema: topicReportSchema,
-    prompt: `あなたは県民意見の分析レポートを作成します。
+    prompt: `あなたは${siteConfig.residentLabel}意見の分析レポートを作成します。
 
 ## 法案
 ${billTitle}

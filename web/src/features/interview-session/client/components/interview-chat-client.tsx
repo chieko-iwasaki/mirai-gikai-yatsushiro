@@ -5,6 +5,8 @@ import {
   Conversation,
   ConversationContent,
 } from "@/components/ai-elements/conversation";
+import { buildChatWelcomeMessage } from "@mirai-gikai/shared/config/interview-tone";
+import { siteConfig } from "@/config/site.config";
 import { useInterviewChat } from "../hooks/use-interview-chat";
 import { useInterviewRating } from "../hooks/use-interview-rating";
 import { useInterviewTimer } from "../hooks/use-interview-timer";
@@ -170,12 +172,10 @@ export function InterviewChatClient({
             {messages.length === 0 && !object && (
               <div className="flex flex-col gap-4">
                 <p className="text-sm font-bold leading-[1.8] text-mirai-text">
-                  あ、来てくれてありがとう！
-                  {billTitle ? `「${billTitle}」` : "この取り組み"}
-                  について、ざっくばらんにあなたの本音を教えてほしいっちゃ。
+                  {buildChatWelcomeMessage(siteConfig.interviewTone, billTitle)}
                 </p>
                 <p className="text-sm text-gray-600">
-                  思ったことをそのまま話してくれたらいいけんな。
+                  {siteConfig.interviewTone.chatWelcomeNote}
                 </p>
               </div>
             )}

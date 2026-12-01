@@ -4,9 +4,6 @@ node_modules
 .DS_Store
 .vscode
 
-# sample files
-docs/fukuoka/sample/
-
 # env files
 .env
 .env.*

@@ -1,6 +1,7 @@
 import { CalendarDays } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/layouts/container";
+import { siteConfig } from "@/config/site.config";
 import { DifficultySelector } from "@/features/bill-difficulty/client/components/difficulty-selector";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { MinutesContent } from "@/features/committee-minutes/server/components/minutes-content";
@@ -12,7 +13,7 @@ import { getAllMeetingsAndCommittees } from "@/features/committee-minutes/server
 import { formatJapaneseDate } from "@/features/committee-minutes/shared/utils/format-japanese-date";
 
 export const metadata = {
-  title: "本会議詳細 | みらいぎかいっち＠大分",
+  title: `本会議詳細 | ${siteConfig.siteName}`,
 };
 
 interface PlenarySessionDetailPageProps {

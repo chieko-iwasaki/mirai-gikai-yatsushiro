@@ -21,7 +21,6 @@ import {
 } from "@/components/ai-elements/prompt-input";
 import { siteConfig } from "@/config/site.config";
 import type { BillWithContent } from "@/features/bills/shared/types";
-import type { BudgetChatContext } from "@/features/chat/server/services/handle-chat-request";
 import { useIsDesktop } from "@/hooks/use-is-desktop";
 import { useViewportHeight } from "@/hooks/use-viewport-height";
 import { SystemMessage } from "./system-message";
@@ -34,14 +33,13 @@ interface ChatWindowProps {
   isOpen: boolean;
   onClose: () => void;
   pageContext?: {
-    type: "home" | "bill" | "budget";
+    type: "home" | "bill";
     bills?: Array<{
       name: string;
       summary?: string;
       tags?: string[];
       isFeatured?: boolean;
     }>;
-    budget?: BudgetChatContext;
   };
   disableAutoFocus?: boolean;
   sessionId: string;
@@ -87,7 +85,8 @@ function ChatMessages({
         {/* 初期メッセージ */}
         <div className="flex flex-col gap-1">
           <p className="text-sm font-bold leading-[1.8] text-mirai-text">
-            県議会や議案について、気になることをAIに質問してください。
+            {siteConfig.councilName}
+            や議案について、気になることをAIに質問してください。
           </p>
           {billContext && (
             <p className="text-sm font-bold leading-[1.8] text-mirai-text">
@@ -102,7 +101,7 @@ function ChatMessages({
             ? [`この議案のポイントは？`, "この議案は私にどんな影響がある？"]
             : [
                 `${siteConfig.siteName}って何？`,
-                "県議会って何をするところ？",
+                `${siteConfig.councilName}って何をするところ？`,
                 "注目の議案について教えて",
               ]
           ).map((question) => {

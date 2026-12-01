@@ -6,12 +6,12 @@ import {
   type ArticleCategoryFilter,
 } from "../../../shared/utils/article-category";
 
-export const OITA_CATEGORIES = ARTICLE_CATEGORIES;
-export type OitaCategory = ArticleCategoryFilter;
+export const ARTICLE_CATEGORY_OPTIONS = ARTICLE_CATEGORIES;
+export type ArticleCategoryOption = ArticleCategoryFilter;
 
 interface BillCategoryFilterProps {
-  selectedCategory: OitaCategory;
-  onSelectCategory: (category: OitaCategory) => void;
+  selectedCategory: ArticleCategoryOption;
+  onSelectCategory: (category: ArticleCategoryOption) => void;
 }
 
 export function BillCategoryFilter({
@@ -30,8 +30,8 @@ export function BillCategoryFilter({
             onClick={() => onSelectCategory(category)}
             className={`rounded-full text-xs font-semibold transition-all ${
               isSelected
-                ? "bg-oita-pink text-white shadow-xs hover:bg-oita-pink/90"
-                : "bg-white text-mirai-text hover:bg-oita-pink-light border-mirai-border"
+                ? "bg-brand text-white shadow-xs hover:bg-brand/90"
+                : "bg-white text-mirai-text hover:bg-brand-light border-mirai-border"
             }`}
           >
             {category}

@@ -1,6 +1,6 @@
 import type { BillStatusEnum } from "../types";
 
-// ステップ番号マッピング（福岡県議会: 一院制）
+// ステップ番号マッピング（一院制）
 const STATUS_TO_STEP: Record<BillStatusEnum, number> = {
   preparing: 0,
   submitted: 1,
@@ -40,7 +40,7 @@ export function getStepState(
 }
 
 /**
- * ステップ一覧をそのまま返す（福岡県議会は一院制のため順序変更なし）
+ * ステップ一覧をそのまま返す（一院制のため順序変更なし）
  */
 export function getOrderedSteps(
   baseSteps: readonly { readonly label: string }[]

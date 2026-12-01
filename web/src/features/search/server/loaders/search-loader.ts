@@ -3,19 +3,15 @@ import { getPublishedArticles } from "@/features/bills/server/loaders/get-articl
 import type { ArticleCategoryFilter } from "@/features/bills/shared/utils/article-category";
 import type { SearchResults } from "../../shared/types/search-types";
 import { filterSearchTopics } from "../../shared/utils/search-category";
-import {
-  searchBills,
-  searchCommittees,
-} from "../repositories/search-repository";
+import { searchBills } from "../repositories/search-repository";
 
 export async function loadSearchResults(
   query: string,
   category: ArticleCategoryFilter = "すべて"
 ): Promise<SearchResults> {
-  const [bills, articles, committees] = await Promise.all([
+  const [bills, articles] = await Promise.all([
     category === "すべて" ? searchBills(query) : Promise.resolve([]),
     getPublishedArticles(),
-    category === "すべて" ? searchCommittees(query) : Promise.resolve([]),
   ]);
   const topics = filterSearchTopics(articles, query, category).map(
     (article) => ({
@@ -32,5 +28,5 @@ export async function loadSearchResults(
     })
   );
 
-  return { bills, topics, committees };
+  return { bills, topics };
 }
