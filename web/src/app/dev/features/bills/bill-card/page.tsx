@@ -3,7 +3,7 @@ import { ComponentShowcase } from "../../../_components/component-showcase";
 import { PreviewSection } from "../../../_components/preview-section";
 import { allBillStatuses, createMockBill } from "../../../_lib/mock-data";
 
-const SAMPLE_THUMBNAIL = "/img/sample-bill-thumbnail.webp";
+const SAMPLE_THUMBNAIL = "/img/placeholder-photo.png";
 
 export default function BillCardPreview() {
   const defaultBill = createMockBill({
