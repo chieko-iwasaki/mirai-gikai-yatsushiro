@@ -66,6 +66,13 @@ describe("homepage content", () => {
   ])("rejects malformed or unknown-keyed values", (input) => {
     expect(() => parseHomepageContent(input)).toThrow();
   });
+  it("画像欄を空にすると標準画像に戻す", () => {
+    const result = parseHomepageContent({
+      ...homepageDefaults,
+      heroImage: "",
+    });
+    expect(result.heroImage).toBe(homepageDefaults.heroImage);
+  });
   it("accepts empty object (old DB data) and fills defaults for missing fields", () => {
     const result = parseHomepageContent({});
     expect(result).toEqual(homepageDefaults);

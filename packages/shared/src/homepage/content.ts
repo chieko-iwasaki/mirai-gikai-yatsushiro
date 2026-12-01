@@ -437,6 +437,11 @@ export function parseHomepageContent(input: unknown): HomepageContent {
     if (typeof raw !== "string")
       throw new Error(`${field.label}は文字列で入力してください`);
     const value = raw.trim();
+    // 画像を空にした場合は、公開ページが壊れないよう標準画像に戻す
+    if (!value && field.kind === "image") {
+      content[key] = homepageDefaults[key];
+      continue;
+    }
     const limit =
       field.kind === "body"
         ? 5000
