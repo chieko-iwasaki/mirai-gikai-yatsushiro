@@ -1231,44 +1231,6 @@ export type Database = {
         }
         Relationships: []
       }
-      chats: {
-        Row: {
-          bill_id: string
-          created_at: string
-          id: string
-          message: string
-          role: Database["public"]["Enums"]["chat_role_enum"]
-          updated_at: string
-          user_id: string | null
-        }
-        Insert: {
-          bill_id: string
-          created_at?: string
-          id?: string
-          message: string
-          role: Database["public"]["Enums"]["chat_role_enum"]
-          updated_at?: string
-          user_id?: string | null
-        }
-        Update: {
-          bill_id?: string
-          created_at?: string
-          id?: string
-          message?: string
-          role?: Database["public"]["Enums"]["chat_role_enum"]
-          updated_at?: string
-          user_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "chats_bill_id_fkey"
-            columns: ["bill_id"]
-            isOneToOne: false
-            referencedRelation: "bills"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       committee_meeting_topics: {
         Row: {
           bill_id: string | null
@@ -2553,7 +2515,6 @@ export type Database = {
         | "adopted"
         | "partially_adopted"
         | "reported"
-      chat_role_enum: "user" | "system" | "assistant"
       difficulty_level_enum: "normal" | "hard"
       interview_config_status_enum: "public" | "closed"
       interview_mode_enum: "loop" | "bulk"
@@ -2713,7 +2674,6 @@ export const Constants = {
         "partially_adopted",
         "reported",
       ],
-      chat_role_enum: ["user", "system", "assistant"],
       difficulty_level_enum: ["normal", "hard"],
       interview_config_status_enum: ["public", "closed"],
       interview_mode_enum: ["loop", "bulk"],

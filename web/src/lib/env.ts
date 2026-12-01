@@ -3,13 +3,9 @@
  * アプリケーション全体で使用する環境変数を一元管理
  */
 
-const supabaseUrl =
-  process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  "https://ombopirqedzbhuqpsvkw.supabase.co";
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 
-const supabaseAnonKey =
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  "sb_publishable_wm5BWeEPVTdjr3JF5hg06A_2QwFiMkX";
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 if (!supabaseUrl) {
   throw new Error("環境変数 NEXT_PUBLIC_SUPABASE_URL が設定されていません");
@@ -48,6 +44,10 @@ export const env = {
   },
   chat: {
     dailyCostLimitUsd: chatDailyCostLimitUsd,
+  },
+  jimuJigyo: {
+    // 事務事業評価の評価書PDFの公開先（相対パスで保存されたPDFの前置URL）
+    pdfBaseUrl: process.env.JIMU_JIGYO_PDF_BASE_URL ?? "",
   },
 } as const;
 

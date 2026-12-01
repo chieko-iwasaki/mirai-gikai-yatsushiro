@@ -33,7 +33,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
 
       {/* カテゴリ表示 */}
       <div className="mb-4">
-        <span className="inline-flex items-center rounded-full bg-oita-pink-light px-3 py-1 text-xs font-medium text-oita-pink">
+        <span className="inline-flex items-center rounded-full bg-brand-light px-3 py-1 text-xs font-medium text-brand">
           {getCategoryLabel(article.category)}
         </span>
       </div>
@@ -66,19 +66,19 @@ export function ArticleCard({ article }: ArticleCardProps) {
           <ul className="space-y-1">
             {article.point_1 && (
               <li className="flex gap-2 text-sm text-mirai-text">
-                <span className="text-oita-pink font-bold">1.</span>
+                <span className="text-brand font-bold">1.</span>
                 <span>{article.point_1}</span>
               </li>
             )}
             {article.point_2 && (
               <li className="flex gap-2 text-sm text-mirai-text">
-                <span className="text-oita-pink font-bold">2.</span>
+                <span className="text-brand font-bold">2.</span>
                 <span>{article.point_2}</span>
               </li>
             )}
             {article.point_3 && (
               <li className="flex gap-2 text-sm text-mirai-text">
-                <span className="text-oita-pink font-bold">3.</span>
+                <span className="text-brand font-bold">3.</span>
                 <span>{article.point_3}</span>
               </li>
             )}
@@ -88,10 +88,10 @@ export function ArticleCard({ article }: ArticleCardProps) {
 
       {/* 市民の声 */}
       {(article.positive_voice || article.cautious_voice) && (
-        <div className="mb-4 space-y-3 bg-oita-pink-light rounded p-3">
+        <div className="mb-4 space-y-3 bg-brand-light rounded p-3">
           {article.positive_voice && (
             <div>
-              <p className="text-xs font-semibold text-oita-pink mb-1">
+              <p className="text-xs font-semibold text-brand mb-1">
                 ✨ 賛成の声
               </p>
               <p className="text-sm text-gray-700">
@@ -101,7 +101,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
           )}
           {article.cautious_voice && (
             <div>
-              <p className="text-xs font-semibold text-oita-pink mb-1">
+              <p className="text-xs font-semibold text-brand mb-1">
                 ⚠️ 慎重の声
               </p>
               <p className="text-sm text-gray-700">
@@ -121,7 +121,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm font-medium text-oita-pink hover:underline"
+                className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline"
               >
                 {link.label || "詳しく見る"}
                 <span>→</span>

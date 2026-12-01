@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { InterviewToneConfig } from "@mirai-gikai/shared/config/interview-tone";
 import type { BillWithContent } from "@/features/bills/shared/types";
 import type { getInterviewConfig } from "@/features/interview-config/server/loaders/get-interview-config";
 import type { getInterviewQuestions } from "@/features/interview-config/server/loaders/get-interview-questions";
@@ -16,6 +17,8 @@ export interface InterviewPromptParams {
   askedQuestionIds: Set<string>;
   /** 残り目安時間（分）。タイムマネジメント不要の場合はnull */
   remainingMinutes?: number | null;
+  /** 聞き役AIの口調（未指定時は siteConfig.interviewTone） */
+  tone?: InterviewToneConfig;
 }
 
 /**

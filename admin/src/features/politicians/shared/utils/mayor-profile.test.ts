@@ -12,7 +12,7 @@ const mayor: MayorProfileRecord = {
   name_kana: "かくにんようしちょう",
   birth_date: "昭和40年1月1日",
   image_url: "https://example.com/photo.jpg",
-  official_url: "https://www.city.oita.oita.jp/",
+  official_url: "https://www.example.com/",
   homepage: "https://www.adachishinya.com/",
   blog_url: "https://ameblo.jp/adachishinya/",
   sns_links: { x: "https://twitter.com/shinya8484" },

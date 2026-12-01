@@ -43,6 +43,19 @@ const makeBill = (
 });
 
 describe("buildSummarySystemPrompt", () => {
+  it("municipality_connection の説明に自治体名が使われる", () => {
+    const result = buildSummarySystemPrompt({
+      bill: makeBill(),
+      interviewConfig: null,
+      messages: [],
+      cityName: "○○町",
+    });
+
+    expect(result).toContain("municipality_connection（○○町とのつながり）");
+    expect(result).toContain("resident: 「○○町に住んでいる」");
+    expect(result).not.toContain("大分");
+  });
+
   it("正常なbill情報・テーマ・メッセージでプロンプトに全情報が含まれる", () => {
     const result = buildSummarySystemPrompt({
       bill: makeBill(),

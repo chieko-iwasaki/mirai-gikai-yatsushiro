@@ -14,7 +14,7 @@ function normalize(value: string): string {
 
 function budgetName(value: string): string | null {
   const name = normalize(value).replace(/[（(][^）)]+[）)]/g, "");
-  return /^令和\d+年度大分市一般会計予算$/.test(name) ? name : null;
+  return /^令和\d+年度.+一般会計予算$/.test(name) ? name : null;
 }
 
 function billNumber(value: string): string | null {

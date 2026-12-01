@@ -4,6 +4,7 @@ import { MessageSquareMore } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SpeechBubble } from "@/components/ui/speech-bubble";
+import { siteConfig } from "@/config/site.config";
 import { getInterviewChatLogLink } from "@/features/interview-config/shared/utils/interview-links";
 import { BackToBillButton } from "./back-to-bill-button";
 import { IntervieweeInfo } from "./interviewee-info";
@@ -61,7 +62,9 @@ export function ReportContent({
         {(municipalityConnection || roleTitle) && (
           <div className="flex flex-col items-center gap-1 text-sm font-bold text-gray-800">
             {municipalityConnectionLabel && (
-              <p>市とのつながり：{municipalityConnectionLabel}</p>
+              <p>
+                {siteConfig.cityName}とのつながり：{municipalityConnectionLabel}
+              </p>
             )}
             {roleTitle && <p>記事との関わり：{roleTitle}</p>}
           </div>

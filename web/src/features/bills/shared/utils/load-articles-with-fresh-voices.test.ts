@@ -4,7 +4,7 @@ import { loadArticlesWithFreshVoices } from "./load-articles-with-fresh-voices";
 
 const voice: TopicVoice = {
   reportId: "report-1",
-  municipalityConnectionLabel: "大分市在住",
+  municipalityConnectionLabel: "○○市在住",
   stance: "for",
   roleLabel: "保護者",
   summary: "意見の要約",

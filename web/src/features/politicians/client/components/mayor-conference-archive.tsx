@@ -15,7 +15,7 @@ type Props = {
 export function MayorConferenceArchive({ conferences }: Props) {
   return (
     <section id="press-conferences" aria-labelledby="press-conferences-heading">
-      <div className="border-l-4 border-oita-pink pl-3">
+      <div className="border-l-4 border-brand pl-3">
         <h2
           id="press-conferences-heading"
           className="text-xl font-bold text-mirai-text"

@@ -2,6 +2,7 @@
 
 import { getMunicipalityConnectionLabel } from "@mirai-gikai/shared/interview/municipality-connection";
 import { useMemo } from "react";
+import { siteConfig } from "@/config/site.config";
 import type { InterviewReportViewData } from "@/features/interview-session/shared/schemas";
 import {
   formatRoleLabel,
@@ -33,10 +34,12 @@ export function InterviewSummary({ report }: Props) {
         {(report.municipality_connection || report.role_title) && (
           <div className="font-bold space-y-1">
             <p className="text-primary-accent">
-              大分市とのつながり・記事との関わり
+              {siteConfig.cityName}とのつながり・記事との関わり
             </p>
             {municipalityConnectionLabel && (
-              <p>市とのつながり：{municipalityConnectionLabel}</p>
+              <p>
+                {siteConfig.cityName}とのつながり：{municipalityConnectionLabel}
+              </p>
             )}
             {report.role_title && <p>記事との関わり：{report.role_title}</p>}
           </div>

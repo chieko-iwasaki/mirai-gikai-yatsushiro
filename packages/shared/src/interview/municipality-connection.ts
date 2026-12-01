@@ -1,3 +1,5 @@
+import { siteConfig } from "../config/site-config";
+
 export const MUNICIPALITY_CONNECTIONS = [
   "resident",
   "connected",
@@ -6,17 +8,21 @@ export const MUNICIPALITY_CONNECTIONS = [
 
 export type MunicipalityConnection = (typeof MUNICIPALITY_CONNECTIONS)[number];
 
-export const MUNICIPALITY_CONNECTION_LABELS: Record<
-  MunicipalityConnection,
-  string
-> = {
-  resident: "大分市在住",
-  connected: "大分市にゆかり",
-  other: "その他",
-};
+export function buildMunicipalityConnectionLabels(
+  cityName: string
+): Record<MunicipalityConnection, string> {
+  return {
+    resident: `${cityName}在住`,
+    connected: `${cityName}にゆかり`,
+    other: "その他",
+  };
+}
 
 export function getMunicipalityConnectionLabel(
-  connection: MunicipalityConnection | null | undefined
+  connection: MunicipalityConnection | null | undefined,
+  cityName: string = siteConfig.cityName
 ): string | null {
-  return connection ? MUNICIPALITY_CONNECTION_LABELS[connection] : null;
+  return connection
+    ? buildMunicipalityConnectionLabels(cityName)[connection]
+    : null;
 }

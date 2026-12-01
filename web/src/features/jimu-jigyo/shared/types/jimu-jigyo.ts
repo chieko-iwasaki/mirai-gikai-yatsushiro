@@ -1,4 +1,4 @@
-// 事務事業評価（福岡県）のドメイン型
+// 事務事業評価のドメイン型
 // jimu_jigyo_evaluations.raw_data に格納される抽出済みJSONの形状に対応する。
 
 export type ReiwaYear = `R${number}`;
@@ -19,7 +19,7 @@ export interface BudgetYearEntry {
   一般財源?: number | null;
 }
 
-export interface PrefKpiItem {
+export interface EvaluationKpiItem {
   内容: string;
   目標?: Partial<Record<ReiwaYear, string | number | null>> | null;
   実績?: Partial<Record<ReiwaYear, string | number | null>> | null;
@@ -63,7 +63,7 @@ export interface JimuJigyoData {
   事業開始年度?: string | null;
   総合計画位置づけ?: SogoKeikaku | null;
   ねらい目的?: string | null;
-  成果指標: PrefKpiItem[];
+  成果指標: EvaluationKpiItem[];
   進捗状況テキスト?: string | null;
   成果指標設定根拠?: string | null;
   目標値設定根拠?: string | null;
@@ -128,7 +128,7 @@ export type KpiAnalysisResult = {
 export type BudgetAnalysisResult = {
   /**
    * 当初予算ベースの前年比（R7当初 → R8当初）。
-   * 県の評価書は「前年度決算・当年度当初・翌年度当初」しか載せないため、
+   * 評価書は「前年度決算・当年度当初・翌年度当初」しか載せないため、
    * 同一基準で比較できるのは当初予算どうしだけ。これを予算軸の主指標とする。
    */
   direction: ChangeDirection;

@@ -26,7 +26,7 @@ const politician: PoliticianProfileRecord = {
 };
 
 describe("politician profile input", () => {
-  it("round trips all Oita fields, preserving ID and Japanese date text", () => {
+  it("round trips all public fields, preserving ID and Japanese date text", () => {
     const result = parsePoliticianProfileForm(
       getPoliticianProfileFormValues(politician),
       politician.id

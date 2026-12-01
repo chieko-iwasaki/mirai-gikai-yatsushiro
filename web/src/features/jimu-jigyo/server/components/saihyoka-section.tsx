@@ -2,6 +2,7 @@ import "server-only";
 import { Sparkles } from "lucide-react";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import type { SaiHyokaRecord } from "../../shared/types/jimu-jigyo";
+import { siteConfig } from "@/config/site.config";
 
 type Props = {
   records: SaiHyokaRecord[];
@@ -80,7 +81,8 @@ export function SaiHyokaSection({ records, difficulty }: Props) {
       {hasAnyAi && (
         <p className="flex items-start gap-1.5 text-xs text-mirai-text-muted">
           <Sparkles className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden />
-          各事業の説明文は、県の再評価総括表をもとにAIが分かりやすく書き直したものです。正確な原文は、表示切替の「難しい」でご確認ください。
+          各事業の説明文は、{siteConfig.cityName}
+          の再評価総括表をもとにAIが分かりやすく書き直したものです。正確な原文は、表示切替の「難しい」でご確認ください。
         </p>
       )}
     </div>

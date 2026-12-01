@@ -11,6 +11,7 @@ import {
   getBillPickupKind,
   sortBillPickupItemsByUpdatedAt,
 } from "./build-bill-pickup-items";
+import { siteConfig } from "@/config/site.config";
 
 describe("buildBillPickupItems", () => {
   it("only lists bill detail pages linked from minutes", () => {
@@ -353,7 +354,7 @@ describe("buildBillPickupItems", () => {
   });
 
   it("distinguishes budget, petition, and bill entries", () => {
-    expect(getBillPickupKind("議第1号", "令和8年度大分市一般会計予算")).toBe(
+    expect(getBillPickupKind("議第1号", "令和8年度○○市一般会計予算")).toBe(
       "予算"
     );
     expect(getBillPickupKind("令和8年陳情第1号", "陳情")).toBe("陳情");
@@ -364,17 +365,17 @@ describe("buildBillPickupItems", () => {
   it("uses a descriptive heading for general account budget entries", () => {
     expect(
       getBillPickupHeading(
-        "令和8年度大分市一般会計予算",
-        "来年度（令和8年度）の大分市全体の基本的な予算を定めるもの。"
+        "令和8年度○○市一般会計予算",
+        "来年度（令和8年度）の市全体の基本的な予算を定めるもの。"
       )
-    ).toBe("大分市全体の令和8年度予算");
+    ).toBe(`${siteConfig.cityName}全体の令和8年度予算`);
     expect(
-      getBillPickupHeading("令和8年度大分市一般会計予算", "来年度の予算案。", [
+      getBillPickupHeading("令和8年度○○市一般会計予算", "来年度の予算案。", [
         "【有害鳥獣捕獲事業】イノシシ被害から暮らしを守る！議会が予算増額と新技術導入を提言",
       ])
     ).toBe("令和8年度予算（イノシシ被害対策）");
     expect(
-      getBillPickupHeading("令和8年度大分市一般会計予算", null, [
+      getBillPickupHeading("令和8年度○○市一般会計予算", null, [
         "【有害鳥獣捕獲事業】イノシシ被害対策について",
       ])
     ).toBe("令和8年度予算（イノシシ被害対策）");
@@ -383,7 +384,7 @@ describe("buildBillPickupItems", () => {
   it("prefers the plain-language title over the official name and budget headings", () => {
     expect(
       getBillPickupHeading(
-        "大分市学校給食費の管理に関する条例の一部改正について",
+        "○○市学校給食費の管理に関する条例の一部改正について",
         null,
         [],
         "学校給食費のルールを変えます"
@@ -391,7 +392,7 @@ describe("buildBillPickupItems", () => {
     ).toBe("学校給食費のルールを変えます");
     expect(
       getBillPickupHeading(
-        "令和8年度大分市一般会計予算",
+        "令和8年度○○市一般会計予算",
         "来年度の予算案。",
         ["【有害鳥獣捕獲事業】イノシシ被害について"],
         "イノシシ対策のお金を増やします"

@@ -2,9 +2,10 @@ import Link from "next/link";
 import { Container } from "@/components/layouts/container";
 import { ArticlesSection } from "@/features/bills/server/components/articles-section";
 import { getPublishedArticlesWithVoices } from "@/features/bills/server/loaders/get-articles";
+import { siteConfig } from "@/config/site.config";
 
 export const metadata = {
-  title: "トピックス | みらいぎかいっち＠大分",
+  title: `トピックス | ${siteConfig.siteName}`,
 };
 
 export default async function TopicsPage() {

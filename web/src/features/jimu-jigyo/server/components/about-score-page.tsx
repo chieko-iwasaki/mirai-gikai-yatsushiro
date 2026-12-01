@@ -1,5 +1,6 @@
 import "server-only";
 import Link from "next/link";
+import { siteConfig } from "@/config/site.config";
 
 /** 分析の見方（/jimu-jigyo/about-score） */
 export function AboutScorePage() {
@@ -10,14 +11,18 @@ export function AboutScorePage() {
           この分析の見方について
         </h1>
         <p className="mt-2">
-          このページは、福岡県が公表する行政評価（事務事業評価）の評価書と概要一覧をもとに、各事業の状況を可視化した参考資料です。県による評価そのものではなく、公開データを機械的に整理・分析したものです。
+          このページは、{siteConfig.cityName}
+          が公表する行政評価（事務事業評価）の評価書と概要一覧をもとに、各事業の状況を可視化した参考資料です。
+          {siteConfig.cityName}
+          による評価そのものではなく、公開データを機械的に整理・分析したものです。
         </p>
       </div>
 
       <section className="space-y-2">
         <h2 className="text-base font-bold text-mirai-text">見直し区分</h2>
         <p>
-          県の評価書における各事業の今後の方向性です。「継続（拡充・改善・一部改善・縮小）」「終了（完了・再構築・廃止）」の区分をそのまま表示しています。カード・フィルタの主軸として用いています。
+          {siteConfig.cityName}
+          の評価書における各事業の今後の方向性です。「継続（拡充・改善・一部改善・縮小）」「終了（完了・再構築・廃止）」の区分をそのまま表示しています。カード・フィルタの主軸として用いています。
         </p>
       </section>
 
@@ -36,7 +41,8 @@ export function AboutScorePage() {
           <li>
             <span className="font-medium text-mirai-text">予算</span>：
             <strong>当初予算どうし</strong>
-            の前年比（当年度当初→翌年度当初）です。県の評価書は「前年度決算・当年度当初・翌年度当初」の3点しか掲載しないため、同じ基準で比較できるのは当初予算どうしになります。決算は補正後の実績、当初予算は補正前の計上額と性質が異なるため、両者を直接比べると補正の有無だけで増減が出てしまいます。過年度の評価書と突合できた事業では、決算どうしの前年比も併せて表示します。
+            の前年比（当年度当初→翌年度当初）です。{siteConfig.cityName}
+            の評価書は「前年度決算・当年度当初・翌年度当初」の3点しか掲載しないため、同じ基準で比較できるのは当初予算どうしになります。決算は補正後の実績、当初予算は補正前の計上額と性質が異なるため、両者を直接比べると補正の有無だけで増減が出てしまいます。過年度の評価書と突合できた事業では、決算どうしの前年比も併せて表示します。
           </li>
           <li>
             <span className="font-medium text-mirai-text">効率</span>
@@ -49,7 +55,8 @@ export function AboutScorePage() {
         <h2 className="text-base font-bold text-mirai-text">データの制約</h2>
         <ul className="list-disc pl-5 space-y-1">
           <li>
-            県の事務事業評価は毎年一部の事業が対象です。過年度の評価書と突合できた事業のみ、決算ベースの予算推移を複数年分表示できます。
+            {siteConfig.cityName}
+            の事務事業評価は毎年一部の事業が対象です。過年度の評価書と突合できた事業のみ、決算ベースの予算推移を複数年分表示できます。
           </li>
           <li>
             評価書の「事業概要」は図表が中心のため、一部は概要一覧の記述で補完しています。正確な内容は各事業の原本PDFをご確認ください。

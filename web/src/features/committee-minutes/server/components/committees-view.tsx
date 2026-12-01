@@ -1,9 +1,10 @@
 import "server-only";
 import { ChevronRight, Landmark } from "lucide-react";
 import Link from "next/link";
-import { OitaPhotoBackground } from "@/components/layouts/oita-photo-background";
+import { PhotoBackground } from "@/components/layouts/photo-background";
 import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import type { MeetingArchive } from "../repositories/meeting-repository";
+import { siteConfig } from "@/config/site.config";
 
 type Props = {
   plenaryMeetings: MeetingArchive[];
@@ -40,7 +41,7 @@ export function CommitteesView({
   return (
     <div className="flex flex-col gap-10">
       <header className="relative isolate overflow-hidden rounded-2xl px-6 py-6 flex flex-col gap-3">
-        <OitaPhotoBackground photo="shopping-arcade-tree" tone="pink" />
+        <PhotoBackground variant="contain" tone="pink" />
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-primary-accent bg-white/70 rounded-full px-3 py-1 w-fit">
           <Landmark className="w-3.5 h-3.5" />
           本会議・委員会アーカイブ
@@ -49,7 +50,8 @@ export function CommitteesView({
           本会議・委員会で話し合われたこと
         </h1>
         <p className="text-sm text-mirai-text-secondary leading-relaxed">
-          大分市議会には、議案の最終決定を行う「本会議」と、テーマごとにくわしく議論する「委員会」があります。
+          {siteConfig.councilName}
+          には、議案の最終決定を行う「本会議」と、テーマごとにくわしく議論する「委員会」があります。
           それぞれでどんな議題が話し合われたのかを、会議ごとに記録して残していきます。
         </p>
       </header>

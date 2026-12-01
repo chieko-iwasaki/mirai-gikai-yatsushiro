@@ -56,7 +56,7 @@ export function BudgetBarChart({ data }: Props) {
             <span className="text-xs text-mirai-text-secondary">{value}</span>
           )}
         />
-        <Bar dataKey="一般財源" stackId="a" fill="var(--color-jimu-up)">
+        <Bar dataKey="一般財源" stackId="a" fill="var(--color-trend-up)">
           {rows.map((r) => (
             <Cell
               key={`ippan-${r.label}`}
@@ -67,8 +67,8 @@ export function BudgetBarChart({ data }: Props) {
         <Bar
           dataKey="特定財源"
           stackId="a"
-          fill="var(--color-jimu-up-bg)"
-          stroke="var(--color-jimu-up)"
+          fill="var(--color-trend-up-bg)"
+          stroke="var(--color-trend-up)"
         >
           {rows.map((r) => (
             <Cell

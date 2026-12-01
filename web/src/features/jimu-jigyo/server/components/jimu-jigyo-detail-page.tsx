@@ -2,24 +2,25 @@ import "server-only";
 import { ExternalLink, Sparkles } from "lucide-react";
 import Link from "next/link";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
+import { siteConfig } from "@/config/site.config";
+import { env } from "@/lib/env";
 import { BudgetBarChart } from "../../client/components/budget-bar-chart";
 import { DirectionBadge } from "../../client/components/direction-badge";
 import { KpiTrendChart } from "../../client/components/kpi-trend-chart";
 import { ReviewCategoryBadge } from "../../client/components/review-category-badge";
 import type {
   JimuJigyoRecord,
-  PrefKpiItem,
+  EvaluationKpiItem,
   ReiwaYear,
 } from "../../shared/types/jimu-jigyo";
 import { normalizePdfText } from "../../shared/utils/normalize-pdf-text";
+import { resolveEvaluationPdfUrl } from "../../shared/utils/resolve-evaluation-pdf-url";
 
 type Props = {
   record: JimuJigyoRecord;
   basePath: string;
   difficulty: DifficultyLevelEnum;
 };
-
-const PDF_BASE = "https://www.pref.fukuoka.lg.jp/uploaded/life";
 
 function Section({
   title,
@@ -36,7 +37,7 @@ function Section({
   );
 }
 
-function kpiYears(kpi: PrefKpiItem): ReiwaYear[] {
+function kpiYears(kpi: EvaluationKpiItem): ReiwaYear[] {
   return [
     ...new Set([
       ...Object.keys(kpi.目標 ?? {}),
@@ -50,7 +51,10 @@ function kpiYears(kpi: PrefKpiItem): ReiwaYear[] {
 export function JimuJigyoDetailPage({ record, basePath, difficulty }: Props) {
   const { analysis } = record;
   const sogo = record.総合計画位置づけ;
-  const pdf = record.出典?.pdf;
+  const pdfUrl = resolveEvaluationPdfUrl(
+    record.出典?.pdf,
+    env.jimuJigyo.pdfBaseUrl
+  );
   const aiGaiyou = difficulty === "normal" ? (record.ai概要 ?? null) : null;
 
   // 概要版（難易度「ふつう」かつAI概要あり）:
@@ -148,9 +152,9 @@ export function JimuJigyoDetailPage({ record, basePath, difficulty }: Props) {
 
         <AiDisclaimer />
 
-        {pdf && (
+        {pdfUrl && (
           <a
-            href={`${PDF_BASE}/${pdf}`}
+            href={pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
@@ -307,7 +311,7 @@ export function JimuJigyoDetailPage({ record, basePath, difficulty }: Props) {
         </div>
       </Section>
 
-      {/* 見直しの内容（県の判断）。事業の中身・実績・費用を示した後に結論を置く */}
+      {/* 見直しの内容（自治体の判断）。事業の中身・実績・費用を示した後に結論を置く */}
       <Section title="見直しの内容">
         <div className="text-sm text-mirai-text-secondary space-y-2">
           {record.見直し.理由 && (
@@ -326,9 +330,9 @@ export function JimuJigyoDetailPage({ record, basePath, difficulty }: Props) {
       </Section>
 
       {/* 原本PDF */}
-      {pdf && (
+      {pdfUrl && (
         <a
-          href={`${PDF_BASE}/${pdf}`}
+          href={pdfUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
@@ -347,7 +351,8 @@ function AiDisclaimer() {
   return (
     <p className="flex items-start gap-1.5 text-xs text-mirai-text-muted">
       <Sparkles className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden />
-      この概要は、県の評価書をもとにAIが分かりやすく書き直したものです。正確な原文は、表示切替の「難しい」または原本PDFでご確認ください。
+      この概要は、{siteConfig.cityName}
+      の評価書をもとにAIが分かりやすく書き直したものです。正確な原文は、表示切替の「難しい」または原本PDFでご確認ください。
     </p>
   );
 }
@@ -384,7 +389,7 @@ function AnalysisRow({
   );
 }
 
-function KpiTable({ kpi }: { kpi: PrefKpiItem }) {
+function KpiTable({ kpi }: { kpi: EvaluationKpiItem }) {
   const years = kpiYears(kpi);
   if (years.length === 0) return null;
   return (

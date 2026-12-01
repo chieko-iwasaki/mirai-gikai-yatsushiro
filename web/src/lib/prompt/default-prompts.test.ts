@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { siteConfig } from "@/config/site.config";
 import { getDefaultPrompt, renderPromptTemplate } from "./default-prompts";
 
 describe("renderPromptTemplate", () => {
@@ -6,9 +7,9 @@ describe("renderPromptTemplate", () => {
     const template = "Hello {{ name }}, welcome to {{city}}!";
     const result = renderPromptTemplate(template, {
       name: "田中",
-      city: "大分市",
+      city: "○○市",
     });
-    expect(result).toBe("Hello 田中, welcome to 大分市!");
+    expect(result).toBe("Hello 田中, welcome to ○○市!");
   });
 
   it("変数が未指定の場合は空文字で置換される", () => {
@@ -28,7 +29,8 @@ describe("getDefaultPrompt", () => {
     const prompt = getDefaultPrompt("top-chat-system", {
       billSummary: "議案1、議案2",
     });
-    expect(prompt.content).toContain("みらいぎかいっち＠大分市");
+    expect(prompt.content).toContain(siteConfig.siteName);
+    expect(prompt.content).toContain(siteConfig.councilName);
     expect(prompt.content).toContain("議案1、議案2");
     expect(JSON.parse(prompt.metadata)).toEqual({
       source: "fallback-default",
@@ -39,16 +41,16 @@ describe("getDefaultPrompt", () => {
   it("bill-chat-system-normal のデフォルトプロンプトが取得できる", () => {
     const prompt = getDefaultPrompt("bill-chat-system-normal", {
       billName: "第1号議案",
-      billTitle: "大分市予算案",
+      billTitle: "○○市予算案",
       billSummary: "概要テキスト",
       billContent: "詳細テキスト",
     });
     expect(prompt.content).toContain("第1号議案");
-    expect(prompt.content).toContain("大分市予算案");
+    expect(prompt.content).toContain("○○市予算案");
   });
 
   it("未知のプロンプト名の場合は標準の議案プロンプトにフォールバックする", () => {
     const prompt = getDefaultPrompt("unknown-prompt");
-    expect(prompt.content).toContain("みらいぎかいっち＠大分市");
+    expect(prompt.content).toContain(siteConfig.siteName);
   });
 });

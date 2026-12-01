@@ -1,12 +1,12 @@
 import {
   formatQuestionerHonorific,
-  type OitaGeneralQuestion,
-} from "@/app/dev/features/general-questions/oita-prototype/_lib/oita-prototype-helpers";
+  type QuestionBrowserItem,
+} from "@/features/general-questions/shared/utils/general-question-view";
 import type { ArticleCategoryFilter } from "@/features/bills/shared/utils/article-category";
 import type { GeneralQuestionSearchResult } from "../types/search-types";
 
 export function filterSearchGeneralQuestions(
-  questions: OitaGeneralQuestion[],
+  questions: QuestionBrowserItem[],
   query: string,
   category: ArticleCategoryFilter
 ): GeneralQuestionSearchResult[] {

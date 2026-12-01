@@ -20,8 +20,8 @@ export function JimuJigyoCard({ record, basePath, budgetYear }: Props) {
       <div className="bg-card rounded-lg border border-mirai-border shadow-sm hover:shadow-md transition-shadow p-4 h-full flex flex-col gap-3">
         {/*
           バッジは左寄せで並べて折り返す（市版の流儀）。
-          justify-between で左右に対峙させると、県の長い部局名
-          （例: 人づくり・県民生活部スポーツ局）と区分バッジがカード幅の中で
+          justify-between で左右に対峙させると、自治体の長い部局名
+          （例: 市民生活部スポーツ局）と区分バッジがカード幅の中で
           押し合い、横方向が窮屈に見える。
         */}
         <div className="flex flex-wrap items-center gap-1.5">

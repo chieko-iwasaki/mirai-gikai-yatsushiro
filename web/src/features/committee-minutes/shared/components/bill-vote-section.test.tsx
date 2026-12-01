@@ -3,9 +3,41 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { getFactionDirectorySectionId } from "@/features/politicians/shared/utils/faction-directory-links";
-import { BILL_VOTE_SNAPSHOTS } from "../data/bill-vote-snapshots";
 import type { BillVoteSnapshot } from "../types/bill-vote";
+import { expandBillVotes } from "../utils/bill-votes";
 import { BillVoteSection } from "./bill-vote-section";
+
+const SNAPSHOT: BillVoteSnapshot = {
+  billId: "bill-1",
+  billNumber: "議第1号",
+  targetTitle: "令和8年度○○市一般会計予算",
+  meeting: "令和8年第1回定例会",
+  sourceUrl: "https://example.com/votes.pdf",
+  sourcePage: 1,
+  scopeNote:
+    "個別の取り組みだけではなく、令和8年度の一般会計予算全体への賛否です。",
+  votes: expandBillVotes(
+    [
+      {
+        faction: "会派A",
+        members: [
+          { politicianId: "a1", name: "議員A1" },
+          { politicianId: "a2", name: "議員A2" },
+          { politicianId: "a3", name: "議員A3" },
+        ],
+      },
+      {
+        faction: "会派B",
+        members: [
+          { politicianId: "b1", name: "議員B1" },
+          { politicianId: "b2", name: "議員B2" },
+        ],
+      },
+      { faction: null, members: [{ politicianId: "i1", name: "無所属議員" }] },
+    ],
+    ["○議○", "××", "○"]
+  ),
+};
 
 function renderVotes(
   snapshot: BillVoteSnapshot,
@@ -25,86 +57,63 @@ function renderVotes(
 
 describe("BillVoteSection", () => {
   it("explains the budget scope and links the source, faction, and people", () => {
-    const snapshot = BILL_VOTE_SNAPSHOTS[0];
     const container = renderVotes(
-      snapshot,
+      SNAPSHOT,
       new Map([
-        ["34583c8e-8c39-4671-b6e1-514f67e33afe", "高松 大樹"],
-        ["9ef161c1-c791-4a35-aa05-eabe91413435", "田島 寛信"],
+        ["i1", "無所属議員"],
+        ["a2", "議員A2"],
       ]),
-      new Set(["自由民主党", "日本共産党", "地域政党おおいた。"])
+      new Set(["会派A", "会派B"])
     );
 
     expect(container.textContent).toContain("個別の取り組みだけではなく");
     expect(container.textContent).toContain("一般会計予算全体への賛否");
-    expect(container.textContent).toContain("賛成 40人");
+    expect(container.textContent).toContain("賛成 3人");
     expect(container.textContent).toContain("反対 2人");
-    expect(container.textContent).toContain("自由民主党（投票者12人）");
-    expect(container.textContent).toContain("日本共産党（投票者2人）");
+    expect(container.textContent).toContain("会派A（投票者2人）");
+    expect(container.textContent).toContain("会派B（投票者2人）");
     expect(container.textContent).toContain("議長（採決に参加せず）");
     expect(
       container.querySelector(
-        `a[href="/politicians#${getFactionDirectorySectionId("自由民主党")}"]`
+        `a[href="/politicians#${getFactionDirectorySectionId("会派A")}"]`
       )?.textContent
-    ).toBe("自由民主党");
+    ).toBe("会派A");
     expect(
       container.querySelector(
-        `a[href="/politicians#${getFactionDirectorySectionId("日本共産党")}"]`
+        `a[href="/politicians#${getFactionDirectorySectionId("会派B")}"]`
       )?.textContent
-    ).toBe("日本共産党");
+    ).toBe("会派B");
     expect(
-      container.querySelector(
-        `a[href="/politicians#${getFactionDirectorySectionId("地域政党おおいた。")}"]`
-      )?.textContent
-    ).toBe("地域政党おおいた。");
+      container.querySelector('a[href="/politicians/i1"]')?.textContent
+    ).toBe("無所属議員");
     expect(
-      container.querySelector(
-        'a[href="/politicians/34583c8e-8c39-4671-b6e1-514f67e33afe"]'
-      )?.textContent
-    ).toBe("高松 大樹");
+      container.querySelector('a[href="/politicians/a2"]')?.textContent
+    ).toBe("議員A2");
     expect(
-      container.querySelector(
-        'a[href="/politicians/9ef161c1-c791-4a35-aa05-eabe91413435"]'
-      )?.textContent
-    ).toBe("田島 寛信");
-    expect(
-      container.querySelector(`a[href="${snapshot.sourceUrl}#page=1"]`)
+      container.querySelector(`a[href="${SNAPSHOT.sourceUrl}#page=1"]`)
     ).not.toBeNull();
   });
 
   it("does not link a person to a missing or mismatched profile", () => {
-    const snapshot = BILL_VOTE_SNAPSHOTS[0];
     const container = renderVotes(
-      snapshot,
-      new Map([["34583c8e-8c39-4671-b6e1-514f67e33afe", "別の議員"]]),
+      SNAPSHOT,
+      new Map([["i1", "別の議員"]]),
       new Set()
     );
-    expect(container.textContent).toContain("高松 大樹");
-    expect(
-      container.querySelector(
-        'a[href="/politicians/34583c8e-8c39-4671-b6e1-514f67e33afe"]'
-      )
-    ).toBeNull();
-    expect(
-      container.querySelector(
-        'a[href="/politicians/9ef161c1-c791-4a35-aa05-eabe91413435"]'
-      )
-    ).toBeNull();
+    expect(container.textContent).toContain("無所属議員");
+    expect(container.querySelector('a[href="/politicians/i1"]')).toBeNull();
+    expect(container.querySelector('a[href="/politicians/a2"]')).toBeNull();
   });
 
   it("explains and links to the directory when a historical faction is absent", () => {
-    const container = renderVotes(
-      BILL_VOTE_SNAPSHOTS[0],
-      new Map(),
-      new Set(["現在の会派"])
-    );
+    const container = renderVotes(SNAPSHOT, new Map(), new Set(["現在の会派"]));
     const fallbackLink = container.querySelector(
       'a[href="/politicians#councillors-directory-heading"]'
     );
 
-    expect(fallbackLink?.textContent).toBe("自由民主党");
+    expect(fallbackLink?.textContent).toBe("会派A");
     expect(fallbackLink?.getAttribute("aria-label")).toBe(
-      "自由民主党について現在の議員一覧を表示"
+      "会派Aについて現在の議員一覧を表示"
     );
     expect(fallbackLink?.closest("li")?.textContent).toContain(
       "現在の議員一覧に同名の会派はありません。"
@@ -116,7 +125,7 @@ describe("BillVoteSection", () => {
 
   it("shows members individually when their faction votes differently", () => {
     const snapshot: BillVoteSnapshot = {
-      ...BILL_VOTE_SNAPSHOTS[1],
+      ...SNAPSHOT,
       votes: [
         { politicianId: "a", name: "議員A", faction: "会派A", result: "for" },
         {

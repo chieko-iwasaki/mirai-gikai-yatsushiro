@@ -31,7 +31,7 @@ const mayor: MayorProfileRecord = {
   start_date: "2023-04-17",
   term_number: 1,
   image_url: "https://example.com/photo.jpg",
-  official_url: "https://www.city.oita.oita.jp/",
+  official_url: "https://www.example.com/",
   homepage: null,
   blog_url: null,
   sns_links: null,

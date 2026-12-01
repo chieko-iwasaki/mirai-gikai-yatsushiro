@@ -1,6 +1,11 @@
 import "server-only";
 
 import { Output, generateText, type LanguageModel } from "ai";
+import {
+  buildGreetingInstruction,
+  type InterviewToneConfig,
+} from "@mirai-gikai/shared/config/interview-tone";
+import { siteConfig } from "@/config/site.config";
 import { getBillByIdAdmin } from "@/features/bills/server/loaders/get-bill-by-id-admin";
 import { getInterviewConfigAdmin } from "@/features/interview-config/server/loaders/get-interview-config-admin";
 import { getInterviewQuestions } from "@/features/interview-config/server/loaders/get-interview-questions";
@@ -16,6 +21,8 @@ type GenerateInitialQuestionParams = {
   billId: string;
   interviewConfigId: string;
   deps?: GenerateQuestionDeps;
+  /** 聞き役AIの口調（未指定時は siteConfig.interviewTone） */
+  tone?: InterviewToneConfig;
 };
 
 /** テスト時にモック注入するための外部依存 */
@@ -31,6 +38,7 @@ export async function generateInitialQuestion({
   billId,
   interviewConfigId,
   deps,
+  tone = siteConfig.interviewTone,
 }: GenerateInitialQuestionParams): Promise<InterviewMessage | null> {
   try {
     // インタビュー設定と議案情報を取得
@@ -52,12 +60,13 @@ export async function generateInitialQuestion({
       questions,
       currentStage: "chat",
       askedQuestionIds: new Set(),
+      tone,
     });
 
     // インタビュー開始の指示を追加（最初の質問にはクイックリプライとquestion_idを含める）
     const firstQuestionId = questions[0]?.id;
     const billTitle = bill?.bill_content?.title ?? bill?.name ?? "この議案";
-    const enhancedSystemPrompt = `${systemPrompt}\n\n## 重要: これはインタビューの開始です。ユーザーからのメッセージはありません。事前定義質問の最初の質問から始めてください。挨拶は温かく大分弁で（2文程度）、「${billTitle}」についてのインタビューであることを明確に伝えた上で、すぐに最初の質問をしてください。挨拶の例: 「あ、来てくれてありがとう！『${billTitle}』について、ざっくばらんにあなたの本音を教えてほしいっちゃ。」全体を200文字以内に収めてください。最初の質問にクイックリプライが設定されている場合は、必ず quick_replies フィールドに含めてください。${firstQuestionId ? `最初の質問は ID: ${firstQuestionId} であり、レスポンスの question_id にこの値を含めてください。` : ""}`;
+    const enhancedSystemPrompt = `${systemPrompt}\n\n## 重要: これはインタビューの開始です。ユーザーからのメッセージはありません。事前定義質問の最初の質問から始めてください。${buildGreetingInstruction(tone, billTitle)}全体を200文字以内に収めてください。最初の質問にクイックリプライが設定されている場合は、必ず quick_replies フィールドに含めてください。${firstQuestionId ? `最初の質問は ID: ${firstQuestionId} であり、レスポンスの question_id にこの値を含めてください。` : ""}`;
 
     // メッセージ履歴なしで最初の質問を生成（構造化出力）
     const model =

@@ -8,6 +8,7 @@ import type {
   MemberVote,
 } from "../types/bill-vote";
 import { getVotePersonHref, groupBillVotes } from "../utils/bill-votes";
+import { siteConfig } from "@/config/site.config";
 
 const RESULT_LABELS: Record<BillVoteResult, string> = {
   for: "賛成",
@@ -198,7 +199,7 @@ export function BillVoteSection({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 text-mirai-text underline decoration-primary-accent underline-offset-2"
         >
-          大分市議会の議決結果（PDF・{snapshot.sourcePage}ページ）
+          {siteConfig.councilName}の議決結果（PDF・{snapshot.sourcePage}ページ）
           <ExternalLink aria-hidden="true" className="size-3.5" />
         </a>
       </p>

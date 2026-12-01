@@ -1,4 +1,5 @@
 import { getCategoryLabel } from "@/features/bills/shared/utils/article-category";
+import { siteConfig } from "@/config/site.config";
 
 export type BillPickupMeetingInput = {
   id: number;
@@ -260,8 +261,8 @@ export function getBillPickupHeading(
     .find((program) => program);
   if (relatedProgram) return `${fiscalYear}予算（${relatedProgram}）`;
 
-  if (description?.includes("市全体")) {
-    return `大分市全体の${fiscalYear}予算`;
+  if (/[市町村県]全体/.test(description ?? "")) {
+    return `${siteConfig.cityName}全体の${fiscalYear}予算`;
   }
 
   return billName;

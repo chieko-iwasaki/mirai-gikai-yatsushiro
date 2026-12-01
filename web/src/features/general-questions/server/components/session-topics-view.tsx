@@ -107,7 +107,7 @@ const CATEGORY_STYLE: Record<
     text: "text-slate-700",
     iconBg: "bg-slate-100",
   },
-  "行政・県政": {
+  "行政・市政": {
     card: "bg-cyan-50 border-cyan-200",
     header: "bg-white/60 border-cyan-200",
     text: "text-cyan-700",

@@ -1,3 +1,4 @@
+import { INTERVIEW_TONE_PRESETS } from "@mirai-gikai/shared/config/interview-tone";
 import { describe, expect, it } from "vitest";
 import {
   BILL_STATUS_ORDER,
@@ -193,6 +194,22 @@ describe("buildBulkModeSystemPrompt", () => {
       // 通常プロンプトのフォールバック
       expect(result).toContain("大分弁の聞き役AI");
       expect(result).toContain("<bill_detail>");
+    });
+
+    it("tone に応じて方言の指示が切り替わる", () => {
+      const oita = buildBulkModeSystemPrompt({
+        ...baseParams,
+        tone: INTERVIEW_TONE_PRESETS.oita,
+      });
+      const standard = buildBulkModeSystemPrompt({
+        ...baseParams,
+        tone: INTERVIEW_TONE_PRESETS.standard,
+      });
+
+      expect(oita).toContain("大分弁の聞き役AI");
+      expect(oita).toContain("大分弁を控えめに使う");
+      expect(standard).toContain("聞き役AIです");
+      expect(standard).not.toContain("大分弁");
     });
 
     it("nextQuestionIdが通常プロンプト内のモード指示にも反映される", () => {

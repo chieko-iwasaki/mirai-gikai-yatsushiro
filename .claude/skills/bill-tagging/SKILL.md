@@ -57,11 +57,11 @@ bills_tags       … 議案×タグの中間テーブル（PK: bill_id + tag_id�
 
 ---
 
-## タグ設計（福岡県版）
+## タグ設計（例）
 
-福岡県版の `featured_priority` 付きタグは **現状3つだけ**。ID は環境ごとに違うので **必ずDBから引く**（下記ワークフロー参照）。
+`featured_priority` 付きタグは自治体ごとに数個に絞る運用を推奨する。ID は環境ごとに違うので **必ずDBから引く**（下記ワークフロー参照）。
 
-`featured_priority` の昇順が **トップページ「タグ別議案一覧」の表示順** になる（`findFeaturedTags()` が `order by featured_priority asc`）。市民に身近なテーマを上に置くため、現状は以下の順。
+`featured_priority` の昇順が **トップページ「タグ別議案一覧」の表示順** になる（`findFeaturedTags()` が `order by featured_priority asc`）。市民に身近なテーマを上に置くため、以下の順を例とする（実際のラベル・順序は自治体ごとに決める）。
 
 | priority | label | 対象（description） |
 |---|---|---|
@@ -78,7 +78,7 @@ bills_tags       … 議案×タグの中間テーブル（PK: bill_id + tag_id�
 
 ### 分類のあたり（キーワード目安）
 
-福岡市版の一般質問カテゴリ分類（`general-questions` スキルの8カテゴリ）が語彙の参考になる。ただし福岡県版の議案タグは上記3つに集約する。
+語彙は一般質問カテゴリ分類（`general-questions` スキルがあればそのカテゴリ）が参考になる。ただし議案タグは上記のような少数のタグに集約する。
 
 | タグ | 拾う内容の例 |
 |---|---|
@@ -93,7 +93,7 @@ bills_tags       … 議案×タグの中間テーブル（PK: bill_id + tag_id�
 
 ## ワークフロー
 
-DB接続の規約は `db-access` スキルに従う。**本番URL・キーは `.env.production` から読む**（`db-access` スキルにハードコードされたURLは古い場合がある。福岡県本番は `ugvzabneccydyakupfyl`）。
+DB接続の規約は `db-access` スキルに従う。**本番URL・キーは `.env.production` から読む**（`db-access` スキルにハードコードされたURLは古い場合がある。必ず自分の環境の `.env.production` の値を使う）。
 
 ### Step 0: 認証ヘッダを設定ファイルに（キーをargvに出さない）
 

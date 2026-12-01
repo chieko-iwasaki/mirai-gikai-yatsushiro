@@ -41,14 +41,14 @@ export function CurrentCouncilSession({
       <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
         <div className="flex flex-wrap items-center gap-3">
           <h2 className="text-lg font-bold text-mirai-text sm:text-xl">
-            現在の大分市議会の活動ステータス
+            現在の{siteConfig.councilName}の活動ステータス
           </h2>
           <span
             role="status"
             className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold text-mirai-text ${
               status.kind === "active"
-                ? "border-oita-pink bg-oita-pink-accent"
-                : "border-oita-pink-accent bg-oita-pink-light"
+                ? "border-brand bg-brand-accent"
+                : "border-brand-accent bg-brand-light"
             }`}
           >
             {status.label}

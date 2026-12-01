@@ -2,6 +2,7 @@ import "server-only";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { YEAR_METADATA } from "../loaders/load-jimu-jigyo-list";
+import { siteConfig } from "@/config/site.config";
 
 /** 年度アーカイブ（/jimu-jigyo） */
 export function JimuJigyoArchivePage() {
@@ -10,7 +11,8 @@ export function JimuJigyoArchivePage() {
       <div>
         <h1 className="text-2xl font-bold text-mirai-text">事務事業評価</h1>
         <p className="text-sm text-mirai-text-secondary mt-1">
-          福岡県の行政評価（事務事業評価）をもとに、各事業の見直し区分・KPI・予算・効率の動向を可視化します。
+          {siteConfig.cityName}
+          の行政評価（事務事業評価）をもとに、各事業の見直し区分・KPI・予算・効率の動向を可視化します。
         </p>
       </div>
       <ul className="space-y-2">

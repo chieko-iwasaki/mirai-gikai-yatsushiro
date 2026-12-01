@@ -1,5 +1,6 @@
 import { MUNICIPALITY_CONNECTIONS } from "@mirai-gikai/shared/interview/municipality-connection";
 import { z } from "zod";
+import { siteConfig } from "@/config/site.config";
 
 // 意見スキーマ
 // OpenAIの構造化出力は全オブジェクトに additionalProperties: false を要求するため strict にする
@@ -84,7 +85,7 @@ export const interviewReportSchema = z
       .enum(MUNICIPALITY_CONNECTIONS)
       .nullable()
       .describe(
-        "最初の質問への回答に基づく大分市とのつながり。resident=大分市に住んでいる、connected=大分市に通勤・通学または出身などでゆかりがある、other=その他。会話から判断できない場合はnull"
+        `最初の質問への回答に基づく${siteConfig.cityName}とのつながり。resident=${siteConfig.cityName}に住んでいる、connected=${siteConfig.cityName}に通勤・通学または出身などでゆかりがある、other=その他。会話から判断できない場合はnull`
       ),
     opinions: z
       .array(opinionSchema)

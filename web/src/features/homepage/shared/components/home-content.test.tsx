@@ -6,9 +6,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { About } from "@/components/top/about";
 import { Hero } from "@/components/top/hero";
-import { OitaCityIntroduction } from "@/components/top/oita-city-introduction";
+import { CityIntroduction } from "@/components/top/city-introduction";
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
 import { HomeCouncilHeading, HomeGuideBanner } from "./home-guide-banner";
+import { siteConfig } from "@/config/site.config";
 
 describe("editable homepage rendering", () => {
   it("uses every editable field on its intended public surface", () => {
@@ -37,6 +38,11 @@ describe("editable homepage rendering", () => {
           : marker;
       const content = {
         ...homepageDefaults,
+        // 任意リンクは URL が空だと非表示になるため、ラベル検証時は URL を補う
+        flowerUrl: "https://example.com/flower",
+        treeUrl: "https://example.com/tree",
+        tourismUrl: "https://example.com/tourism",
+        citySourceUrl: "https://example.com/source",
         [key]: value,
         budgetUrl: "https://example.com/budget",
         ...(key === "budgetUrl" ? { budgetUrl: value } : {}),
@@ -66,7 +72,7 @@ describe("editable homepage rendering", () => {
               sessionSlug={key === "questionsUrl" ? undefined : "r8"}
             />
           ))}
-          <OitaCityIntroduction content={content} />
+          <CityIntroduction content={content} />
           <About content={content} />
         </>
       );
@@ -82,18 +88,21 @@ describe("editable homepage rendering", () => {
     const html = renderToStaticMarkup(
       <>
         <About content={content} />
-        <OitaCityIntroduction content={content} />
+        <CityIntroduction content={content} />
       </>
     );
     expect(html).toContain("新しい紹介文");
     expect(html).toContain(
-      "本サイトは政党チームみらいや大分市議会が運営しているものではありません"
+      `本サイトは政党チームみらいや${siteConfig.councilName}が運営しているものではありません`
     );
     expect(html).toContain("みらいぎかいっちの目的とポリシー");
-    expect(html).toContain("（押したら見れるで！）");
-    expect(html).toContain("https://mirai-gikai-portal.vercel.app/");
+    expect(html).toContain(
+      siteConfig.interviewTone.dialectName
+        ? "（押したら見れるで！）"
+        : "（クリックで開きます）"
+    );
+    expect(html).toContain(siteConfig.externalLinks.localPortal);
     expect(html).toContain("AIを使って情報を整理しています");
-    expect(html).toContain("各施設の最新情報をご確認ください");
   });
   it("retains latest-session links and safely renders text rather than HTML", () => {
     const html = renderToStaticMarkup(

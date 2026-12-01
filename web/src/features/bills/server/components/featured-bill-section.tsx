@@ -1,5 +1,6 @@
 import type { BillWithContent } from "../../shared/types";
 import { BillCard } from "../../client/components/bill-list/bill-card";
+import { siteConfig } from "@/config/site.config";
 
 interface FeaturedBillSectionProps {
   bills: BillWithContent[];
@@ -18,7 +19,7 @@ export function FeaturedBillSection({ bills }: FeaturedBillSectionProps) {
           注目の議案🔥
         </h2>
         <p className="text-xs font-medium text-mirai-text-secondary leading-[1.67]">
-          大分市議会に提出された注目議案
+          {siteConfig.councilName}に提出された注目議案
         </p>
       </div>
 

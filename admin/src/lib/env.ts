@@ -5,13 +5,9 @@
 
 import { resolveWebUrl } from "./utils/resolve-web-url";
 
-const supabaseUrl =
-  process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  "https://ombopirqedzbhuqpsvkw.supabase.co";
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 
-const supabaseAnonKey =
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  "sb_publishable_wm5BWeEPVTdjr3JF5hg06A_2QwFiMkX";
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 if (!supabaseUrl) {
   throw new Error("環境変数 NEXT_PUBLIC_SUPABASE_URL が設定されていません");
@@ -25,7 +21,8 @@ if (!supabaseAnonKey) {
 export const env = {
   webUrl: resolveWebUrl(
     process.env.NEXT_PUBLIC_WEB_URL,
-    process.env.VERCEL === "1"
+    process.env.VERCEL === "1",
+    process.env.NEXT_PUBLIC_PRODUCTION_WEB_URL
   ),
   supabaseUrl,
   supabaseAnonKey,

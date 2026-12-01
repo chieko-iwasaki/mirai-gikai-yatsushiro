@@ -4,6 +4,7 @@ import type {
   HomepageContent,
   HomepageRecord,
 } from "@mirai-gikai/shared/homepage/content";
+import { homepageDefaults } from "@mirai-gikai/shared/homepage/content";
 import { ArrowRight, BarChart3, CheckCircle2, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -165,7 +166,7 @@ export function BudgetViewForm({
             rows={3}
             value={form.description}
             onChange={(e) => change("description", e.target.value)}
-            placeholder="大分市の予算の使い道や重点施策をわかりやすく解説します"
+            placeholder={homepageDefaults.budgetDescription}
           />
         </div>
       </fieldset>
@@ -188,8 +189,7 @@ export function BudgetViewForm({
               <div>
                 <p className="font-bold">{form.title || "予算ビュー"}</p>
                 <p className="mt-0.5 whitespace-pre-wrap text-sm text-muted-foreground">
-                  {form.description ||
-                    "大分市の予算の使い道や重点施策をわかりやすく解説します"}
+                  {form.description || homepageDefaults.budgetDescription}
                 </p>
                 <p className="mt-1 text-xs text-primary underline">
                   リンク先: {form.url}

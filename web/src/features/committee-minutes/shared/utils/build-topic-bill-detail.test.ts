@@ -13,7 +13,7 @@ const item = buildBillPickupItems([
         bills: [
           {
             number: "議第1号",
-            name: "令和8年度大分市一般会計予算（農林水産部所管分）",
+            name: "令和8年度○○市一般会計予算（農林水産部所管分）",
             billId: "common-budget",
             description: "イノシシ対策",
           },
@@ -34,7 +34,7 @@ const article = {
       session_label: "文教常任委員会",
       date: "2026-03-23",
       bill_number: "議第1号",
-      bill_name: "令和8年度大分市一般会計予算",
+      bill_name: "令和8年度○○市一般会計予算",
       evidence_quote: null,
       detail_bill_id: "common-budget",
       detail_topic_id: "school-lunch",
@@ -64,7 +64,7 @@ describe("buildTopicBillDetail", () => {
   it("keeps the bill ID and shows only the selected topic's content and references", () => {
     const detail = buildTopicBillDetail(item, article);
     expect(detail.item.billId).toBe(item.billId);
-    expect(detail.title).toBe("令和8年度大分市一般会計予算：学校給食費無償化");
+    expect(detail.title).toBe("令和8年度○○市一般会計予算：学校給食費無償化");
     expect(detail.normal).toBe(article.summary_line_1);
     expect(detail.hard).toBe(article.details);
     expect(detail.rest).toContain(article.reason);

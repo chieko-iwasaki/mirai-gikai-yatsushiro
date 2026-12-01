@@ -2,6 +2,7 @@
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { DEFAULT_PHOTO_URL } from "@/components/layouts/photo-background";
 import { ArticleCategoryFilter } from "./article-category-filter";
 
 describe("ArticleCategoryFilter", () => {
@@ -15,9 +16,9 @@ describe("ArticleCategoryFilter", () => {
       name: "トピックスのカテゴリ",
     });
     expect(frame?.contains(categories)).toBe(true);
-    expect(frame?.innerHTML).toContain("from-oita-pink-light");
+    expect(frame?.innerHTML).toContain("from-brand-light");
     expect(frame?.querySelector("img")?.getAttribute("src")).toContain(
-      "station-rooster-landscape.webp"
+      encodeURIComponent(DEFAULT_PHOTO_URL)
     );
     const childcare = screen.getByRole("button", { name: "子育て・教育" });
     fireEvent.click(childcare);

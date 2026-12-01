@@ -3,6 +3,7 @@
 import { BookOpenText, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site.config";
 import type { CommitteeSpeech } from "../../shared/types";
 import type { TranscriptSection } from "../../shared/utils/build-transcript-sections";
 import { isNameCallSpeech } from "../../shared/utils/normalize-speeches";
@@ -15,7 +16,7 @@ type Props = {
 const SPEAKER_TYPE_LABEL: Record<CommitteeSpeech["speakerType"], string> = {
   chairperson: "委員長",
   member: "委員",
-  executive: "県の担当者",
+  executive: `${siteConfig.cityName}の担当者`,
   unknown: "記録",
 };
 

@@ -16,14 +16,14 @@ describe("議事録の出席者・議案編集", () => {
       })
     );
     fireEvent.change(screen.getByLabelText("議長・委員長"), {
-      target: { value: "大分 太郎" },
+      target: { value: "山田 太郎" },
     });
     const field = container.querySelector<HTMLInputElement>(
       'input[name="metadata"]'
     );
     const result = sessionMetadataInput.parse(JSON.parse(field?.value ?? "{}"));
     expect(result.attendees).toEqual({
-      chair: "大分 太郎",
+      chair: "山田 太郎",
       vice_chair: null,
       members: [],
       absent: [],

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { OitaPhotoBackground } from "@/components/layouts/oita-photo-background";
+import { PhotoBackground } from "@/components/layouts/photo-background";
 import { Button } from "@/components/ui/button";
 import type { BillArticle } from "../../../shared/types";
 import {
@@ -10,6 +10,7 @@ import {
   filterArticlesByCategory,
 } from "../../../shared/utils/article-category";
 import { ArticleAccordionCard } from "./article-accordion-card";
+import { siteConfig } from "@/config/site.config";
 
 interface ArticleCategoryFilterProps {
   articles: BillArticle[];
@@ -25,12 +26,13 @@ export function ArticleCategoryFilter({
   return (
     <div className="flex flex-col gap-4">
       <header className="relative isolate overflow-hidden rounded-2xl p-5">
-        <OitaPhotoBackground photo="station-rooster-landscape" tone="pink" />
+        <PhotoBackground variant="contain-strong" tone="pink" />
         <h2 className="text-[22px] font-bold text-mirai-text leading-[1.48]">
           トピックス📰
         </h2>
         <p className="mt-1.5 text-xs font-medium text-mirai-text-secondary leading-[1.67]">
-          大分市議会で話し合われている政策や課題を、わかりやすく翻訳した記事です
+          {siteConfig.councilName}
+          で話し合われている政策や課題を、わかりやすく翻訳した記事です
         </p>
         <div
           role="group"
@@ -49,7 +51,7 @@ export function ArticleCategoryFilter({
                 onClick={() => setSelectedCategory(category)}
                 className={`h-auto min-h-9 whitespace-normal rounded-md px-3 py-2 text-sm font-medium ${
                   isSelected
-                    ? "border-oita-pink bg-oita-pink-light text-mirai-text"
+                    ? "border-brand bg-brand-light text-mirai-text"
                     : "border-mirai-border bg-white text-mirai-text hover:bg-mirai-surface"
                 }`}
               >

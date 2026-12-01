@@ -64,9 +64,9 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
   {
     id: "q-001",
     council_session_id: "session-r7-5",
-    questioner_name: "山田ゆみこ",
+    questioner_name: "サンプル議員A",
     politician_id: null,
-    questioner_party: "福岡市民クラブ",
+    questioner_party: "サンプル会派A",
     questioner_number: 1,
     session_day: 1,
     question_order: 1,
@@ -80,7 +80,7 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
         answer_summary:
           "待機児童数は前年比30人減の120人。保育所の新設・増設に加え、処遇改善加算を活用した保育士確保に取り組んでいる。令和9年度中の解消を目指す。",
         answerer_role: "子ども未来局長",
-        answerer_name: "田中一郎",
+        answerer_name: "サンプル担当者1",
       },
       {
         title: "市営スポーツ施設の老朽化対策",
@@ -89,7 +89,7 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
         answer_summary:
           "長寿命化計画に基づき令和9〜11年度で大規模改修を実施予定。国の社会資本整備総合交付金を最大限活用する。",
         answerer_role: "市民局長",
-        answerer_name: "舟越伸一",
+        answerer_name: "サンプル担当者2",
       },
       {
         title: "漁港の管理体制の強化",
@@ -98,7 +98,7 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
         answer_summary:
           "年次点検に基づき優先度の高い箇所から順次修繕を実施。地元漁協と定期的な協議の場を設け、現場ニーズを計画に反映している。",
         answerer_role: "農林水産局長",
-        answerer_name: "坂本健二",
+        answerer_name: "サンプル担当者3",
       },
     ],
     raw_text: null,
@@ -111,23 +111,23 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
   {
     id: "q-002",
     council_session_id: "session-r7-5",
-    questioner_name: "堀内徹夫",
+    questioner_name: "サンプル議員B",
     politician_id: null,
-    questioner_party: "自民党福岡市議団",
+    questioner_party: "サンプル会派B",
     questioner_number: 2,
     session_day: 1,
     question_order: 2,
     summary:
-      "福岡市の防災・減災対策と、能登半島地震を踏まえた木造密集市街地の耐震化促進について質問した。",
+      "市の防災・減災対策と、木造密集市街地の耐震化促進について質問した。",
     topics: [
       {
         title: "木造密集市街地の耐震化促進",
         question_summary:
-          "能登半島地震の教訓を踏まえ、博多区・中央区の木造密集市街地における耐震診断・改修の補助制度拡充を求める。",
+          "近年の震災の教訓を踏まえ、木造密集市街地における耐震診断・改修の補助制度拡充を求める。",
         answer_summary:
           "令和8年度から耐震改修補助の上限額を100万円から150万円に引き上げ。無料耐震診断の周知強化と戸別訪問も実施する。",
         answerer_role: "住宅都市局長",
-        answerer_name: "松本雅彦",
+        answerer_name: "サンプル担当者4",
       },
       {
         title: "避難所運営の改善",
@@ -136,7 +136,7 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
         answer_summary:
           "マンホールトイレの設置箇所を現在の80カ所から令和9年度末までに120カ所に拡大。ペット同行避難は専用スペース設置を全避難所に展開する。",
         answerer_role: "市民局長",
-        answerer_name: "舟越伸一",
+        answerer_name: "サンプル担当者2",
       },
     ],
     raw_text: null,
@@ -149,9 +149,9 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
   {
     id: "q-003",
     council_session_id: "session-r7-5",
-    questioner_name: "中山郁美",
+    questioner_name: "サンプル議員C",
     politician_id: null,
-    questioner_party: "公明党福岡市議団",
+    questioner_party: "サンプル会派C",
     questioner_number: 3,
     session_day: 2,
     question_order: 1,
@@ -165,7 +165,7 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
         answer_summary:
           "デマンド型交通の試験導入を令和8年度に3地区で開始予定。タクシー助成についても対象年齢・回数の拡充を検討中。",
         answerer_role: "道路下水道局長",
-        answerer_name: "吉田浩二",
+        answerer_name: "サンプル担当者5",
       },
       {
         title: "デジタルデバイド解消",
@@ -174,7 +174,7 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
         answer_summary:
           "地域コミュニティセンターでの月2回の講習会を令和8年度から週1回に増やす。図書館でのタブレット貸出も拡大する。",
         answerer_role: "総務企画局長",
-        answerer_name: "川原正人",
+        answerer_name: "サンプル担当者6",
       },
       {
         title: "学校給食の無償化",
@@ -183,7 +183,7 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
         answer_summary:
           "現時点では全面無償化は財源確保が課題。多子世帯への一部補助拡充を令和8年度予算で検討する。",
         answerer_role: "教育長",
-        answerer_name: "星野泰三",
+        answerer_name: "サンプル担当者7",
       },
     ],
     raw_text: null,
@@ -196,9 +196,9 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
   {
     id: "q-004",
     council_session_id: "session-r7-5",
-    questioner_name: "新村まさる",
+    questioner_name: "サンプル議員D",
     politician_id: null,
-    questioner_party: "新しい風ふくおか",
+    questioner_party: "サンプル会派D",
     questioner_number: 4,
     session_day: 2,
     question_order: 2,
@@ -212,7 +212,7 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
         answer_summary:
           "令和7年度末時点で市有施設の32%に設置完了。PPAモデルを活用し令和10年度に50%達成を目指す。",
         answerer_role: "環境局長",
-        answerer_name: "林田将也",
+        answerer_name: "サンプル担当者8",
       },
       {
         title: "家庭向け省エネ補助の拡充",
@@ -221,7 +221,7 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
         answer_summary:
           "令和8年4月から住宅エネルギー相談窓口を各区役所に設置。国・県・市の補助を一括案内する体制を整備する。",
         answerer_role: "環境局長",
-        answerer_name: "林田将也",
+        answerer_name: "サンプル担当者8",
       },
     ],
     raw_text: null,
@@ -234,32 +234,31 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
   {
     id: "q-005",
     council_session_id: "session-r7-5",
-    questioner_name: "倉元達朗",
+    questioner_name: "サンプル議員E",
     politician_id: null,
-    questioner_party: "自民党福岡市議団",
+    questioner_party: "サンプル会派B",
     questioner_number: 5,
     session_day: 3,
     question_order: 1,
-    summary:
-      "福岡空港の機能強化・都心部の渋滞対策・地下鉄七隈線延伸について質問した。",
+    summary: "空港の機能強化・都心部の渋滞対策・地下鉄延伸について質問した。",
     topics: [
       {
-        title: "福岡空港第2滑走路の運用開始後の課題",
+        title: "空港第2滑走路の運用開始後の課題",
         question_summary:
           "第2滑走路運用開始後の騒音問題への対応と、周辺住民への説明状況を問う。",
         answer_summary:
           "騒音測定局を新たに3カ所追加設置。住民説明会を年4回開催し、防音工事助成の対象区域拡大も検討中。",
         answerer_role: "市長",
-        answerer_name: "髙島宗一郎",
+        answerer_name: "サンプル市長",
       },
       {
         title: "都心部の慢性的渋滞解消",
         question_summary:
-          "博多駅周辺の渋滞が慢性化している。信号制御の最適化とパークアンドライドの拡充策を問う。",
+          "駅周辺の渋滞が慢性化している。信号制御の最適化とパークアンドライドの拡充策を問う。",
         answer_summary:
           "AIを活用した信号制御最適化を令和8年度から主要交差点30カ所に導入。パークアンドライド駐車場を2カ所新設予定。",
         answerer_role: "道路下水道局長",
-        answerer_name: "吉田浩二",
+        answerer_name: "サンプル担当者5",
       },
     ],
     raw_text: null,
@@ -272,9 +271,9 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
   {
     id: "q-006",
     council_session_id: "session-r7-5",
-    questioner_name: "天野こう",
+    questioner_name: "サンプル議員F",
     politician_id: null,
-    questioner_party: "日本共産党福岡市議団",
+    questioner_party: "サンプル会派E",
     questioner_number: 6,
     session_day: 3,
     question_order: 2,
@@ -284,11 +283,11 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
       {
         title: "国民健康保険料の引き下げ",
         question_summary:
-          "福岡市の国保料は政令市の中でも高水準。一般会計からの繰り入れを増やし引き下げを求める。",
+          "市の国保料は近隣自治体と比べて高水準。一般会計からの繰り入れを増やし引き下げを求める。",
         answer_summary:
           "国保の財政運営は都道府県単位に移行しており、市単独での引き下げは困難。国・県への要請を続ける。",
         answerer_role: "保健医療局長",
-        answerer_name: "中村仁志",
+        answerer_name: "サンプル担当者9",
       },
       {
         title: "子どもの貧困対策の強化",
@@ -297,7 +296,7 @@ export const mockGeneralQuestions: GeneralQuestion[] = [
         answer_summary:
           "令和8年度から子ども食堂への補助上限を年15万円から20万円に引き上げ。食材提供ネットワークの拡充も支援する。",
         answerer_role: "こども局長",
-        answerer_name: "浜田理恵",
+        answerer_name: "サンプル担当者10",
       },
     ],
     raw_text: null,

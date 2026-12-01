@@ -36,7 +36,7 @@ export function PoliticianDirectoryCard({ politician }: Props) {
       >
         <Avatar className="size-16 shrink-0">
           <AvatarImage src={politician.image_url ?? undefined} alt="" />
-          <AvatarFallback className="bg-oita-pink-light text-oita-pink">
+          <AvatarFallback className="bg-brand-light text-brand">
             {politician.name.slice(0, 1)}
           </AvatarFallback>
         </Avatar>
@@ -61,7 +61,7 @@ export function PoliticianDirectoryCard({ politician }: Props) {
               {hasHomepage && (
                 <span
                   title="公式HP"
-                  className="inline-flex items-center gap-1 rounded-full bg-oita-pink-light px-2 py-0.5 text-xs font-medium text-oita-pink"
+                  className="inline-flex items-center gap-1 rounded-full bg-brand-light px-2 py-0.5 text-xs font-medium text-brand"
                 >
                   <Globe aria-hidden="true" className="size-3" />
                   HP
@@ -70,7 +70,7 @@ export function PoliticianDirectoryCard({ politician }: Props) {
               {hasBlog && (
                 <span
                   title="ブログ・note"
-                  className="inline-flex items-center gap-1 rounded-full bg-oita-pink-light px-2 py-0.5 text-xs font-medium text-oita-pink"
+                  className="inline-flex items-center gap-1 rounded-full bg-brand-light px-2 py-0.5 text-xs font-medium text-brand"
                 >
                   <BookOpen aria-hidden="true" className="size-3" />
                   ブログ
@@ -79,7 +79,7 @@ export function PoliticianDirectoryCard({ politician }: Props) {
               {hasSns && (
                 <span
                   title="SNS"
-                  className="inline-flex items-center gap-1 rounded-full bg-oita-pink-light px-2 py-0.5 text-xs font-medium text-oita-pink"
+                  className="inline-flex items-center gap-1 rounded-full bg-brand-light px-2 py-0.5 text-xs font-medium text-brand"
                 >
                   <Share2 aria-hidden="true" className="size-3" />
                   SNS

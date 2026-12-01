@@ -23,7 +23,7 @@ const icons = {
 export function HomeCouncilHeading({ content }: { content: HomepageContent }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="inline-flex items-center rounded-full border border-oita-pink-accent bg-oita-pink-light px-3 py-1 text-[10px] font-bold text-oita-pink">
+      <span className="inline-flex items-center rounded-full border border-brand-accent bg-brand-light px-3 py-1 text-[10px] font-bold text-brand">
         {content.councilBadge}
       </span>
       <h2 className="text-2xl font-bold text-mirai-text md:text-3xl">

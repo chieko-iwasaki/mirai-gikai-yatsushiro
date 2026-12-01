@@ -17,11 +17,11 @@ function icon(direction: ChangeDirection) {
 function colorClass(direction: ChangeDirection): string {
   switch (direction) {
     case "up":
-      return "text-jimu-up";
+      return "text-trend-up";
     case "down":
-      return "text-jimu-down";
+      return "text-trend-down";
     default:
-      return "text-jimu-flat";
+      return "text-trend-flat";
   }
 }
 

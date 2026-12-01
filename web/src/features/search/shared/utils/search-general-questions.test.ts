@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { OitaGeneralQuestion } from "@/app/dev/features/general-questions/oita-prototype/_lib/oita-prototype-helpers";
+import type { QuestionBrowserItem } from "@/features/general-questions/shared/utils/general-question-view";
 import { filterSearchGeneralQuestions } from "./search-general-questions";
 
-const SAMPLE: OitaGeneralQuestion[] = [
+const SAMPLE: QuestionBrowserItem[] = [
   {
     id: "gq-1",
     sessionLabel: "令和8年 第2回定例会",

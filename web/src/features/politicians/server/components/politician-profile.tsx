@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { siteConfig } from "@/config/site.config";
 import { findCommitteeList } from "@/features/committee-minutes/server/repositories/meeting-repository";
 import { findPublishedGeneralQuestionsByPoliticianId } from "@/features/general-questions/server/repositories/general-questions-repository";
 import { OfficeTermList } from "../../shared/components/office-term-list";
@@ -108,16 +109,16 @@ export async function PoliticianProfile({ id }: PoliticianProfileProps) {
         市長・議員紹介へ戻る
       </Link>
 
-      <section className="mt-6 border-b border-oita-pink-accent pb-7">
+      <section className="mt-6 border-b border-brand-accent pb-7">
         {!politician.is_current && (
           <p className="mb-4 font-semibold text-mirai-text">
-            元大分市議会議員（以下は退任時点の紹介情報です）
+            元{siteConfig.councilName}議員（以下は退任時点の紹介情報です）
           </p>
         )}
         <div className="flex items-center gap-5">
           <Avatar className="size-20 shrink-0">
             <AvatarImage src={politician.image_url ?? undefined} alt="" />
-            <AvatarFallback className="bg-oita-pink-light text-xl text-oita-pink">
+            <AvatarFallback className="bg-brand-light text-xl text-brand">
               {politician.name.slice(0, 1)}
             </AvatarFallback>
           </Avatar>
@@ -177,8 +178,8 @@ export async function PoliticianProfile({ id }: PoliticianProfileProps) {
         {politician.is_current &&
           (politician.address || politician.contact) && (
             <p className="mt-4 text-xs text-mirai-text-muted">
-              ※
-              住所・電話番号などの基本情報は大分市議会ホームページからの転載です。
+              ※ 住所・電話番号などの基本情報は{siteConfig.councilName}
+              ホームページからの転載です。
             </p>
           )}
       </section>
@@ -201,7 +202,7 @@ export async function PoliticianProfile({ id }: PoliticianProfileProps) {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-oita-pink-accent bg-card px-4 py-2 text-sm font-semibold text-mirai-text transition-colors hover:border-primary hover:bg-oita-pink-light"
+                  className="inline-flex items-center gap-2 rounded-lg border border-brand-accent bg-card px-4 py-2 text-sm font-semibold text-mirai-text transition-colors hover:border-primary hover:bg-brand-light"
                 >
                   {renderPlatformIcon(item.platform)}
                   <span>{item.label}</span>
@@ -240,7 +241,7 @@ export async function PoliticianProfile({ id }: PoliticianProfileProps) {
               <Link
                 key={gq.id}
                 href={`/general-questions?id=${gq.id}`}
-                className="flex items-center justify-between gap-4 rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary hover:bg-oita-pink-light/30"
+                className="flex items-center justify-between gap-4 rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary hover:bg-brand-light/30"
               >
                 <div className="min-w-0 space-y-1">
                   <p className="text-sm font-bold text-mirai-text">

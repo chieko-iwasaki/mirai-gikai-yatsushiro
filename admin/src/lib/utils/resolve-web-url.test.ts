@@ -13,15 +13,15 @@ describe("resolveWebUrl", () => {
   });
 
   it("VercelでURL未設定なら公開WebのURLを使う", () => {
-    expect(resolveWebUrl(undefined, true)).toBe(
-      "https://mirai-gikai-oitacity-web.vercel.app"
+    expect(resolveWebUrl(undefined, true, "https://web.example.com")).toBe(
+      "https://web.example.com"
     );
   });
 
   it("Vercelでlocalhostが指定されても公開WebのURLに置き換える", () => {
-    expect(resolveWebUrl("http://localhost:3000", true)).toBe(
-      "https://mirai-gikai-oitacity-web.vercel.app"
-    );
+    expect(
+      resolveWebUrl("http://localhost:3000", true, "https://web.example.com")
+    ).toBe("https://web.example.com");
   });
 
   it("Vercelで指定された公開WebのURLを使う", () => {

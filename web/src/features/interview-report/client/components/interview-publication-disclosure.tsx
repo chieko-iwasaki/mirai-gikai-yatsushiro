@@ -24,7 +24,8 @@ export function InterviewPublicationDisclosure() {
     <div className="space-y-4">
       <CheckListItem>
         公開を許可すると、今後{siteConfig.siteName}
-        にあなたの意見の要約や市とのつながり・賛否などが掲載されることがあります。
+        にあなたの意見の要約や{siteConfig.cityName}
+        とのつながり・賛否などが掲載されることがあります。
       </CheckListItem>
       <CheckListItem>
         会話ログは入力した内容を含めて全文公開されます。記事に採用される前でも、URLを知っている人が閲覧できます。

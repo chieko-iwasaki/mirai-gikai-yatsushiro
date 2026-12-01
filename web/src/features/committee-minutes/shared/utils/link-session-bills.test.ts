@@ -348,7 +348,7 @@ describe("linkSessionBills", () => {
       [
         {
           number: "議第57号",
-          name: "大分市個人番号の利用及び特定個人情報の提供に関する条例の一部改正について",
+          name: "○○市個人番号の利用及び特定個人情報の提供に関する条例の一部改正について",
           description: null,
           result: null,
         },
@@ -379,7 +379,7 @@ describe("linkSessionBills", () => {
   describe("budget bill department-specific matching", () => {
     const inoshishiPublishedBill = {
       id: "inoshishi-bill",
-      name: "令和8年度大分市一般会計予算（農林水産部所管分：農林水産業費・災害復旧費）",
+      name: "令和8年度○○市一般会計予算（農林水産部所管分：農林水産業費・災害復旧費）",
       bill_number: "令和8年 議第1号",
       sessionName: "令和8年第1回定例会",
       sessionStartDate: null,
@@ -391,7 +391,7 @@ describe("linkSessionBills", () => {
         [
           {
             number: "議第1号",
-            name: "令和8年度大分市一般会計予算（農林水産部所管分：農林水産業費・災害復旧費）",
+            name: "令和8年度○○市一般会計予算（農林水産部所管分：農林水産業費・災害復旧費）",
             description: null,
             result: null,
           },
@@ -408,7 +408,7 @@ describe("linkSessionBills", () => {
         [
           {
             number: "議第1号",
-            name: "令和8年度大分市一般会計予算",
+            name: "令和8年度○○市一般会計予算",
             description: null,
             result: null,
           },

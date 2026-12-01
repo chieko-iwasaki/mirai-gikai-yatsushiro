@@ -16,6 +16,7 @@ import {
   INTERVIEW_CONTINUE_REQUEST_MESSAGE,
   INTERVIEW_SUMMARY_REQUEST_MESSAGE,
 } from "../utils/interview-wrap-up";
+import { siteConfig } from "@/config/site.config";
 
 const { mockSubmit, mockState } = vi.hoisted(() => ({
   mockSubmit: vi.fn(),
@@ -378,7 +379,7 @@ describe("インタビューのまとめへの案内", () => {
 
     expect(screen.getByText("交通への意見")).toBeInTheDocument();
     expect(screen.getByText(/市とのつながり：/)).toHaveTextContent(
-      "大分市在住"
+      `${siteConfig.cityName}在住`
     );
     await user.click(
       screen.getByRole("button", { name: "レポート内容に同意して提出" })
@@ -441,13 +442,13 @@ describe("インタビューのまとめへの案内", () => {
         billId="bill-1"
         sessionId="session-1"
         initialMessages={initialMessages(0)}
-        initialNickname="おおいた好き"
+        initialNickname="まち好き"
       />
     );
 
     const input = screen.getByPlaceholderText(
-      "例: おおいた太郎、みらい子（未入力でもOK）"
+      siteConfig.interviewTone.nicknamePlaceholder
     );
-    expect(input).toHaveValue("おおいた好き");
+    expect(input).toHaveValue("まち好き");
   });
 });

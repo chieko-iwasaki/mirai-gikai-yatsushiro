@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site.config";
 import type { BillWithContent } from "@/features/bills/shared/types";
 
 type InterviewConfig = {
@@ -12,10 +13,13 @@ export function buildSummarySystemPrompt({
   bill,
   interviewConfig,
   messages,
+  cityName = siteConfig.cityName,
 }: {
   bill: BillWithContent | null;
   interviewConfig: InterviewConfig;
   messages: Array<{ role: string; content: string; id?: string }>;
+  /** 自治体名（未指定時は siteConfig.cityName） */
+  cityName?: string;
 }): string {
   const billName = bill?.name || "";
   const billTitle = bill?.bill_content?.title || "";
@@ -78,10 +82,10 @@ ${conversationLog}
 - 例：「物流業者」「主婦」「教師」「IT企業経営者」など
 - **重要**: 必ず10文字以内にすること
 
-### 6. municipality_connection（大分市とのつながり）
-- 最初の質問「はじめに、あなたと大分市とのつながりを教えちょくれ」へのユーザーの回答のみから、以下の値を1つ選んでください:
-  - resident: 「大分市に住んでいる」
-  - connected: 「大分市に通勤・通学している、または出身などでゆかりがある」
+### 6. municipality_connection（${cityName}とのつながり）
+- 最初の質問（あなたと${cityName}とのつながりを尋ねる質問）へのユーザーの回答のみから、以下の値を1つ選んでください:
+  - resident: 「${cityName}に住んでいる」
+  - connected: 「${cityName}に通勤・通学している、または出身などでゆかりがある」
   - other: 「その他」
 - 回答がない、または分類できない場合はnullにしてください。推測で補わないでください。
 - この情報はsummary（主張の要約）やrole（記事テーマとの関わり）に混ぜず、独立した属性として扱ってください。

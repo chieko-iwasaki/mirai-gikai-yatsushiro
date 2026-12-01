@@ -9,10 +9,13 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import type { PrefKpiItem, ReiwaYear } from "../../shared/types/jimu-jigyo";
+import type {
+  EvaluationKpiItem,
+  ReiwaYear,
+} from "../../shared/types/jimu-jigyo";
 
 type Props = {
-  kpi: PrefKpiItem;
+  kpi: EvaluationKpiItem;
 };
 
 function toNum(val: unknown): number | null {
@@ -76,7 +79,7 @@ export function KpiTrendChart({ kpi }: Props) {
         />
         <Line
           dataKey="実績"
-          stroke="var(--color-jimu-up)"
+          stroke="var(--color-trend-up)"
           strokeWidth={2}
           dot={{ r: 4 }}
           connectNulls={false}

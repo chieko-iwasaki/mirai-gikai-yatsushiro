@@ -39,6 +39,14 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
   const siteName = pick(env.siteName, `みらいぎかいっち＠${cityName}`);
   // 「大分市」→「大分市民」、「○○町」→「○○町民」、「○○県」→「○○県民」
   const residentLabel = `${cityName}民`;
+  // 「○○市」→「市長」、「○○町」→「町長」、「○○村」→「村長」、「○○県」→「知事」
+  const mayorLabel = cityName.endsWith("県")
+    ? "知事"
+    : cityName.endsWith("町")
+      ? "町長"
+      : cityName.endsWith("村")
+        ? "村長"
+        : "市長";
   const interviewTone: InterviewToneConfig = localizeTone(
     resolveInterviewTone(env.interviewTone),
     { resident: residentLabel, councilName, cityName }
@@ -54,6 +62,8 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
     councilName,
     /** 住民の呼称（AIプロンプト等で使用）例: 大分市民 / ○○町民 / ○○県民 */
     residentLabel,
+    /** 首長の役職名 例: 市長 / 町長 / 村長 / 知事 */
+    mayorLabel,
     /**
      * 会期スケジュール（DBの定例会に加えて、トップの開会ステータスに使用）
      * 例: { name: "令和8年第4回", start_date: "2026-11-30", end_date: "2026-12-14" }

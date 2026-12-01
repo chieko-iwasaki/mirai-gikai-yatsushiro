@@ -126,7 +126,7 @@ export function NewPostBadge({
 
   return (
     <span
-      className="mr-2 inline-flex shrink-0 items-center rounded-full bg-oita-pink-light px-2 py-0.5 align-middle text-xs font-bold leading-4 text-mirai-text"
+      className="mr-2 inline-flex shrink-0 items-center rounded-full bg-brand-light px-2 py-0.5 align-middle text-xs font-bold leading-4 text-mirai-text"
       title={`${description}の投稿です`}
     >
       NEW<span className="sr-only">（{description}）</span>

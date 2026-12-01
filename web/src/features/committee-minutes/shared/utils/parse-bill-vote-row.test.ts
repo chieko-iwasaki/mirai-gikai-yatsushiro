@@ -8,8 +8,7 @@ const baseRow = {
   target_title: "工事請負契約の締結について（佐賀関復興市営住宅建設事業）",
   meeting: "令和8年第3回定例会（9月15日議決分）",
   decision_date: "2026-09-15",
-  source_url:
-    "https://www.city.oita.oita.jp/o186/shigikai/kaiginokekka/documents/giketukekka0928.pdf",
+  source_url: "https://example.com/votes/result.pdf",
   source_page: 2,
   scope_note: null,
   created_at: "2026-12-01T00:00:00Z",
@@ -39,8 +38,7 @@ describe("parseBillVoteRow", () => {
       targetTitle: "工事請負契約の締結について（佐賀関復興市営住宅建設事業）",
       meeting: "令和8年第3回定例会（9月15日議決分）",
       decisionDate: "2026-09-15",
-      sourceUrl:
-        "https://www.city.oita.oita.jp/o186/shigikai/kaiginokekka/documents/giketukekka0928.pdf",
+      sourceUrl: "https://example.com/votes/result.pdf",
       sourcePage: 2,
       votes: [
         {

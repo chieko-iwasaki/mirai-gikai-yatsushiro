@@ -60,7 +60,7 @@ export function PoliticianSpeechSection({
                       )}
                       {highlight.title}
                     </h3>
-                    <blockquote className="mt-3 whitespace-pre-line border-l-2 border-oita-pink-accent pl-3 text-sm leading-7 text-mirai-text">
+                    <blockquote className="mt-3 whitespace-pre-line border-l-2 border-brand-accent pl-3 text-sm leading-7 text-mirai-text">
                       「{highlight.quote}」
                     </blockquote>
                     {highlight.context && (
@@ -78,7 +78,7 @@ export function PoliticianSpeechSection({
                         meeting_id: highlight.meetingId,
                         session_id: highlight.sessionId,
                       })}
-                      className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-mirai-text underline decoration-oita-pink underline-offset-4 hover:decoration-mirai-text"
+                      className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-mirai-text underline decoration-brand underline-offset-4 hover:decoration-mirai-text"
                     >
                       この議事録を見る <span aria-hidden="true">→</span>
                     </Link>

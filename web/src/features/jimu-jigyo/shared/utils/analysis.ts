@@ -5,13 +5,13 @@ import type {
   JimuJigyoAnalysis,
   JimuJigyoData,
   KpiAnalysisResult,
-  PrefKpiItem,
+  EvaluationKpiItem,
   ReiwaYear,
 } from "../types/jimu-jigyo";
 import { getBudgetEntry } from "./budget-accessor";
 
-// 福岡県版の3軸方向分析。
-// - KPI: 成果指標[0] の 実績R(n-1)→R(n)。県は達成率列がないため 実績/目標 の生値で算出
+// 3軸方向分析。
+// - KPI: 成果指標[0] の 実績R(n-1)→R(n)。達成率列がないため 実績/目標 の生値で算出
 // - 予算: 決算R(n-1)→決算R(n)（過年度突合済み事業のみ）＋ 当初R(n+1)→R(n+2) の次年度方向
 // - 効率: 目標達成率の平均 ÷ 歳出 の前年比（両年度の決算が揃う事業のみ）
 // 方向閾値は市版同様 ±5%。
@@ -55,7 +55,7 @@ function pct(rate: number): string {
 }
 
 /** 達成率(%) = 実績 / 目標 × 100。定性目標や欠測は null */
-function achievement(kpi: PrefKpiItem, year: ReiwaYear): number | null {
+function achievement(kpi: EvaluationKpiItem, year: ReiwaYear): number | null {
   const actual = toNum(kpi.実績?.[year]);
   const target = toNum(kpi.目標?.[year]);
   if (actual === null || target === null || target === 0) return null;
@@ -146,7 +146,7 @@ export function analyzeBudget(
 ): BudgetAnalysisResult {
   const n = Number(year.replace(/^r/i, ""));
   // 当初予算の前年比（R(n+1)当初 → R(n+2)当初）。
-  // 県の評価書は「前年度決算・当年度当初・翌年度当初」の3点しか載せないため、
+  // 評価書は「前年度決算・当年度当初・翌年度当初」の3点しか載せないため、
   // 同一基準で比較できるのは当初予算どうしだけ。これを予算軸の主指標とする。
   // 決算と当初は性質が異なり（決算は補正後の実績、当初は補正前の計上額）、
   // 直接比較すると補正の有無だけで増減が出てしまうため主指標には使わない。

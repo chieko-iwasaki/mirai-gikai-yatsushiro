@@ -16,7 +16,7 @@ const politician: Politician = {
   name_kana: "ぎいん",
   birth_date: null,
   election_count: 1,
-  faction: " 地域政党おおいた。 ",
+  faction: " 地域政党サンプル。 ",
   standing_committee: null,
   special_committee: null,
   address: null,
@@ -41,14 +41,14 @@ describe("PoliticiansFactionSection", () => {
     const headingId = getFactionDirectorySectionId(group.displayName);
     const heading = container.querySelector("h3");
     expect(heading?.id).toBe(headingId);
-    expect(heading?.textContent).toBe("地域政党おおいた。");
+    expect(heading?.textContent).toBe("地域政党サンプル。");
     expect(heading?.classList.contains("scroll-mt-24")).toBe(true);
     expect(
       container.querySelector("section")?.getAttribute("aria-labelledby")
     ).toBe(headingId);
     expect(
       getFactionDirectoryLink(
-        "地域政党おおいた。",
+        "地域政党サンプル。",
         new Set([group.displayName])
       ).href
     ).toBe(`/politicians#${headingId}`);

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { getBillById } from "@/features/bills/server/loaders/get-bill-by-id";
 import { BillDetailLayout } from "@/features/bills/server/components/bill-detail/bill-detail-layout";
+import { siteConfig } from "@/config/site.config";
 import { env } from "@/lib/env";
 
 interface BillDetailPageProps {
@@ -25,7 +26,10 @@ export async function generateMetadata({
 
   // bill_contentのsummaryがあればそれを使用、なければデフォルト値を使用
   const description = bill.bill_content?.summary || "議案の詳細情報";
-  const defaultOgpUrl = new URL("/ogp-oita-city.jpg", env.webUrl).toString();
+  const defaultOgpUrl = new URL(
+    siteConfig.assets.ogpImage,
+    env.webUrl
+  ).toString();
 
   // シェア用OGP画像（share_thumbnail_url > thumbnail_url > デフォルト）
   // ページ表示用のthumbnail_urlとは別に、SNSシェア用の画像を優先

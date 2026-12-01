@@ -41,17 +41,25 @@ export function About({
             <summary className="cursor-pointer list-none text-sm font-bold leading-snug text-home-about-title">
               みらいぎかいっちの目的とポリシー
               <span className="mt-0.5 block text-xs sm:text-sm">
-                （押したら見れるで！）
+                （
+                {siteConfig.interviewTone.dialectName
+                  ? "押したら見れるで！"
+                  : "クリックで開きます"}
+                ）
               </span>
             </summary>
             <div className="mt-4 space-y-4 border-t border-gray-200 pt-4 text-[13px] leading-relaxed">
               <p>
-                このサイトは、大分市議会の審議内容をAIを通じて分かりやすくすることで、市民の皆さんにより身近に感じてもらうことを目的としています。
+                このサイトは、{siteConfig.councilName}
+                の審議内容をAIを通じて分かりやすくすることで、
+                {siteConfig.residentLabel}
+                の皆さんにより身近に感じてもらうことを目的としています。
               </p>
               <ul className="list-disc space-y-2 pl-5">
                 <li>
                   <strong>免責事項：</strong>
-                  本サイトは政党チームみらいや大分市議会が運営しているものではありません。
+                  本サイトは政党チームみらいや{siteConfig.councilName}
+                  が運営しているものではありません。
                 </li>
                 <li>
                   <strong>運営について：</strong>
@@ -59,7 +67,8 @@ export function About({
                 </li>
                 <li>
                   <strong>情報の更新について：</strong>
-                  大分市議会の公式議事録は次回議会の前日に公表されるため、掲載内容の反映には時間差があります。
+                  {siteConfig.councilName}
+                  の公式議事録は次回議会の前日に公表されるため、掲載内容の反映には時間差があります。
                 </li>
                 <li>
                   <strong>対話の活用：</strong>
@@ -67,36 +76,47 @@ export function About({
                 </li>
                 <li>
                   <strong>情報の正確性：</strong>
-                  AIを使って情報を整理しています。正確な情報は大分市議会の公式資料をご確認ください。
+                  AIを使って情報を整理しています。正確な情報は
+                  {siteConfig.councilName}の公式資料をご確認ください。
                 </li>
-                <li>
-                  <strong>GitHub：</strong>
-                  本サイトのソースコードはGitHub（github.com/shiosasa/mirai-gikai-oitacity）にて公開しています。
-                </li>
+                {siteConfig.externalLinks.github && (
+                  <li>
+                    <strong>GitHub：</strong>
+                    本サイトのソースコードはGitHub（
+                    {siteConfig.externalLinks.github.replace(
+                      /^https?:\/\//,
+                      ""
+                    )}
+                    ）にて公開しています。
+                  </li>
+                )}
               </ul>
             </div>
           </details>
 
           <div className="space-y-2">
-            <p className="text-sm leading-relaxed text-mirai-text-secondary">
-              ほかの地域の地方版も、全国のリンク集から見られます。
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                asChild
-                variant="outline"
-                className="h-auto w-fit rounded-full px-5 py-2.5"
-              >
-                <a
-                  href={siteConfig.externalLinks.localPortal}
-                  target="_blank"
-                  rel="noopener noreferrer"
+            {siteConfig.externalLinks.localPortal && (
+              <>
+                <p className="text-sm leading-relaxed text-mirai-text-secondary">
+                  ほかの地域の地方版も、全国のリンク集から見られます。
+                </p>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-auto w-fit rounded-full px-5 py-2.5"
                 >
-                  全国「地方版みらい議会」リンク集
-                  <ExternalLink aria-hidden="true" className="size-4" />
-                </a>
-              </Button>
-
+                  <a
+                    href={siteConfig.externalLinks.localPortal}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    全国「地方版みらい議会」リンク集
+                    <ExternalLink aria-hidden="true" className="size-4" />
+                  </a>
+                </Button>
+              </>
+            )}
+            <div className="flex flex-wrap gap-2">
               {siteConfig.externalLinks.github && (
                 <Button
                   asChild

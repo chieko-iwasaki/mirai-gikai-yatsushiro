@@ -11,7 +11,7 @@ const input = {
   successorId: "2",
   seatNumber: null,
   termNumber: 1,
-  sourceUrl: "https://www.city.oita.oita.jp/",
+  sourceUrl: "https://www.example.com/",
 };
 describe("office changes", () => {
   it("allows confirming only a current term's missing start date", () => {

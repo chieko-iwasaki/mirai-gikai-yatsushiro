@@ -21,14 +21,14 @@ export function TopicVoicesSection({
     <section className="px-4 sm:px-6 pt-4 space-y-3">
       <h4 className="flex items-center gap-1.5 text-sm font-bold text-mirai-text">
         <NewPostBadge contentType="bill_articles" contentId={articleId} />
-        <MessageSquareQuote className="size-4 text-oita-pink" />
+        <MessageSquareQuote className="size-4 text-brand" />
         みんなの生の声
       </h4>
       <ul className="space-y-3">
         {voices.map((voice) => (
           <li
             key={voice.reportId}
-            className="rounded-lg border border-mirai-border bg-oita-pink-light/40 p-3 space-y-2"
+            className="rounded-lg border border-mirai-border bg-brand-light/40 p-3 space-y-2"
           >
             <NewPostBadge
               contentType="topic_voice"
@@ -59,7 +59,7 @@ export function TopicVoicesSection({
             </p>
             <Link
               href={`/report/${voice.reportId}`}
-              className="inline-block text-xs font-semibold text-oita-pink hover:underline"
+              className="inline-block text-xs font-semibold text-brand hover:underline"
             >
               インタビューレポートを読む →
             </Link>

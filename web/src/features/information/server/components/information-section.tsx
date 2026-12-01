@@ -16,7 +16,7 @@ export async function InformationSection() {
         className="flex items-center gap-2 text-2xl font-bold text-mirai-text"
       >
         <Image
-          src="/illustrations/sazanka.svg"
+          src="/illustrations/site-symbol.svg"
           alt=""
           width={44}
           height={40}

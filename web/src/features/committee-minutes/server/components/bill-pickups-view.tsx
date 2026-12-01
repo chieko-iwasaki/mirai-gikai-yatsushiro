@@ -3,7 +3,7 @@
 import { ArrowLeft, CalendarDays, Link2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { OitaPhotoBackground } from "@/components/layouts/oita-photo-background";
+import { PhotoBackground } from "@/components/layouts/photo-background";
 import { Button } from "@/components/ui/button";
 import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import type { BillPickupItem } from "../../shared/utils/build-bill-pickup-items";
@@ -127,7 +127,7 @@ export function BillPickupsView({
       </Link>
 
       <header className="relative isolate overflow-hidden rounded-2xl px-6 py-6">
-        <OitaPhotoBackground photo="wisteria-bridge" tone="pink" />
+        <PhotoBackground tone="pink" />
         <p className="text-xs font-medium text-primary-accent">ピックアップ</p>
         <h1 className="mt-2 text-xl font-bold text-mirai-text sm:text-2xl">
           {detailMode ? "議案詳細" : "議案一覧"}

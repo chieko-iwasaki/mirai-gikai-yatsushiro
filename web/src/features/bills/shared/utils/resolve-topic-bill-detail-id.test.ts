@@ -18,7 +18,7 @@ describe("resolveTopicBillDetailId", () => {
   it("does not substitute a theme article for an uncreated bill detail", () => {
     expect(
       resolveTopicBillDetailId(
-        "大分市学校給食費の管理に関する条例の一部改正について",
+        "○○市学校給食費の管理に関する条例の一部改正について",
         "【小中学校給食費無償化事業】9年間の負担はゼロに",
         "lunch-topic-detail",
         new Map()
@@ -29,7 +29,7 @@ describe("resolveTopicBillDetailId", () => {
   it("does not link an unrelated referenced bill to the topic detail", () => {
     expect(
       resolveTopicBillDetailId(
-        "令和8年度大分市一般会計予算",
+        "令和8年度○○市一般会計予算",
         "【小中学校給食費無償化事業】9年間の負担はゼロに",
         "lunch-topic-detail",
         new Map()

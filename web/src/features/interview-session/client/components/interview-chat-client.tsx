@@ -1,11 +1,13 @@
 "use client";
 
+import { buildChatWelcomeMessage } from "@mirai-gikai/shared/config/interview-tone";
 import { useCallback, useMemo, useState } from "react";
 import {
   Conversation,
   ConversationContent,
 } from "@/components/ai-elements/conversation";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site.config";
 import { submitInterviewNickname } from "../../server/actions/submit-interview-nickname";
 import { useInterviewChat } from "../hooks/use-interview-chat";
 import { useInterviewRating } from "../hooks/use-interview-rating";
@@ -26,6 +28,8 @@ import { InterviewSummaryInput } from "./interview-summary-input";
 import { InterviewWrapUpPrompt } from "./interview-wrap-up-prompt";
 import { NicknameDialog } from "./nickname-dialog";
 import { QuickReplyButtons } from "./quick-reply-buttons";
+
+const tone = siteConfig.interviewTone;
 
 interface InterviewChatClientProps {
   billId: string;
@@ -200,13 +204,9 @@ export function InterviewChatClient({
             {messages.length === 0 && !object && (
               <div className="flex flex-col gap-4">
                 <p className="text-sm font-bold leading-[1.8] text-mirai-text">
-                  あ、来てくれてありがとう！
-                  {billTitle ? `「${billTitle}」` : "この取り組み"}
-                  について、ざっくばらんにあなたの本音を教えてほしいっちゃ。
+                  {buildChatWelcomeMessage(tone, billTitle)}
                 </p>
-                <p className="text-sm text-gray-600">
-                  思ったことをそのまま話してくれたらいいけんな。
-                </p>
+                <p className="text-sm text-gray-600">{tone.chatWelcomeNote}</p>
               </div>
             )}
 

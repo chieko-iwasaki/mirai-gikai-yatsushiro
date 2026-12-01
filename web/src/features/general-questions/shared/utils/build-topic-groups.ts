@@ -241,7 +241,7 @@ const CATEGORY_MAP: Array<{
     ],
   },
   {
-    label: "行政・県政",
+    label: "行政・市政",
     iconName: "Landmark",
     keywords: ["防災庁", "副首都", "被害想定", "庁内連携", "組織改正"],
   },

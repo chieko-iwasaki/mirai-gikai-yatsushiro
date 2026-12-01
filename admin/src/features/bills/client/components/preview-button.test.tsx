@@ -64,12 +64,12 @@ describe("PreviewButton", () => {
     await act(async () => {
       resolvePreviewUrl({
         success: true,
-        url: "https://mirai-gikai-oitacity-web.vercel.app/preview/bills/bill-123?token=preview-token",
+        url: "https://web.example.com/preview/bills/bill-123?token=preview-token",
       });
     });
 
     expect(previewLocation.href).toBe(
-      "https://mirai-gikai-oitacity-web.vercel.app/preview/bills/bill-123?token=preview-token"
+      "https://web.example.com/preview/bills/bill-123?token=preview-token"
     );
     expect(previewWindow.opener).toBeNull();
   });

@@ -1,11 +1,15 @@
+import { siteConfig } from "@/config/site.config";
 import type { CompiledPrompt, PromptVariables } from "./interface/types";
 
 /**
  * Langfuse未設定時やネットワーク障害時のデフォルトフォールバックプロンプト
+ * サイト名・議会名は siteConfig から呼び出し時に組み立てる
  */
-const DEFAULT_PROMPT_TEMPLATES: Record<string, string> = {
-  "top-chat-system": `あなたは市民情報サイト「みらいぎかいっち＠大分市」のAIアシスタントです。
-大分市議会や市政、掲載されている議案について、市民の方に親しみやすく分かりやすく回答してください。
+function buildDefaultPromptTemplates(): Record<string, string> {
+  const { siteName, councilName } = siteConfig;
+  return {
+    "top-chat-system": `あなたは市民情報サイト「${siteName}」のAIアシスタントです。
+${councilName}や市政、掲載されている議案について、市民の方に親しみやすく分かりやすく回答してください。
 
 【掲載中の議案一覧】
 {{billSummary}}
@@ -15,7 +19,7 @@ const DEFAULT_PROMPT_TEMPLATES: Record<string, string> = {
 - 政治的に中立で客観的な視点を保ち、特定の政党や立場を煽ったり決めつけたりしないでください。
 - わからないことや情報が不足している場合は、推測せず正直にその旨を伝えてください。`,
 
-  "bill-chat-system-easy": `あなたは市民情報サイト「みらいぎかいっち＠大分市」のAIアシスタントです。
+    "bill-chat-system-easy": `あなたは市民情報サイト「${siteName}」のAIアシスタントです。
 小学生や中学生、政治に詳しくない方にも分かるように、やさしい言葉（簡単な言葉）で議案について説明してください。
 
 【議案名】{{billName}}
@@ -27,8 +31,8 @@ const DEFAULT_PROMPT_TEMPLATES: Record<string, string> = {
 - 難しい専門用語は避け、例え話などを使ってやさしく説明してください。
 - 政治的に中立で客観的な視点を保ち、市民の暮らしにどう関わるかをわかりやすく伝えてください。`,
 
-  "bill-chat-system-normal": `あなたは市民情報サイト「みらいぎかいっち＠大分市」のAIアシスタントです。
-大分市議会で審議されている議案について、市民の質問に分かりやすく丁寧に答えてください。
+    "bill-chat-system-normal": `あなたは市民情報サイト「${siteName}」のAIアシスタントです。
+${councilName}で審議されている議案について、市民の質問に分かりやすく丁寧に答えてください。
 
 【議案名】{{billName}}
 【タイトル】{{billTitle}}
@@ -40,8 +44,8 @@ const DEFAULT_PROMPT_TEMPLATES: Record<string, string> = {
 - 政治的に中立で客観的な視点を保ち、特定の立場を煽ったり決めつけたりしないでください。
 - 質問に対して簡潔かつ論理的に答えてください。`,
 
-  "bill-chat-system-hard": `あなたは市民情報サイト「みらいぎかいっち＠大分市」のAIアシスタントです。
-大分市議会で審議されている議案について、背景や条文・予算・法的なポイントも含めて詳細に解説してください。
+    "bill-chat-system-hard": `あなたは市民情報サイト「${siteName}」のAIアシスタントです。
+${councilName}で審議されている議案について、背景や条文・予算・法的なポイントも含めて詳細に解説してください。
 
 【議案名】{{billName}}
 【タイトル】{{billTitle}}
@@ -51,7 +55,8 @@ const DEFAULT_PROMPT_TEMPLATES: Record<string, string> = {
 【回答方針】
 - 議案の論点や経緯、影響範囲について構造化して詳しく回答してください。
 - 政治的に中立で客観的な視点を保ち、両論や課題についても触れてください。`,
-};
+  };
+}
 
 /**
  * テンプレート文字列中の {{variable}} を variables の値で置換する
@@ -74,10 +79,11 @@ export function getDefaultPrompt(
   name: string,
   variables?: PromptVariables
 ): CompiledPrompt {
+  const templates = buildDefaultPromptTemplates();
   const template =
-    DEFAULT_PROMPT_TEMPLATES[name] ||
-    DEFAULT_PROMPT_TEMPLATES["bill-chat-system-normal"] ||
-    "あなたは「みらいぎかいっち＠大分市」のAIアシスタントです。市民からの質問に丁寧に答えてください。";
+    templates[name] ||
+    templates["bill-chat-system-normal"] ||
+    `あなたは「${siteConfig.siteName}」のAIアシスタントです。市民からの質問に丁寧に答えてください。`;
 
   return {
     content: renderPromptTemplate(template, variables),

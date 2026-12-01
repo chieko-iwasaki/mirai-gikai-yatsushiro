@@ -63,7 +63,7 @@ function confirmPreview() {
 }
 
 describe("PoliticianManager", () => {
-  it("edits all public Oita fields, preserving identity and separate committees", async () => {
+  it("edits all public fields, preserving identity and separate committees", async () => {
     const saved: PoliticianProfileInput[] = [];
     let refreshed = 0;
     render(

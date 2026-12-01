@@ -1,6 +1,7 @@
 import { ArrowRight, ClipboardList } from "lucide-react";
 import Link from "next/link";
 import { YEAR_METADATA } from "@/features/jimu-jigyo/server/loaders/load-jimu-jigyo-list";
+import { siteConfig } from "@/config/site.config";
 
 export function JimuJigyoBanner() {
   const latest = YEAR_METADATA[0];
@@ -14,7 +15,8 @@ export function JimuJigyoBanner() {
         <div>
           <p className="font-bold text-mirai-text">事務事業評価</p>
           <p className="mt-0.5 text-sm text-mirai-text-secondary">
-            大分市の事業の見直し区分・KPI・予算・効率の動向を分析します
+            {siteConfig.cityName}
+            の事業の見直し区分・KPI・予算・効率の動向を分析します
           </p>
         </div>
       </div>

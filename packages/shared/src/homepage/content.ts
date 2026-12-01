@@ -1,333 +1,390 @@
+import { siteConfig } from "../config/site-config";
+
 type Field = {
   section: string;
   label: string;
-  kind: "text" | "body" | "image" | "link" | "optional-link" | "optional-text" | "date";
+  kind:
+    | "text"
+    | "body"
+    | "image"
+    | "link"
+    | "optional-link"
+    | "optional-text"
+    | "date";
   value: string;
 };
 
-export const homepageFields = {
-  heroBadge: {
-    section: "メイン画像・文章",
-    label: "肩書き",
-    kind: "text",
-    value: "大分の暮らしとつながる議会情報",
-  },
-  heroTitle: {
-    section: "メイン画像・文章",
-    label: "キャッチコピー",
-    kind: "text",
-    value: "「おおいたん市議会、いま何しよん？」",
-  },
-  heroSubtitle: {
-    section: "メイン画像・文章",
-    label: "サブコピー",
-    kind: "text",
-    value: "むずかしい議会をわかりやすく。",
-  },
-  heroImage: {
-    section: "メイン画像・文章",
-    label: "メイン背景画像",
-    kind: "image",
-    value: "/img/hero_background_pastel.png",
-  },
-  councilBadge: {
-    section: "案内バナー",
-    label: "議会のラベル",
-    kind: "text",
-    value: "議会",
-  },
-  councilTitle: {
-    section: "案内バナー",
-    label: "議会の見出し",
-    kind: "text",
-    value: "議会で話し合われよんこと",
-  },
-  questionsTitle: {
-    section: "案内バナー",
-    label: "一般質問の見出し",
-    kind: "text",
-    value: "一般質問",
-  },
-  questionsDescription: {
-    section: "案内バナー",
-    label: "一般質問の説明",
-    kind: "body",
-    value: "議員が市長や担当部局に質問した内容をわかりやすく解説します",
-  },
-  questionsUrl: {
-    section: "案内バナー",
-    label: "一般質問のリンク先（空欄で最新会期に自動設定）",
-    kind: "optional-link",
-    value: "",
-  },
-  topicsTitle: {
-    section: "案内バナー",
-    label: "トピックスの見出し",
-    kind: "text",
-    value: "トピックス",
-  },
-  topicsDescription: {
-    section: "案内バナー",
-    label: "トピックスの説明",
-    kind: "body",
-    value: "議会で話し合われている政策や課題を、わかりやすく翻訳した記事です",
-  },
-  topicsUrl: {
-    section: "案内バナー",
-    label: "トピックスのリンク先",
-    kind: "link",
-    value: "/topics",
-  },
-  committeesTitle: {
-    section: "案内バナー",
-    label: "本会議・委員会の見出し",
-    kind: "text",
-    value: "本会議・委員会",
-  },
-  committeesDescription: {
-    section: "案内バナー",
-    label: "本会議・委員会の説明",
-    kind: "body",
-    value: "議会でどんな議論があったかを分かりやすくまとめています",
-  },
-  committeesUrl: {
-    section: "案内バナー",
-    label: "本会議・委員会のリンク先",
-    kind: "link",
-    value: "/committees",
-  },
-  politiciansTitle: {
-    section: "案内バナー",
-    label: "市長・議員紹介の見出し",
-    kind: "text",
-    value: "市長・議員紹介",
-  },
-  politiciansDescription: {
-    section: "案内バナー",
-    label: "市長・議員紹介の説明",
-    kind: "body",
-    value: "大分市の市長と市議会議員を紹介します",
-  },
-  politiciansUrl: {
-    section: "案内バナー",
-    label: "市長・議員紹介のリンク先",
-    kind: "link",
-    value: "/politicians",
-  },
-  budgetTitle: {
-    section: "案内バナー",
-    label: "予算ビューの見出し",
-    kind: "text",
-    value: "予算ビュー",
-  },
-  budgetDescription: {
-    section: "案内バナー",
-    label: "予算ビューの説明",
-    kind: "body",
-    value: "大分市の予算の使い道や重点施策をわかりやすく解説します",
-  },
-  budgetUrl: {
-    section: "案内バナー",
-    label: "予算ビューのリンク先（空欄で非表示）",
-    kind: "optional-link",
-    value: "",
-  },
-  cityBadge: {
-    section: "大分市紹介",
-    label: "紹介ラベル",
-    kind: "text",
-    value: "このまちのこと",
-  },
-  cityTitle: {
-    section: "大分市紹介",
-    label: "紹介見出し",
-    kind: "text",
-    value: "大分市って、どんなまち？",
-  },
-  cityDescription: {
-    section: "大分市紹介",
-    label: "まちの紹介文",
-    kind: "body",
-    value:
-      "海も、川も、山も身近にある大分市。別府湾に面し、大分川・大野川が流れ、緑豊かな山々に囲まれています。大友宗麟の時代には海外との交流が盛んになり、府内のまちに歴史と文化が育まれました。",
-  },
-  cityImage: {
-    section: "大分市紹介",
-    label: "まちの背景写真",
-    kind: "image",
-    value: "/img/oita/river-koinobori.webp",
-  },
-  flowerTitle: {
-    section: "大分市紹介",
-    label: "花の見出し",
-    kind: "text",
-    value: "市の花・さざんか",
-  },
-  flowerImage: {
-    section: "大分市紹介",
-    label: "花の画像",
-    kind: "image",
-    value: "/illustrations/sazanka.svg",
-  },
-  flowerDescription: {
-    section: "大分市紹介",
-    label: "花の紹介文",
-    kind: "body",
-    value:
-      "大分市の市花は「サザンカ」です。1973年（昭和48年）9月1日に制定されました。大分市への親しみを込めて、このサイトのシンボルとしてもこの花を使っています。",
-  },
-  flowerLinkLabel: {
-    section: "大分市紹介",
-    label: "花のリンク表示名",
-    kind: "text",
-    value: "市の花を詳しく知る（大分市公式）",
-  },
-  flowerUrl: {
-    section: "大分市紹介",
-    label: "花のリンク先",
-    kind: "link",
-    value:
-      "https://www.city.oita.oita.jp/o001/shisejoho/annai/1118199188920.html",
-  },
-  treeTitle: {
-    section: "大分市紹介",
-    label: "木の見出し",
-    kind: "text",
-    value: "市の木・ホルトノキ",
-  },
-  treeDescription: {
-    section: "大分市紹介",
-    label: "木の紹介文",
-    kind: "body",
-    value:
-      "市木は「ホルトノキ」です。市花と同じ1973年9月1日に制定され、大分市の発展を象徴する木として選ばれています。",
-  },
-  treeLinkLabel: {
-    section: "大分市紹介",
-    label: "木のリンク表示名",
-    kind: "text",
-    value: "市の木を詳しく知る（大分市公式）",
-  },
-  treeUrl: {
-    section: "大分市紹介",
-    label: "木のリンク先",
-    kind: "link",
-    value:
-      "https://www.city.oita.oita.jp/o001/shisejoho/annai/1118206495123.html",
-  },
-  tourismTitle: {
-    section: "観光・グルメ",
-    label: "観光の見出し",
-    kind: "text",
-    value: "大分市を楽しむ",
-  },
-  tourismImage: {
-    section: "観光・グルメ",
-    label: "観光の背景写真",
-    kind: "image",
-    value: "/img/oita/yumeiro-performance.webp",
-  },
-  natureTitle: {
-    section: "観光・グルメ",
-    label: "自然と歴史の見出し",
-    kind: "text",
-    value: "自然と歴史に出会う",
-  },
-  natureDescription: {
-    section: "観光・グルメ",
-    label: "自然と歴史の紹介文",
-    kind: "body",
-    value:
-      "野生のニホンザルに出会える高崎山自然動物園、海の生きものを楽しめる「うみたまご」、まちなかで歴史を感じる府内城など、さまざまな見どころがあります。",
-  },
-  foodTitle: {
-    section: "観光・グルメ",
-    label: "食の見出し",
-    kind: "text",
-    value: "大分ならではの味",
-  },
-  foodDescription: {
-    section: "観光・グルメ",
-    label: "食の紹介文",
-    kind: "body",
-    value:
-      "佐賀関の関あじ・関さば、とり天や鶏めしなど、海と山の恵みを味わえるのも大分市の魅力です。",
-  },
-  tourismLinkLabel: {
-    section: "観光・グルメ",
-    label: "観光のリンク表示名",
-    kind: "text",
-    value: "観光・グルメを探す（おおいた市観光ナビ）",
-  },
-  tourismUrl: {
-    section: "観光・グルメ",
-    label: "観光のリンク先",
-    kind: "link",
-    value: "https://www.oishiimati-oita.jp/",
-  },
-  citySourceLabel: {
-    section: "観光・グルメ",
-    label: "市の公式出典の表示名",
-    kind: "text",
-    value: "大分市のあらまし（公式）",
-  },
-  citySourceUrl: {
-    section: "観光・グルメ",
-    label: "市の公式出典のリンク先",
-    kind: "link",
-    value:
-      "https://www.city.oita.oita.jp/o029/shisejoho/annai/1269431035754.html",
-  },
-  aboutTitle: {
-    section: "サイト紹介",
-    label: "サイト紹介の見出し",
-    kind: "text",
-    value: "みらいぎかいっちなんなん",
-  },
-  aboutBadge: {
-    section: "サイト紹介",
-    label: "サイト紹介ラベル",
-    kind: "text",
-    value: "みらいぎかいっち＠大分市とは",
-  },
-  aboutHeadline: {
-    section: "サイト紹介",
-    label: "サイト紹介のキャッチコピー（改行可）",
-    kind: "body",
-    value: "大分の暮らしと\n議会の話を、やさしくつなぐ",
-  },
-  aboutDescription: {
-    section: "サイト紹介",
-    label: "サイト紹介文",
-    kind: "body",
-    value:
-      "みらいぎかいっち＠大分市は、「おおいたん市議会っち何しよん？」「今、どんな議論しちょるん？」…そういう思いから作った、大分市議会を暮らしの視点でやさしく伝えるプラットフォームなんよ。市民の暮らしと政治が近づくように、わかりやすく整えて発信していくけん。",
-  },
-  sessionStatusName: {
-    section: "議会の活動ステータス",
-    label: "会期名（例: 令和8年第4回定例会、令和8年第1回臨時会）",
-    kind: "text",
-    value: "令和8年第4回定例会",
-  },
-  sessionStatusStartDate: {
-    section: "議会の活動ステータス",
-    label: "会期開始日（YYYY-MM-DD）",
-    kind: "date",
-    value: "2026-11-30",
-  },
-  sessionStatusEndDate: {
-    section: "議会の活動ステータス",
-    label: "会期終了日（YYYY-MM-DD）",
-    kind: "date",
-    value: "2026-12-14",
-  },
-  sessionStatusCustomText: {
-    section: "議会の活動ステータス",
-    label: "カスタム表示文言（空欄時は自動判定：開会中／閉会中）",
-    kind: "optional-text",
-    value: "",
-  },
-} satisfies Record<string, Field>;
+/** 画像の既定値（自治体ごとに管理画面から差し替える） */
+export const HOMEPAGE_PLACEHOLDER_IMAGE = "/img/placeholder-photo.png";
+
+export type HomepageMunicipality = {
+  siteName: string;
+  cityName: string;
+  councilName: string;
+  catchphrase: string;
+  subCatchphrase: string;
+  homeAgendaHeading: string;
+  /** 会期ステータスの初期値に使う直近の会期（未指定なら例示の値） */
+  session?: { name: string; startDate: string; endDate: string };
+};
+
+const FALLBACK_SESSION = {
+  name: "令和8年第4回定例会",
+  startDate: "2026-11-30",
+  endDate: "2026-12-14",
+};
+
+/**
+ * トップページの既定文言を自治体設定から組み立てる。
+ * 管理画面のトップページ編集で上書きできる初期値として使われる。
+ */
+export function createHomepageFields(municipality: HomepageMunicipality) {
+  const {
+    siteName,
+    cityName,
+    councilName,
+    catchphrase,
+    subCatchphrase,
+    homeAgendaHeading,
+  } = municipality;
+  const session = municipality.session ?? FALLBACK_SESSION;
+  const citySection = `${cityName}紹介`;
+
+  return {
+    heroBadge: {
+      section: "メイン画像・文章",
+      label: "肩書き",
+      kind: "text",
+      value: `${cityName}の暮らしとつながる議会情報`,
+    },
+    heroTitle: {
+      section: "メイン画像・文章",
+      label: "キャッチコピー",
+      kind: "text",
+      value: `「${catchphrase}」`,
+    },
+    heroSubtitle: {
+      section: "メイン画像・文章",
+      label: "サブコピー",
+      kind: "text",
+      value: subCatchphrase,
+    },
+    heroImage: {
+      section: "メイン画像・文章",
+      label: "メイン背景画像",
+      kind: "image",
+      value: "/img/hero_background_pastel.png",
+    },
+    councilBadge: {
+      section: "案内バナー",
+      label: "議会のラベル",
+      kind: "text",
+      value: "議会",
+    },
+    councilTitle: {
+      section: "案内バナー",
+      label: "議会の見出し",
+      kind: "text",
+      value: homeAgendaHeading,
+    },
+    questionsTitle: {
+      section: "案内バナー",
+      label: "一般質問の見出し",
+      kind: "text",
+      value: "一般質問",
+    },
+    questionsDescription: {
+      section: "案内バナー",
+      label: "一般質問の説明",
+      kind: "body",
+      value: "議員が市長や担当部局に質問した内容をわかりやすく解説します",
+    },
+    questionsUrl: {
+      section: "案内バナー",
+      label: "一般質問のリンク先（空欄で最新会期に自動設定）",
+      kind: "optional-link",
+      value: "",
+    },
+    topicsTitle: {
+      section: "案内バナー",
+      label: "トピックスの見出し",
+      kind: "text",
+      value: "トピックス",
+    },
+    topicsDescription: {
+      section: "案内バナー",
+      label: "トピックスの説明",
+      kind: "body",
+      value: "議会で話し合われている政策や課題を、わかりやすく翻訳した記事です",
+    },
+    topicsUrl: {
+      section: "案内バナー",
+      label: "トピックスのリンク先",
+      kind: "link",
+      value: "/topics",
+    },
+    committeesTitle: {
+      section: "案内バナー",
+      label: "本会議・委員会の見出し",
+      kind: "text",
+      value: "本会議・委員会",
+    },
+    committeesDescription: {
+      section: "案内バナー",
+      label: "本会議・委員会の説明",
+      kind: "body",
+      value: "議会でどんな議論があったかを分かりやすくまとめています",
+    },
+    committeesUrl: {
+      section: "案内バナー",
+      label: "本会議・委員会のリンク先",
+      kind: "link",
+      value: "/committees",
+    },
+    politiciansTitle: {
+      section: "案内バナー",
+      label: "市長・議員紹介の見出し",
+      kind: "text",
+      value: "市長・議員紹介",
+    },
+    politiciansDescription: {
+      section: "案内バナー",
+      label: "市長・議員紹介の説明",
+      kind: "body",
+      value: `${cityName}の首長と${councilName}の議員を紹介します`,
+    },
+    politiciansUrl: {
+      section: "案内バナー",
+      label: "市長・議員紹介のリンク先",
+      kind: "link",
+      value: "/politicians",
+    },
+    budgetTitle: {
+      section: "案内バナー",
+      label: "予算ビューの見出し",
+      kind: "text",
+      value: "予算ビュー",
+    },
+    budgetDescription: {
+      section: "案内バナー",
+      label: "予算ビューの説明",
+      kind: "body",
+      value: `${cityName}の予算の使い道や重点施策をわかりやすく解説します`,
+    },
+    budgetUrl: {
+      section: "案内バナー",
+      label: "予算ビューのリンク先（空欄で非表示）",
+      kind: "optional-link",
+      value: "",
+    },
+    cityBadge: {
+      section: citySection,
+      label: "紹介ラベル",
+      kind: "text",
+      value: "このまちのこと",
+    },
+    cityTitle: {
+      section: citySection,
+      label: "紹介見出し",
+      kind: "text",
+      value: `${cityName}って、どんなまち？`,
+    },
+    cityDescription: {
+      section: citySection,
+      label: "まちの紹介文",
+      kind: "body",
+      value: `${cityName}の自然・歴史・文化など、まちの魅力を紹介します。この文章は管理画面のトップページ編集から変更できます。`,
+    },
+    cityImage: {
+      section: citySection,
+      label: "まちの背景写真",
+      kind: "image",
+      value: HOMEPAGE_PLACEHOLDER_IMAGE,
+    },
+    flowerTitle: {
+      section: citySection,
+      label: "花の見出し",
+      kind: "text",
+      value: "市の花",
+    },
+    flowerImage: {
+      section: citySection,
+      label: "花の画像",
+      kind: "image",
+      value: HOMEPAGE_PLACEHOLDER_IMAGE,
+    },
+    flowerDescription: {
+      section: citySection,
+      label: "花の紹介文",
+      kind: "body",
+      value: `${cityName}の花を紹介します。制定年や由来などを管理画面から入力してください。`,
+    },
+    flowerLinkLabel: {
+      section: citySection,
+      label: "花のリンク表示名",
+      kind: "text",
+      value: `詳しく知る（${cityName}公式）`,
+    },
+    flowerUrl: {
+      section: citySection,
+      label: "花のリンク先（空欄で非表示）",
+      kind: "optional-link",
+      value: "",
+    },
+    treeTitle: {
+      section: citySection,
+      label: "木の見出し",
+      kind: "text",
+      value: "市の木",
+    },
+    treeDescription: {
+      section: citySection,
+      label: "木の紹介文",
+      kind: "body",
+      value: `${cityName}の木を紹介します。制定年や由来などを管理画面から入力してください。`,
+    },
+    treeLinkLabel: {
+      section: citySection,
+      label: "木のリンク表示名",
+      kind: "text",
+      value: `詳しく知る（${cityName}公式）`,
+    },
+    treeUrl: {
+      section: citySection,
+      label: "木のリンク先（空欄で非表示）",
+      kind: "optional-link",
+      value: "",
+    },
+    tourismTitle: {
+      section: "観光・グルメ",
+      label: "観光の見出し",
+      kind: "text",
+      value: `${cityName}を楽しむ`,
+    },
+    tourismImage: {
+      section: "観光・グルメ",
+      label: "観光の背景写真",
+      kind: "image",
+      value: HOMEPAGE_PLACEHOLDER_IMAGE,
+    },
+    natureTitle: {
+      section: "観光・グルメ",
+      label: "自然と歴史の見出し",
+      kind: "text",
+      value: "自然と歴史に出会う",
+    },
+    natureDescription: {
+      section: "観光・グルメ",
+      label: "自然と歴史の紹介文",
+      kind: "body",
+      value:
+        "自然や歴史を感じられる、まちの見どころを紹介します。管理画面から入力してください。",
+    },
+    foodTitle: {
+      section: "観光・グルメ",
+      label: "食の見出し",
+      kind: "text",
+      value: `${cityName}ならではの味`,
+    },
+    foodDescription: {
+      section: "観光・グルメ",
+      label: "食の紹介文",
+      kind: "body",
+      value:
+        "地元の恵みを味わえる名物グルメを紹介します。管理画面から入力してください。",
+    },
+    tourismLinkLabel: {
+      section: "観光・グルメ",
+      label: "観光のリンク表示名",
+      kind: "text",
+      value: "観光・グルメを探す",
+    },
+    tourismUrl: {
+      section: "観光・グルメ",
+      label: "観光のリンク先（空欄で非表示）",
+      kind: "optional-link",
+      value: "",
+    },
+    citySourceLabel: {
+      section: "観光・グルメ",
+      label: "市の公式出典の表示名",
+      kind: "text",
+      value: `${cityName}のあらまし（公式）`,
+    },
+    citySourceUrl: {
+      section: "観光・グルメ",
+      label: "市の公式出典のリンク先（空欄で非表示）",
+      kind: "optional-link",
+      value: "",
+    },
+    aboutTitle: {
+      section: "サイト紹介",
+      label: "サイト紹介の見出し",
+      kind: "text",
+      value: "このサイトについて",
+    },
+    aboutBadge: {
+      section: "サイト紹介",
+      label: "サイト紹介ラベル",
+      kind: "text",
+      value: `${siteName}とは`,
+    },
+    aboutHeadline: {
+      section: "サイト紹介",
+      label: "サイト紹介のキャッチコピー（改行可）",
+      kind: "body",
+      value: `${cityName}の暮らしと\n議会の話を、やさしくつなぐ`,
+    },
+    aboutDescription: {
+      section: "サイト紹介",
+      label: "サイト紹介文",
+      kind: "body",
+      value: `${siteName}は、${councilName}を暮らしの視点でやさしく伝えるプラットフォームです。市民の暮らしと政治が近づくように、わかりやすく整えて発信していきます。`,
+    },
+    sessionStatusName: {
+      section: "議会の活動ステータス",
+      label: "会期名（例: 令和8年第4回定例会、令和8年第1回臨時会）",
+      kind: "text",
+      value: session.name,
+    },
+    sessionStatusStartDate: {
+      section: "議会の活動ステータス",
+      label: "会期開始日（YYYY-MM-DD）",
+      kind: "date",
+      value: session.startDate,
+    },
+    sessionStatusEndDate: {
+      section: "議会の活動ステータス",
+      label: "会期終了日（YYYY-MM-DD）",
+      kind: "date",
+      value: session.endDate,
+    },
+    sessionStatusCustomText: {
+      section: "議会の活動ステータス",
+      label: "カスタム表示文言（空欄時は自動判定：開会中／閉会中）",
+      kind: "optional-text",
+      value: "",
+    },
+  } satisfies Record<string, Field>;
+}
+
+const configuredSession = siteConfig.councilSchedule[0];
+
+export const homepageFields = createHomepageFields({
+  siteName: siteConfig.siteName,
+  cityName: siteConfig.cityName,
+  councilName: siteConfig.councilName,
+  catchphrase: siteConfig.catchphrase,
+  subCatchphrase: siteConfig.subCatchphrase,
+  homeAgendaHeading: siteConfig.interviewTone.homeAgendaHeading,
+  session: configuredSession
+    ? {
+        name: configuredSession.name,
+        startDate: configuredSession.start_date,
+        endDate: configuredSession.end_date ?? configuredSession.start_date,
+      }
+    : undefined,
+});
 
 export type HomepageField = keyof typeof homepageFields;
 export type HomepageContent = Record<HomepageField, string>;
@@ -373,7 +430,7 @@ export function parseHomepageContent(input: unknown): HomepageContent {
   }
   const content = { ...homepageDefaults };
   for (const key of homepageKeys) {
-    const field = homepageFields[key];
+    const field: Field = homepageFields[key];
     const raw: unknown = Reflect.get(input, key);
     // 旧DBデータに新フィールドが存在しない場合はデフォルト値のまま使用
     if (raw === undefined) continue;
@@ -390,7 +447,9 @@ export function parseHomepageContent(input: unknown): HomepageContent {
             : 4000;
     if (
       value.length > limit ||
-      (!value && field.kind !== "optional-link" && field.kind !== "optional-text")
+      (!value &&
+        field.kind !== "optional-link" &&
+        field.kind !== "optional-text")
     ) {
       throw new Error(`${field.label}は1〜${limit}文字で入力してください`);
     }
@@ -437,4 +496,3 @@ export function homepageGuide(
 }
 
 export * from "./session-status";
-

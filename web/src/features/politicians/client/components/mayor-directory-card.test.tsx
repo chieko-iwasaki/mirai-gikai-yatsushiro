@@ -65,9 +65,9 @@ describe("MayorDirectoryCard", () => {
       <MayorDirectoryCard
         mayor={{
           ...mayor,
-          homepage: "https://www.adachishinya.com/",
-          blog_url: "https://ameblo.jp/adachishinya/",
-          sns_links: { x: "https://twitter.com/shinya8484" },
+          homepage: "https://mayor.example.com/",
+          blog_url: "https://blog.example.com/mayor/",
+          sns_links: { x: "https://twitter.com/example_mayor" },
         }}
       />
     );

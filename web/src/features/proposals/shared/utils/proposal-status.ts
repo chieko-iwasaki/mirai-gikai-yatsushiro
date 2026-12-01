@@ -8,8 +8,8 @@ export function getProposalStatusStyle(statusClass: string): {
     case "approved":
       return {
         bgClass: "bg-stance-for-bg",
-        textClass: "text-jimu-up",
-        borderClass: "border-jimu-up/30",
+        textClass: "text-trend-up",
+        borderClass: "border-trend-up/30",
       };
     case "rejected":
       return {
@@ -20,9 +20,9 @@ export function getProposalStatusStyle(statusClass: string): {
     default:
       // "in_progress" など
       return {
-        bgClass: "bg-oita-pink-light",
-        textClass: "text-oita-pink",
-        borderClass: "border-oita-pink-accent",
+        bgClass: "bg-brand-light",
+        textClass: "text-brand",
+        borderClass: "border-brand-accent",
       };
   }
 }

@@ -35,7 +35,7 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
                 contentType="bill_articles"
                 contentId={article.id}
               />
-              <span className="inline-flex items-center rounded-full bg-oita-pink-light px-3 py-1 text-xs font-medium text-oita-pink">
+              <span className="inline-flex items-center rounded-full bg-brand-light px-3 py-1 text-xs font-medium text-brand">
                 {getCategoryLabel(article.category)}
               </span>
             </div>
@@ -61,11 +61,11 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
           className="col-start-2 row-start-1 sm:row-span-2 flex-shrink-0 flex flex-col items-center gap-1 h-auto p-1.5 hover:bg-transparent hover:opacity-70"
         >
           {isOpen ? (
-            <ChevronUp className="size-5 text-oita-pink" />
+            <ChevronUp className="size-5 text-brand" />
           ) : (
-            <ChevronDown className="size-5 text-oita-pink" />
+            <ChevronDown className="size-5 text-brand" />
           )}
-          <span className="text-xs font-semibold text-oita-pink text-center break-words max-w-[80px]">
+          <span className="text-xs font-semibold text-brand text-center break-words max-w-[80px]">
             詳細・重要
             <br />
             ポイント
@@ -93,22 +93,22 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
           <p className="text-xs font-bold text-gray-700 mb-2">
             📢 この取り組みの３つの要点は？
           </p>
-          <div className="bg-gradient-to-r from-oita-pink-light to-blue-50 border-l-4 border-oita-pink rounded p-3 space-y-1">
+          <div className="bg-gradient-to-r from-brand-light to-blue-50 border-l-4 border-brand rounded p-3 space-y-1">
             {article.summary_line_1 && (
               <p className="text-sm text-mirai-text">
-                <span className="font-semibold text-oita-pink">1.</span>{" "}
+                <span className="font-semibold text-brand">1.</span>{" "}
                 {article.summary_line_1}
               </p>
             )}
             {article.summary_line_2 && (
               <p className="text-sm text-mirai-text">
-                <span className="font-semibold text-oita-pink">2.</span>{" "}
+                <span className="font-semibold text-brand">2.</span>{" "}
                 {article.summary_line_2}
               </p>
             )}
             {article.summary_line_3 && (
               <p className="text-sm text-mirai-text">
-                <span className="font-semibold text-oita-pink">3.</span>{" "}
+                <span className="font-semibold text-brand">3.</span>{" "}
                 {article.summary_line_3}
               </p>
             )}
@@ -177,7 +177,7 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
 
           {/* 議論の争点：推進派・慎重派 */}
           {(article.positive_voice || article.cautious_voice) && (
-            <div className="bg-oita-pink text-white rounded-lg p-4 space-y-3">
+            <div className="bg-brand text-white rounded-lg p-4 space-y-3">
               <p className="text-xs font-bold">
                 💬 議論の争点（意見が分かれるところ）
               </p>
@@ -266,7 +266,7 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
                             ? { topic: ref.detail_topic_id }
                             : undefined,
                         }}
-                        className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-oita-pink hover:underline"
+                        className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
                       >
                         {ref.bill_number ?? "議案"}の詳細ページを見る →
                       </Link>
@@ -289,7 +289,7 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
               variant="ghost"
               size="sm"
               onClick={() => setIsOpen(false)}
-              className="text-xs font-medium text-oita-pink hover:bg-transparent hover:underline p-0 h-auto gap-1"
+              className="text-xs font-medium text-brand hover:bg-transparent hover:underline p-0 h-auto gap-1"
             >
               <ChevronUp className="size-4" /> 閉じる
             </Button>
@@ -308,7 +308,7 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
         <div className="px-4 sm:px-6 py-4">
           <Link
             href={`/bills/${article.interview_bill_id}/interview`}
-            className="block w-full bg-oita-pink text-white rounded-lg py-2 text-sm font-semibold hover:opacity-90 transition text-center"
+            className="block w-full bg-brand text-white rounded-lg py-2 text-sm font-semibold hover:opacity-90 transition text-center"
           >
             💬 これどう思う？話してみらん？
           </Link>

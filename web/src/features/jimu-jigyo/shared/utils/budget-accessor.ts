@@ -2,7 +2,7 @@ import type { BudgetYearEntry, JimuJigyoData } from "../types/jimu-jigyo";
 
 // 事業費の年度別マップ（キー例: "R6決算" "R7当初" "R8当初" "R5決算" "R6当初"）から
 // 目的の年度・種別のエントリを取り出すアクセサ群。
-// 県の様式1号は「決算（過年度）」「当初（予算年度以降）」の2種別を持つ。
+// 様式1号は「決算（過年度）」「当初（予算年度以降）」の2種別を持つ。
 
 const YEAR_ORDER = ["R4", "R5", "R6", "R7", "R8", "R9", "R10"] as const;
 

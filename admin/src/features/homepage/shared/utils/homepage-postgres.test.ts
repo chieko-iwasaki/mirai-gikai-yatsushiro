@@ -1,53 +1,30 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { PGlite } from "@electric-sql/pglite";
+import type { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createInitSchemaDb } from "@/test-utils/apply-init-schema";
 
 let db: PGlite;
 
 beforeAll(async () => {
-  db = new PGlite();
-  await db.exec(`
-    create role anon;
-    create role authenticated;
-    create role service_role bypassrls;
-    create schema storage;
-    create table storage.buckets (
-      id text primary key, name text, public boolean,
-      file_size_limit bigint, allowed_mime_types text[]
-    );
-    create table public.existing_content (body text);
-    insert into public.existing_content values ('既存の公開本文');
-  `);
-  await db.exec(
-    readFileSync(
-      resolve(
-        process.cwd(),
-        "../supabase/migrations/20261106130000_add_homepage_content.sql"
-      ),
-      "utf8"
-    )
-  );
-}, 30000);
+  db = await createInitSchemaDb();
+}, 60000);
 
 afterAll(async () => {
   await db.close();
 });
 
 describe("homepage persistence", () => {
-  it("adds only empty storage and configuration, without publishing or changing existing content", async () => {
+  it("starts with empty storage and the homepage image bucket configuration", async () => {
     expect(
       (await db.query("select * from public.homepage_content")).rows
     ).toEqual([]);
-    expect(
-      (await db.query("select * from public.existing_content")).rows
-    ).toEqual([{ body: "既存の公開本文" }]);
     expect(
       (
         await db.query<{
           file_size_limit: number;
           allowed_mime_types: string[];
-        }>("select file_size_limit,allowed_mime_types from storage.buckets")
+        }>(
+          "select file_size_limit,allowed_mime_types from storage.buckets where id = 'homepage-images'"
+        )
       ).rows[0]
     ).toMatchObject({
       file_size_limit: 5242880,

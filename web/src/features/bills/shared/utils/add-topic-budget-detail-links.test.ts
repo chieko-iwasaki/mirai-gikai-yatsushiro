@@ -9,12 +9,12 @@ const source = {
   session_label: "文教常任委員会",
   date: "2026-03-23",
   bill_number: "議第１号",
-  bill_name: "令和8年度大分市一般会計予算",
+  bill_name: "令和8年度○○市一般会計予算",
   evidence_quote: null,
 };
 const bill = {
   id: "common-budget",
-  name: "令和8年度大分市一般会計予算（農林水産部所管分）",
+  name: "令和8年度○○市一般会計予算（農林水産部所管分）",
   bill_number: "令和8年 議第1号",
   publish_status: "published",
   source: "meeting",
@@ -37,9 +37,9 @@ describe("topic-specific links with a shared budget ID", () => {
   it.each([
     { ...bill, source: "topic" },
     { ...bill, publish_status: "draft" },
-    { ...bill, name: "令和7年度大分市一般会計予算" },
+    { ...bill, name: "令和7年度○○市一般会計予算" },
     { ...bill, bill_number: "令和8年 議第2号" },
-    { ...bill, name: "令和8年度大分市一般会計補正予算（第1号）" },
+    { ...bill, name: "令和8年度○○市一般会計補正予算（第1号）" },
   ])("does not link an incompatible candidate: %j", (candidate) => {
     const [article] = addTopicBudgetDetailLinks(
       [{ id: "school-lunch", source_refs: [source] }],

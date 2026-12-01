@@ -23,6 +23,7 @@ import {
 } from "../loaders/load-jimu-jigyo-list";
 import { loadSaiHyokaList } from "../loaders/load-saihyoka-list";
 import { SaiHyokaSection } from "./saihyoka-section";
+import { siteConfig } from "@/config/site.config";
 
 type SearchParams = {
   bureau?: string;
@@ -291,7 +292,8 @@ function ListHeader({
         事務事業 分析（{meta.shortLabel}）
       </h1>
       <p className="text-sm text-mirai-text-secondary mt-1">
-        福岡県 {total}事業の見直し状況とKPI・予算・効率の動向を分析します。
+        {siteConfig.cityName} {total}
+        事業の見直し状況とKPI・予算・効率の動向を分析します。
         <span className="text-mirai-text-muted">（実績は令和6年度）</span>
       </p>
       <div className="mt-2">
@@ -303,8 +305,8 @@ function ListHeader({
         </Link>
       </div>
       <div className="mt-4 p-3 bg-mirai-surface-warm border border-mirai-border rounded-lg text-xs text-mirai-text-secondary">
-        ⚠️
-        このページは県の行政評価公表データをもとにした参考分析です。事業の優劣を断定するものではありません。
+        ⚠️ このページは{siteConfig.cityName}
+        の行政評価公表データをもとにした参考分析です。事業の優劣を断定するものではありません。
       </div>
     </div>
   );

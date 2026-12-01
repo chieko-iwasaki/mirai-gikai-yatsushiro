@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { OitaPhotoBackground } from "@/components/layouts/oita-photo-background";
+import { PhotoBackground } from "@/components/layouts/photo-background";
 import { siteConfig } from "@/config/site.config";
 import { MayorDirectoryCard } from "../../client/components/mayor-directory-card";
 import { PoliticiansFactionSection } from "../../shared/components/politicians-faction-section";
@@ -20,9 +20,9 @@ export async function PoliticiansDirectory() {
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
-      <header className="relative isolate overflow-hidden rounded-2xl mb-6 border border-oita-pink-accent p-5">
-        <OitaPhotoBackground photo="sorin-statue-banner" tone="pink" />
-        <p className="text-sm font-semibold text-oita-pink">
+      <header className="relative isolate overflow-hidden rounded-2xl mb-6 border border-brand-accent p-5">
+        <PhotoBackground variant="banner" tone="pink" />
+        <p className="text-sm font-semibold text-brand">
           {siteConfig.cityName}
         </p>
         <Link
@@ -42,7 +42,7 @@ export async function PoliticiansDirectory() {
       <section aria-labelledby="mayor-directory-heading" className="mb-10">
         <h2
           id="mayor-directory-heading"
-          className="mb-4 border-l-4 border-oita-pink pl-3 text-lg font-bold text-mirai-text"
+          className="mb-4 border-l-4 border-brand pl-3 text-lg font-bold text-mirai-text"
         >
           市長
         </h2>

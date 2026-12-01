@@ -22,7 +22,7 @@ export function MayorPolicyPillars({ bio }: Props) {
         {policy.pillars.map((pillar) => (
           <li
             key={pillar}
-            className="rounded-md bg-oita-pink-light px-4 py-3 text-sm font-semibold text-mirai-text"
+            className="rounded-md bg-brand-light px-4 py-3 text-sm font-semibold text-mirai-text"
           >
             {pillar}
           </li>

@@ -1,3 +1,4 @@
+import { INTERVIEW_TONE_PRESETS } from "@mirai-gikai/shared/config/interview-tone";
 import { describe, expect, it } from "vitest";
 import {
   BILL_STATUS_ORDER,
@@ -73,6 +74,29 @@ const baseParams: InterviewPromptInput = {
 };
 
 describe("buildLoopModeSystemPrompt", () => {
+  it("大分弁プリセットの口調がプロンプトに反映される", () => {
+    const result = buildLoopModeSystemPrompt({
+      ...baseParams,
+      tone: INTERVIEW_TONE_PRESETS.oita,
+    });
+
+    expect(result).toContain("大分弁の聞き役AI");
+    expect(result).toContain("なるほどな！");
+    expect(result).toContain("なんでそう思うん？");
+  });
+
+  it("標準語プリセットでは方言の表現が含まれない", () => {
+    const result = buildLoopModeSystemPrompt({
+      ...baseParams,
+      tone: INTERVIEW_TONE_PRESETS.standard,
+    });
+
+    expect(result).toContain("「聞き役AI」");
+    expect(result).not.toContain("大分");
+    expect(result).not.toContain("方言");
+    expect(result).toContain("なぜそう思うのですか？");
+  });
+
   it("法案情報がプロンプトに含まれる", () => {
     const result = buildLoopModeSystemPrompt(baseParams);
 

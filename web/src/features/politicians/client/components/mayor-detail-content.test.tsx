@@ -2,11 +2,14 @@
 
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { siteConfig } from "@/config/site.config";
+import { getHttpUrl } from "@/lib/utils/external-url";
 import type {
   MayorConference,
   MayorProfile,
   MayorProposal,
 } from "../../shared/types/mayor";
+import { buildMayorTitle } from "../../shared/utils/mayor-title";
 import { MayorDetailContent } from "./mayor-detail-content";
 
 const mayor: MayorProfile = {
@@ -15,9 +18,9 @@ const mayor: MayorProfile = {
   birth_date: "1957年6月5日",
   image_url: null,
   official_url: "https://example.com/mayor",
-  homepage: "https://www.adachishinya.com/",
-  blog_url: "https://ameblo.jp/adachishinya/",
-  sns_links: { x: "https://twitter.com/shinya8484" },
+  homepage: "https://mayor.example.com/",
+  blog_url: "https://blog.example.com/mayor/",
+  sns_links: { x: "https://twitter.com/example_mayor" },
   start_date: "2023-04-23",
   term_number: 1,
   bio: "「ひとが真ん中。」を基本方針とし、「ひとを守る」「ひとを育む」「ひとを支える」「ひとを豊かに」「ひとを元気に」の5つをまちづくりの柱としています。",
@@ -74,7 +77,9 @@ describe("MayorDetailContent", () => {
       />
     );
     expect(html).toContain("歴代市長紹介");
-    expect(html).toContain("元大分市長");
+    expect(html).toContain(
+      `元${buildMayorTitle(siteConfig.cityName, siteConfig.mayorLabel)}`
+    );
     expect(html).toContain("退任時点の記録");
     expect(html).toContain("現在の内容と異なる場合があります");
   });
@@ -103,9 +108,9 @@ describe("MayorDetailContent", () => {
     expect(html).toContain("ひとが真ん中。");
     expect(html).toContain("ひとを元気に");
     expect(html).toContain("市長本人の日々の発信・活動報告はこちら");
-    expect(html).toContain('href="https://www.adachishinya.com/"');
-    expect(html).toContain('href="https://ameblo.jp/adachishinya/"');
-    expect(html).toContain('href="https://twitter.com/shinya8484"');
+    expect(html).toContain('href="https://mayor.example.com/"');
+    expect(html).toContain('href="https://blog.example.com/mayor/"');
+    expect(html).toContain('href="https://twitter.com/example_mayor"');
     expect(html).toContain("提案理由の要約\n二行目");
     expect(html).toContain('href="https://example.com/official-proposal"');
     expect(html).toContain("発表事項の要約です。");
@@ -186,12 +191,12 @@ describe("MayorDetailContent", () => {
     );
     const header = document.querySelector("header");
     const image = header?.querySelector("img");
-    expect(image?.getAttribute("src")).toContain("city-hall-wide.webp");
+    expect(image?.getAttribute("src")).toContain("placeholder-photo");
     expect(image?.getAttribute("alt")).toBe("");
     expect(image?.className).toContain("object-contain");
     expect(image?.className).toContain("opacity-20");
     expect(image?.closest('[aria-hidden="true"]')).not.toBeNull();
-    expect(header?.innerHTML).toContain("from-oita-pink-light");
+    expect(header?.innerHTML).toContain("from-brand-light");
     expect(document.querySelector("#profile img")).toBeNull();
     expect(header?.querySelector('a[href="#profile"]')).not.toBeNull();
   });
@@ -291,8 +296,8 @@ describe("MayorDetailContent", () => {
     expect(details?.open).toBe(false);
     expect(details?.textContent).toContain("要約は準備中です。");
     expect(details?.textContent).toContain("原文のURLを確認できません。");
-    expect(details?.querySelector("a")?.getAttribute("href")).toBe(
-      "https://www.city.oita.oita.jp/shisejoho/kekakuzaise/shinozaise/teanriyu/index.html"
+    expect(details?.querySelector("a")?.getAttribute("href") ?? null).toBe(
+      getHttpUrl(siteConfig.councilBaseUrl)
     );
   });
 

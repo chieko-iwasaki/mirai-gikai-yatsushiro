@@ -137,17 +137,21 @@ async function main() {
     return response.json();
   }
 
+  const cityName = process.env.CITY_NAME || process.env.NEXT_PUBLIC_CITY_NAME;
+  if (!cityName) {
+    throw new Error("接続先確認のため CITY_NAME（例: ○○市）を設定してください");
+  }
   const sessionIds = [...new Set(samples.map((sample) => sample.meeting_session_id))];
   const [cityBills, politicians, sessions] = await Promise.all([
-    request("bills", { select: "name", name: "like.*大分市*", limit: "1" }),
+    request("bills", { select: "name", name: `like.*${cityName}*`, limit: "1" }),
     request("politicians", { select: "id,name", name: "neq.欠番", limit: "1000" }),
     request("meeting_sessions", {
       select: "id,meeting_id,date,content,attendees,meetings(id,title,meeting_type)",
       id: `in.(${sessionIds.join(",")})`,
     }),
   ]);
-  if (!cityBills.some((row) => row.name?.includes("大分市"))) {
-    throw new Error("大分市版のDBであることを確認できません");
+  if (!cityBills.some((row) => row.name?.includes(cityName))) {
+    throw new Error(`${cityName}版のDBであることを確認できません`);
   }
   validateSamples(samples, politicians, sessions);
   console.log(`見本 ${samples.length} 件の議員・引用・出典を確認しました。`);

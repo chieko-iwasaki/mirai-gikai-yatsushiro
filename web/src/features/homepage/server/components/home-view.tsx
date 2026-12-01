@@ -6,7 +6,7 @@ import { FeaturedBillSectionSkeleton } from "@/components/skeletons/featured-bil
 
 import { About } from "@/components/top/about";
 import { Hero } from "@/components/top/hero";
-import { OitaCityIntroduction } from "@/components/top/oita-city-introduction";
+import { CityIntroduction } from "@/components/top/city-introduction";
 import { TeamMirai } from "@/components/top/team-mirai";
 
 import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/bill-disclaimer";
@@ -191,7 +191,7 @@ export async function HomeView() {
       )}
 
       <Container>
-        <OitaCityIntroduction content={content} />
+        <CityIntroduction content={content} />
 
         {/* みらい議会とは セクション */}
 

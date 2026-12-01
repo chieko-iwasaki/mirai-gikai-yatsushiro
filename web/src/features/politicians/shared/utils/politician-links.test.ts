@@ -51,11 +51,11 @@ describe("parsePoliticianSnsLinks", () => {
 describe("collectPoliticianLinks", () => {
   it("reclassifies X URL in homepage and deduplicates matching sns_links", () => {
     const links = collectPoliticianLinks({
-      homepage: "https://x.com/oita_councilor/",
-      blog_url: "https://ameblo.jp/oita-councilor/",
+      homepage: "https://x.com/city_councilor/",
+      blog_url: "https://ameblo.jp/city-councilor/",
       sns_links: {
-        x: "https://x.com/oita_councilor",
-        instagram: "https://www.instagram.com/oita_councilor/",
+        x: "https://x.com/city_councilor",
+        instagram: "https://www.instagram.com/city_councilor/",
       },
     });
 
@@ -65,11 +65,11 @@ describe("collectPoliticianLinks", () => {
 
   it("orders official HP first, followed by blog and SNS platforms", () => {
     const links = collectPoliticianLinks({
-      homepage: "https://oita-councilor.jp",
-      blog_url: "https://note.com/oita_councilor",
+      homepage: "https://city-councilor.example.jp",
+      blog_url: "https://note.com/city_councilor",
       sns_links: {
-        youtube: "https://youtube.com/@oita",
-        x: "https://x.com/oita",
+        youtube: "https://youtube.com/@city",
+        x: "https://x.com/city",
       },
     });
 

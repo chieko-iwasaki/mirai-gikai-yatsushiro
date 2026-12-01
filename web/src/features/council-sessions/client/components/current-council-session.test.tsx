@@ -4,6 +4,7 @@ import type { HomepageContent } from "@mirai-gikai/shared/homepage/content";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { CurrentCouncilSession } from "./current-council-session";
+import { siteConfig } from "@/config/site.config";
 
 afterEach(cleanup);
 
@@ -32,7 +33,9 @@ describe("CurrentCouncilSession component", () => {
       />
     );
 
-    expect(screen.getByText("現在の大分市議会の活動ステータス")).toBeDefined();
+    expect(
+      screen.getByText(`現在の${siteConfig.councilName}の活動ステータス`)
+    ).toBeDefined();
     const badge = screen.getByRole("status");
     expect(badge.textContent).toContain("開会中");
     expect(badge.textContent).toContain("令和8年第4回定例会");

@@ -11,6 +11,7 @@ import {
 import { mockGeneralQuestions } from "@/app/dev/_lib/mock-data";
 import { buildTopicGroups } from "../_lib/build-topic-groups";
 import type { TopicGroup, TopicEntry } from "../_lib/build-topic-groups";
+import { siteConfig } from "@/config/site.config";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Baby,
@@ -132,13 +133,13 @@ export default function TopicsDPage() {
   return (
     <div>
       <p className="text-xs font-medium text-mirai-text-secondary mb-1">
-        パターン D：県民向けキャッチー型
+        パターン D：住民向けキャッチー型
       </p>
       <h1 className="text-2xl font-bold text-mirai-text mb-1">
-        県議会で何が決まった？
+        {siteConfig.councilName}で何が決まった？
       </h1>
       <p className="text-sm text-mirai-text-secondary mb-8">
-        議員が問い、県が答えた。あなたの暮らしに関わる取り組みをまとめました。
+        議員が問い、市が答えた。あなたの暮らしに関わる取り組みをまとめました。
       </p>
 
       <div className="flex flex-col gap-10">

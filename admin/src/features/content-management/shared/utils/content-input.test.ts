@@ -25,9 +25,9 @@ describe("管理画面の入力検証", () => {
       expect(httpUrl.safeParse(url).success).toBe(false);
     }
     expect(httpUrl.safeParse("").success).toBe(true);
-    expect(
-      httpUrl.safeParse("https://www.city.oita.oita.jp/test.pdf").success
-    ).toBe(true);
+    expect(httpUrl.safeParse("https://www.example.com/test.pdf").success).toBe(
+      true
+    );
   });
   it("対象動画IDのあるYouTube URLだけを受け付ける", () => {
     for (const url of [

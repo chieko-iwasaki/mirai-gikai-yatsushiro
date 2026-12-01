@@ -203,7 +203,7 @@ export function BillVotesManager({
               id="vote-source-url"
               value={sourceUrl}
               onChange={(e) => setSourceUrl(e.target.value)}
-              placeholder="https://www.city.oita.oita.jp/..."
+              placeholder="https://www.example.com/..."
             />
           </div>
           <div className="space-y-2 md:col-span-2">

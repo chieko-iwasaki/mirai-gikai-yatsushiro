@@ -35,7 +35,7 @@ export function HeaderClient({ difficultyLevel }: HeaderClientProps) {
               aria-label="ホーム"
             >
               <Image
-                src="/illustrations/sazanka.svg"
+                src="/illustrations/site-symbol.svg"
                 alt=""
                 width={44}
                 height={40}

@@ -2,7 +2,7 @@ import "server-only";
 import { getPublishedArticles } from "@/features/bills/server/loaders/get-articles";
 import type { ArticleCategoryFilter } from "@/features/bills/shared/utils/article-category";
 import { getBillPickups } from "@/features/committee-minutes/server/loaders/get-bill-pickups";
-import { loadOitaGeneralQuestions } from "@/features/general-questions/server/loaders/load-oita-general-questions";
+import { loadGeneralQuestions } from "@/features/general-questions/server/loaders/load-general-questions";
 import type { SearchResults } from "../../shared/types/search-types";
 import { getCategorySearchScope } from "../../shared/utils/category-search-scope";
 import { filterSearchTopics } from "../../shared/utils/search-category";
@@ -20,7 +20,7 @@ export async function loadSearchResults(
     searchBills(query),
     getPublishedArticles(),
     category === "すべて" ? Promise.resolve([]) : getBillPickups(),
-    loadOitaGeneralQuestions(),
+    loadGeneralQuestions(),
   ]);
   const scope =
     category === "すべて"

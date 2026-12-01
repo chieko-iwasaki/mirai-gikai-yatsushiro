@@ -12,7 +12,7 @@ export function PoliticiansFactionSection({
 
   return (
     <section aria-labelledby={headingId}>
-      <div className="mb-4 flex items-baseline gap-3 border-l-4 border-oita-pink pl-3">
+      <div className="mb-4 flex items-baseline gap-3 border-l-4 border-brand pl-3">
         <h3
           id={headingId}
           className="scroll-mt-24 text-lg font-bold text-mirai-text"

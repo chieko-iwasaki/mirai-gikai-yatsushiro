@@ -8,8 +8,9 @@ import {
   Share2,
 } from "lucide-react";
 import Link from "next/link";
-import { OitaPhotoBackground } from "@/components/layouts/oita-photo-background";
+import { PhotoBackground } from "@/components/layouts/photo-background";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { siteConfig } from "@/config/site.config";
 import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import { formatDateJST } from "@/lib/utils/date";
 import { getHttpUrl } from "@/lib/utils/external-url";
@@ -20,6 +21,7 @@ import type {
   MayorProposal,
 } from "../../shared/types/mayor";
 import { calculateAge } from "../../shared/utils/calculate-age";
+import { buildMayorTitle } from "../../shared/utils/mayor-title";
 import {
   collectPoliticianLinks,
   type PoliticianLinkPlatform,
@@ -46,6 +48,10 @@ export function MayorDetailContent({
   const officialUrl = getHttpUrl(mayor?.official_url);
   const imageUrl = getHttpUrl(mayor?.image_url);
   const mayorName = mayor?.name?.trim();
+  const mayorTitle = buildMayorTitle(
+    siteConfig.cityName,
+    siteConfig.mayorLabel
+  );
   const age = calculateAge(mayor?.birth_date ?? null, new Date());
   const personalLinks = collectPoliticianLinks({
     homepage: mayor?.homepage,
@@ -76,16 +82,16 @@ export function MayorDetailContent({
       {localPreview && (
         <p
           role="note"
-          className="mt-5 rounded-lg border border-oita-pink bg-oita-pink-light p-4 text-sm text-mirai-text"
+          className="mt-5 rounded-lg border border-brand bg-brand-light p-4 text-sm text-mirai-text"
         >
           ローカル確認用：記者会見の下書きを含みます。一般公開はされていません。
         </p>
       )}
 
-      <header className="relative isolate mb-8 mt-6 overflow-hidden rounded-2xl border border-oita-pink-accent p-5 sm:p-6">
-        <OitaPhotoBackground photo="city-hall-wide" tone="pink" />
+      <header className="relative isolate mb-8 mt-6 overflow-hidden rounded-2xl border border-brand-accent p-5 sm:p-6">
+        <PhotoBackground variant="contain" tone="pink" />
         <p className="text-sm font-semibold text-mirai-text-secondary">
-          大分市
+          {siteConfig.cityName}
         </p>
         <h1 className="mt-2 text-2xl font-bold text-mirai-text">
           {former ? "歴代市長紹介" : "市長紹介"}
@@ -119,7 +125,7 @@ export function MayorDetailContent({
         <section id="profile" aria-labelledby="mayor-profile-heading">
           <h2
             id="mayor-profile-heading"
-            className="border-l-4 border-oita-pink pl-3 text-xl font-bold text-mirai-text"
+            className="border-l-4 border-brand pl-3 text-xl font-bold text-mirai-text"
           >
             市長プロフィール
           </h2>
@@ -127,13 +133,13 @@ export function MayorDetailContent({
             <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
               <Avatar className="size-36 shrink-0 sm:size-48">
                 <AvatarImage src={imageUrl ?? undefined} alt="" />
-                <AvatarFallback className="bg-oita-pink-light text-2xl text-mirai-text">
+                <AvatarFallback className="bg-brand-light text-2xl text-mirai-text">
                   {mayorName?.slice(0, 1) ?? "市"}
                 </AvatarFallback>
               </Avatar>
               <div className="min-w-0">
                 <p className="text-sm text-mirai-text-secondary">
-                  {former ? "元大分市長" : "大分市長"}
+                  {former ? `元${mayorTitle}` : mayorTitle}
                 </p>
                 {mayor?.name_kana && (
                   <p className="mt-1 text-xs text-mirai-text-secondary">
@@ -192,7 +198,7 @@ export function MayorDetailContent({
               >
                 {former
                   ? "登録されていた公式リンクを見る（現在の内容と異なる場合があります）"
-                  : "大分市公式サイトの市長室を見る"}
+                  : `${siteConfig.cityName}公式サイトの${siteConfig.mayorLabel}室を見る`}
                 <ExternalLink aria-hidden="true" className="size-4" />
               </a>
             ) : (
@@ -208,7 +214,7 @@ export function MayorDetailContent({
           <section aria-labelledby="mayor-personal-links-heading">
             <h2
               id="mayor-personal-links-heading"
-              className="border-l-4 border-oita-pink pl-3 text-xl font-bold text-mirai-text"
+              className="border-l-4 border-brand pl-3 text-xl font-bold text-mirai-text"
             >
               市長本人の日々の発信・活動報告はこちら
             </h2>
@@ -219,7 +225,7 @@ export function MayorDetailContent({
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-oita-pink-accent bg-card px-4 py-2 text-sm font-semibold text-mirai-text transition-colors hover:border-primary hover:bg-oita-pink-light"
+                    className="inline-flex items-center gap-2 rounded-lg border border-brand-accent bg-card px-4 py-2 text-sm font-semibold text-mirai-text transition-colors hover:border-primary hover:bg-brand-light"
                   >
                     {renderPlatformIcon(item.platform)}
                     <span>{item.label}</span>
@@ -244,7 +250,7 @@ export function MayorDetailContent({
         </p>
 
         <section id="proposals" aria-labelledby="mayor-proposals-heading">
-          <div className="border-l-4 border-oita-pink pl-3">
+          <div className="border-l-4 border-brand pl-3">
             <h2
               id="mayor-proposals-heading"
               className="text-xl font-bold text-mirai-text"
@@ -265,6 +271,8 @@ export function MayorDetailContent({
                 const sourceUrl = getHttpUrl(
                   proposal.mayor_proposal_source_url
                 );
+                const fallbackSourceUrl =
+                  sourceUrl ?? getHttpUrl(siteConfig.councilBaseUrl);
                 return (
                   <li key={proposal.id}>
                     <details className="group rounded-lg border border-mirai-border bg-card">
@@ -296,20 +304,22 @@ export function MayorDetailContent({
                             原文のURLを確認できません。
                           </p>
                         )}
-                        <a
-                          href={
-                            sourceUrl ??
-                            "https://www.city.oita.oita.jp/shisejoho/kekakuzaise/shinozaise/teanriyu/index.html"
-                          }
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary-accent hover:underline"
-                        >
-                          {sourceUrl
-                            ? "公式サイトで原文を見る"
-                            : "公式サイトで提案理由を探す"}
-                          <ExternalLink aria-hidden="true" className="size-4" />
-                        </a>
+                        {fallbackSourceUrl && (
+                          <a
+                            href={fallbackSourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary-accent hover:underline"
+                          >
+                            {sourceUrl
+                              ? "公式サイトで原文を見る"
+                              : "公式サイトで提案理由を探す"}
+                            <ExternalLink
+                              aria-hidden="true"
+                              className="size-4"
+                            />
+                          </a>
+                        )}
                       </div>
                     </details>
                   </li>

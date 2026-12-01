@@ -19,8 +19,7 @@ describe("BudgetViewForm", () => {
     content: {
       ...homepageDefaults,
       budgetTitle: "予算ビュー",
-      budgetDescription:
-        "大分市の予算の使い道や重点施策をわかりやすく解説します",
+      budgetDescription: homepageDefaults.budgetDescription,
       budgetUrl: "",
     },
     revision: 1,

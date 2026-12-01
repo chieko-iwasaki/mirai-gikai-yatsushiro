@@ -20,8 +20,8 @@ describe("getFactionDirectorySectionId", () => {
       "A・B",
       "A-B",
       "A_B",
-      "地域政党おおいた。",
-      "地域政党おおいた",
+      "地域政党サンプル。",
+      "地域政党サンプル",
       "自由民主党",
       "自由 民主党",
       "😀",
@@ -40,11 +40,11 @@ describe("getFactionDirectoryLink", () => {
   it("links to a matching current faction after trimming whitespace", () => {
     expect(
       getFactionDirectoryLink(
-        " 地域政党おおいた。　",
-        new Set(["地域政党おおいた。"])
+        " 地域政党サンプル。　",
+        new Set(["地域政党サンプル。"])
       )
     ).toEqual({
-      href: `/politicians#${getFactionDirectorySectionId("地域政党おおいた。")}`,
+      href: `/politicians#${getFactionDirectorySectionId("地域政党サンプル。")}`,
       isCurrent: true,
     });
   });

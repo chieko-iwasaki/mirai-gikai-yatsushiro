@@ -4,6 +4,7 @@ import { ArrowRight, CalendarDays, Megaphone } from "lucide-react";
 import Link from "next/link";
 import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import type { PressConference } from "../../shared/types";
+import { siteConfig } from "@/config/site.config";
 
 type Props = {
   pressConferences: PressConference[];
@@ -15,7 +16,9 @@ export function PressConferenceList({ pressConferences }: Props) {
       <div className="flex flex-col gap-1">
         <h1 className="text-xl font-bold text-mirai-text">市長記者会見</h1>
         <p className="text-sm text-mirai-text-secondary">
-          大分市長と記者のやりとりを紹介します（令和8年からの記録のみ掲載しており、令和7年以前の記録は掲載していません）。
+          {siteConfig.cityName}
+          {siteConfig.mayorLabel}
+          と記者のやりとりを紹介します（令和8年からの記録のみ掲載しており、令和7年以前の記録は掲載していません）。
         </p>
       </div>
 

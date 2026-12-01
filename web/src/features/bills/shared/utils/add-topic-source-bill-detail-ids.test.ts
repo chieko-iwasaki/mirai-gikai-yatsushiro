@@ -54,7 +54,7 @@ describe("addTopicSourceBillDetailIds", () => {
             session_label: "本会議",
             date: "2026-03-05",
             bill_number: "議第１号",
-            bill_name: "令和8年度大分市一般会計予算",
+            bill_name: "令和8年度○○市一般会計予算",
             evidence_quote: null,
           },
         ],
@@ -66,7 +66,7 @@ describe("addTopicSourceBillDetailIds", () => {
         {
           sessionId: 10,
           billNumber: "議第1号",
-          billName: "令和8年度大分市一般会計予算",
+          billName: "令和8年度○○市一般会計予算",
           billId: "bill-1",
         },
         {
@@ -91,7 +91,7 @@ describe("addTopicSourceBillDetailIds", () => {
             session_label: "本会議",
             date: "2026-03-05",
             bill_number: "議第1号",
-            bill_name: "令和8年度大分市一般会計予算",
+            bill_name: "令和8年度○○市一般会計予算",
             evidence_quote: null,
           },
         ],
@@ -103,13 +103,13 @@ describe("addTopicSourceBillDetailIds", () => {
         {
           sessionId: 10,
           billNumber: "議第1号",
-          billName: "令和8年度大分市一般会計予算",
+          billName: "令和8年度○○市一般会計予算",
           billId: "bill-1",
         },
         {
           sessionId: 10,
           billNumber: "議第1号",
-          billName: "令和8年度大分市一般会計予算",
+          billName: "令和8年度○○市一般会計予算",
           billId: "bill-2",
         },
       ])[0].source_refs?.[0].detail_bill_id
@@ -159,7 +159,7 @@ describe("addTopicSourceBillDetailIds", () => {
             session_label: "文教常任委員会",
             date: "2026-03-23",
             bill_number: "議第1号",
-            bill_name: "令和8年度大分市一般会計予算",
+            bill_name: "令和8年度○○市一般会計予算",
             evidence_quote: null,
           },
         ],
@@ -172,7 +172,7 @@ describe("addTopicSourceBillDetailIds", () => {
           sessionId: 30,
           billNumber: "議第1号",
           billName:
-            "令和8年度大分市一般会計予算（農林水産部所管分：農林水産業費・災害復旧費）",
+            "令和8年度○○市一般会計予算（農林水産部所管分：農林水産業費・災害復旧費）",
           billId: "inoshishi-bill",
         },
       ])[0].source_refs?.[0].detail_bill_id

@@ -48,7 +48,7 @@ export function MayorDirectoryCard({ mayor }: Props) {
               src={getHttpUrl(mayor?.image_url) ?? undefined}
               alt=""
             />
-            <AvatarFallback className="bg-oita-pink-light text-2xl text-mirai-text">
+            <AvatarFallback className="bg-brand-light text-2xl text-mirai-text">
               {mayorName?.slice(0, 1) ?? "市"}
             </AvatarFallback>
           </Avatar>
@@ -71,7 +71,7 @@ export function MayorDirectoryCard({ mayor }: Props) {
                 {hasHomepage && (
                   <span
                     title="公式HP"
-                    className="inline-flex items-center gap-1 rounded-full bg-oita-pink-light px-2 py-0.5 text-xs font-medium text-oita-pink"
+                    className="inline-flex items-center gap-1 rounded-full bg-brand-light px-2 py-0.5 text-xs font-medium text-brand"
                   >
                     <Globe aria-hidden="true" className="size-3" />
                     HP
@@ -80,7 +80,7 @@ export function MayorDirectoryCard({ mayor }: Props) {
                 {hasBlog && (
                   <span
                     title="ブログ・note"
-                    className="inline-flex items-center gap-1 rounded-full bg-oita-pink-light px-2 py-0.5 text-xs font-medium text-oita-pink"
+                    className="inline-flex items-center gap-1 rounded-full bg-brand-light px-2 py-0.5 text-xs font-medium text-brand"
                   >
                     <BookOpen aria-hidden="true" className="size-3" />
                     ブログ
@@ -89,7 +89,7 @@ export function MayorDirectoryCard({ mayor }: Props) {
                 {hasSns && (
                   <span
                     title="SNS"
-                    className="inline-flex items-center gap-1 rounded-full bg-oita-pink-light px-2 py-0.5 text-xs font-medium text-oita-pink"
+                    className="inline-flex items-center gap-1 rounded-full bg-brand-light px-2 py-0.5 text-xs font-medium text-brand"
                   >
                     <Share2 aria-hidden="true" className="size-3" />
                     SNS

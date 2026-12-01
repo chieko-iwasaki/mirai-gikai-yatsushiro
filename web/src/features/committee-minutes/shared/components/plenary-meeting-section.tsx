@@ -24,7 +24,7 @@ export type PlenaryMeeting = {
 
 function UpdatingBadge() {
   return (
-    <span className="rounded-full bg-oita-pink-light px-2.5 py-1 text-xs font-medium text-mirai-text-secondary">
+    <span className="rounded-full bg-brand-light px-2.5 py-1 text-xs font-medium text-mirai-text-secondary">
       <span className="sr-only">議事録を</span>
       更新中
     </span>

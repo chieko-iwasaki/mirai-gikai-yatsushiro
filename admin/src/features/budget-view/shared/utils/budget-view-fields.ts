@@ -1,5 +1,6 @@
 import {
   type HomepageContent,
+  homepageDefaults,
   isHomepageUrl,
 } from "@mirai-gikai/shared/homepage/content";
 
@@ -15,8 +16,7 @@ export function extractBudgetContent(
   return {
     title: content.budgetTitle ?? "予算ビュー",
     description:
-      content.budgetDescription ??
-      "大分市の予算の使い道や重点施策をわかりやすく解説します",
+      content.budgetDescription ?? homepageDefaults.budgetDescription,
     url: content.budgetUrl ?? "",
   };
 }

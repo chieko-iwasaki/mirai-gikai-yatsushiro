@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import type { PressConference } from "../../shared/types";
+import { siteConfig } from "@/config/site.config";
 
 type Props = {
   pressConferences: PressConference[];
@@ -20,7 +21,8 @@ export function PressConferenceArchiveSection({ pressConferences }: Props) {
           市長記者会見
         </h2>
         <p className="text-xs text-mirai-text-secondary">
-          大分市長と記者のやりとりを紹介します
+          {siteConfig.cityName}
+          {siteConfig.mayorLabel}と記者のやりとりを紹介します
         </p>
       </div>
 

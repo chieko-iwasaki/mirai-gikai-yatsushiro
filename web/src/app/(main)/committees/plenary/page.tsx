@@ -2,9 +2,10 @@ import { getAllMeetingsAndCommittees } from "@/features/committee-minutes/server
 import { Container } from "@/components/layouts/container";
 import { PlenaryMeetingSection } from "@/features/committee-minutes/shared/components/plenary-meeting-section";
 import Link from "next/link";
+import { siteConfig } from "@/config/site.config";
 
 export const metadata = {
-  title: "本会議 | みらいぎかいっち＠大分",
+  title: `本会議 | ${siteConfig.siteName}`,
 };
 
 export default async function PlenaryPage() {

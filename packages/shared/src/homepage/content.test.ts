@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { siteConfig } from "../config/site-config";
 import {
+  createHomepageFields,
   homepageDefaults,
   homepageGuide,
   homepageKeys,
@@ -12,6 +14,38 @@ describe("homepage content", () => {
   it("accepts every existing field and preserves the initial content", () => {
     expect(parseHomepageContent(homepageDefaults)).toEqual(homepageDefaults);
     expect(homepageKeys).toHaveLength(52);
+  });
+  it("derives default texts from siteConfig without municipality literals", () => {
+    expect(homepageDefaults.heroBadge).toContain(siteConfig.cityName);
+    expect(homepageDefaults.heroTitle).toBe(`「${siteConfig.catchphrase}」`);
+    expect(homepageDefaults.councilTitle).toBe(
+      siteConfig.interviewTone.homeAgendaHeading
+    );
+    expect(homepageDefaults.aboutBadge).toContain(siteConfig.siteName);
+  });
+  it("builds fields for another municipality and keeps them parseable", () => {
+    const fields = createHomepageFields({
+      siteName: "みらいぎかいっち＠△△町",
+      cityName: "△△町",
+      councilName: "△△町議会",
+      catchphrase: "△△町議会、いま何してる？",
+      subCatchphrase: "むずかしい議会をわかりやすく。",
+      homeAgendaHeading: "議会で話し合われていること",
+      session: {
+        name: "令和9年第1回定例会",
+        startDate: "2027-03-01",
+        endDate: "2027-03-15",
+      },
+    });
+    expect(fields.heroBadge.value).toBe("△△町の暮らしとつながる議会情報");
+    expect(fields.heroTitle.value).toBe("「△△町議会、いま何してる？」");
+    expect(fields.cityTitle.section).toBe("△△町紹介");
+    expect(fields.sessionStatusName.value).toBe("令和9年第1回定例会");
+    const content = Object.fromEntries(
+      Object.entries(fields).map(([key, field]) => [key, field.value])
+    );
+    expect(parseHomepageContent(content)).toEqual(content);
+    expect(Object.values(content).join("")).not.toContain("大分");
   });
   it("trims input and preserves intentional body line breaks", () => {
     expect(

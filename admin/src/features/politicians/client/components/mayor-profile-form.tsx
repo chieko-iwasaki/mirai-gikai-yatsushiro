@@ -8,6 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { siteConfig } from "@/config/site.config";
 import {
   getMayorProfileFormValues,
   type MayorProfileContent,
@@ -212,7 +213,7 @@ export function MayorProfileForm({
                 rel="noopener noreferrer"
                 className="underline"
               >
-                大分市公式サイトの市長室を見る
+                {siteConfig.cityName}公式サイトの市長室を見る
               </a>
             )}
             <section

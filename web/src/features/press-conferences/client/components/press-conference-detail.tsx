@@ -5,6 +5,7 @@ import { NewPostBadge } from "@/features/new-posts/client/components/new-post-pr
 import type { PressConference } from "../../shared/types";
 import { AnnouncementItem } from "./announcement-item";
 import { QaItem } from "./qa-item";
+import { siteConfig } from "@/config/site.config";
 
 type Props = {
   pressConference: PressConference;
@@ -37,7 +38,9 @@ export function PressConferenceDetail({ pressConference }: Props) {
           {pressConference.title}
         </h1>
         <p className="text-sm text-mirai-text-secondary leading-relaxed">
-          大分市長と記者のやりとりを紹介します（令和8年からの記録のみ掲載しており、令和7年以前の記録は掲載していません）。
+          {siteConfig.cityName}
+          {siteConfig.mayorLabel}
+          と記者のやりとりを紹介します（令和8年からの記録のみ掲載しており、令和7年以前の記録は掲載していません）。
         </p>
         {pressConference.youtubeUrl && (
           <a

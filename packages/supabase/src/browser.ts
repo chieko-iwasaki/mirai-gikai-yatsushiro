@@ -6,10 +6,12 @@ import type { Database } from "../types/supabase.types";
  * Client Componentsで使用
  */
 export function createClient() {
-  return createBrowserClient<Database>(
-    process.env.NEXT_PUBLIC_SUPABASE_URL ||
-      "https://ombopirqedzbhuqpsvkw.supabase.co",
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-      "sb_publishable_wm5BWeEPVTdjr3JF5hg06A_2QwFiMkX"
-  );
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anonKey) {
+    throw new Error(
+      "環境変数 NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY が設定されていません"
+    );
+  }
+  return createBrowserClient<Database>(url, anonKey);
 }

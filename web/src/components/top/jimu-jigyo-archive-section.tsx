@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { YEAR_METADATA } from "@/features/jimu-jigyo/server/loaders/load-jimu-jigyo-list";
+import { siteConfig } from "@/config/site.config";
 
 export function JimuJigyoArchiveSection() {
   const latest = YEAR_METADATA[0];
@@ -12,7 +13,8 @@ export function JimuJigyoArchiveSection() {
           事務事業評価
         </h2>
         <p className="text-xs text-mirai-text-secondary">
-          大分市が実施する事業の見直し区分・KPI・予算・効率の動向を年度ごとに分析します
+          {siteConfig.cityName}
+          が実施する事業の見直し区分・KPI・予算・効率の動向を年度ごとに分析します
         </p>
       </div>
 

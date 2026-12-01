@@ -4,9 +4,10 @@ import { Container } from "@/components/layouts/container";
 import { getAllMeetingsAndCommittees } from "@/features/committee-minutes/server/loaders/get-all-meetings";
 import { formatJapaneseDate } from "@/features/committee-minutes/shared/utils/format-japanese-date";
 import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
+import { siteConfig } from "@/config/site.config";
 
 export const metadata = {
-  title: "委員会 | みらいぎかいっち＠大分",
+  title: `委員会 | ${siteConfig.siteName}`,
 };
 
 interface CommitteeDetailPageProps {
