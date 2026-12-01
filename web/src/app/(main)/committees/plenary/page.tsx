@@ -2,10 +2,11 @@ import { CalendarDays, ChevronDown } from "lucide-react";
 import { formatJapaneseDate } from "@/features/committee-minutes/shared/utils/format-japanese-date";
 import { getAllMeetingsAndCommittees } from "@/features/committee-minutes/server/loaders/get-all-meetings";
 import { Container } from "@/components/layouts/container";
+import { siteConfig } from "@/config/site.config";
 import Link from "next/link";
 
 export const metadata = {
-  title: "本会議 | みらいぎかいっち＠大分",
+  title: `本会議 | ${siteConfig.siteName}`,
 };
 
 export default async function PlenaryPage() {

@@ -187,7 +187,7 @@ describe("buildBulkModeSystemPrompt", () => {
       });
 
       // 通常プロンプトのフォールバック
-      expect(result).toContain("大分弁の聞き役AI");
+      expect(result).toContain("聞き役AI");
       expect(result).toContain("<bill_detail>");
     });
 

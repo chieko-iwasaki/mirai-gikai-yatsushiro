@@ -36,19 +36,21 @@ export function ComingSoonSection({ bills }: ComingSoonSectionProps) {
         </div>
       )}
 
-      {/* 市議会情報へのリンク */}
-      <div className="text-right text-sm text-mirai-text-secondary">
-        <Link
-          href={siteConfig.councilBillsDetailUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:opacity-80 inline-flex items-center gap-1"
-        >
-          {siteConfig.councilName}のすべての議案は{" "}
-          <span className="underline">{siteConfig.councilName}情報へ</span>
-          <ExternalLink className="h-3 w-3" />
-        </Link>
-      </div>
+      {/* 議会情報へのリンク */}
+      {siteConfig.councilBillsDetailUrl && (
+        <div className="text-right text-sm text-mirai-text-secondary">
+          <Link
+            href={siteConfig.councilBillsDetailUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:opacity-80 inline-flex items-center gap-1"
+          >
+            {siteConfig.councilName}のすべての議案は{" "}
+            <span className="underline">{siteConfig.councilName}情報へ</span>
+            <ExternalLink className="h-3 w-3" />
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

@@ -91,7 +91,7 @@ export async function findBillById(id: string) {
 
 /**
  * 議案のmirai_stanceを取得
- * 福岡県議会DBにはmirai_stancesテーブルが存在しないため常にnullを返す
+ * mirai_stancesテーブルは現行スキーマに存在しないため常にnullを返す
  */
 export async function findMiraiStanceByBillId(
   _billId: string

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/layouts/container";
+import { siteConfig } from "@/config/site.config";
 import { ArticlesSection } from "@/features/bills/server/components/articles-section";
 import { getPublishedArticles } from "@/features/bills/server/loaders/get-articles";
 import { addTopicSourceBillDetailIds } from "@/features/bills/shared/utils/add-topic-source-bill-detail-ids";
@@ -7,7 +8,7 @@ import { getAllMeetingsAndCommittees } from "@/features/committee-minutes/server
 import { buildBillPickupItems } from "@/features/committee-minutes/shared/utils/build-bill-pickup-items";
 
 export const metadata = {
-  title: "トピックス | みらいぎかいっち＠大分",
+  title: `トピックス | ${siteConfig.siteName}`,
 };
 
 export default async function TopicsPage() {

@@ -1,107 +1,68 @@
-# みらい議会ー大分市版
+# みらい議会（自治体議会向けテンプレート）
 
-公開URL: https://mirai-gikai-oitacity-web.vercel.app/
+地方議会で「今どんな議案が検討されているか」を、AI を使って暮らしの視点でわかりやすく伝える市民向け情報サイトのテンプレートです。
+公開サイト（`web/`）と管理画面（`admin/`）の両方を含み、自治体名・サイト名・AI インタビューの口調などを 1 か所の設定で切り替えられます。
 
-**次回の作業は、まず [公開版の場所と引き継ぎ（テキスト）](./docs/20261010_1455_大分市版公開と引き継ぎ.txt) を読んでください。**
-公開した完成版の保存先は `C:\Users\詩織\mirai-gikai-oita-approved-preview` です。
-名前が似ている別フォルダーや `release/oita-v1` の古いコミットを完成版として使わないでください。
+> このリポジトリは **「チームみらい」が開発・公開している「みらい議会」** をフォークしたものをベースにしています。
+> 利用にあたっては、元プロジェクトの帰属表示・免責（下記「帰属表示・ライセンス」）を維持してください。
 
-## 大分市版の初回確認用デプロイ
+## 構成
 
-- Vercel プロジェクト: `mirai-gikai-oitacity-wxga`
-- Root Directory: `web`（ルート外の共有パッケージもビルドに含める）
-- 承認済み画面の確認用ブランチ: `fix/oita-approved-preview`
-  （PR のベースは `release/oita-v1`）。
-- 完成画面の元は `mirai-gikai-oita-search-categories` の保存済み作業内容。
-  `release/oita-v1` だけでは途中の保存版になるため、完成版として扱わない。
-- Vercel の Build Command は `pnpm run build --turbopack` を使用する。
-- 初回は **Preview Deployment** を作成し、Vercel Authentication を有効にしたまま確認する。
-  確認が済むまで Production への昇格や認証保護の解除を行わない。
-- Preview に `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`、
-  `NEXT_PUBLIC_SUPABASE_URL`、`NEXT_PUBLIC_SUPABASE_ANON_KEY` を登録する。
-  接続先は大分市用の Supabase プロジェクトで確認し、他地域の設定を流用しない。
-- `SUPABASE_SERVICE_ROLE_KEY` は **Secret**、
-  公開用の `NEXT_PUBLIC_SUPABASE_ANON_KEY` は **Config** として登録する。
-  Supabase の Publishable key を後者に、Secret key を前者に使用できる。
-- Next.js 15 のページでは `params` と `searchParams` を Promise として受け取り、
-  `await` してから使用する。型チェックを無効化せずビルドを検証する。
-- 大分市用の `bill_articles`、`meeting_sessions`、`bill_contents` と
-  記事カテゴリの型は実際の DB スキーマに合わせる。
-  `bill_contents` の追加解説項目は任意であり、未登録でも表示できるようにする。
-- 2026年10月10日、ユーザー承認後にお知らせ用マイグレーションのみ適用し、
-  `SITE_INFORMATION_ENABLED=true` で一般公開済み。
-  `TOPIC_PUBLICATION_ENABLED` とトピックス公開管理用マイグレーションは未有効・未適用。
-- 2026年10月10日付で information へ掲載済みの承認済みお知らせ:
-  「お引越ししました。『みらいぎかいっち』本家バージョンに生まれ変わりました！」
-  日付は実際の一般公開日を日本時間で記録済み。次回重複して登録しない。
-
-## 注意事項
-
-- このプロジェクトは「チームみらい」が開発・運営している「みらい議会」をForkして開発したものとなります。
-- **非公式**ですので、ここでの不具合や気になる点についての問い合わせは
-  党公式ではなく開発担当者にご連絡ください。
-
-## 他地方議会向けForkガイド
-
-- 他の市議会・県議会等のバージョンを作成したい場合は、
-  以下のドキュメントを参考にすると早いと思います
-  [fork手順](docs/kawasaki/20260304_1000_別地域向けfork手順.md)
-
----
-
-# みらい議会
-
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/team-mirai-volunteer/mirai-gikai)
-[![codecov](https://codecov.io/gh/team-mirai/mirai-gikai/branch/develop/graph/badge.svg)](https://codecov.io/gh/team-mirai/mirai-gikai)
+| ディレクトリ | 内容 |
+|---|---|
+| `web/` | 公開用 Next.js アプリ（ポート 3002） |
+| `admin/` | 管理用 Next.js アプリ（ポート 3001） |
+| `packages/shared/` | web / admin 共通の設定（`siteConfig`・AI インタビューの口調プリセットなど） |
+| `packages/supabase/` | Supabase クライアントと型定義 |
+| `packages/seed/` | ローカル開発用のシードデータ |
+| `supabase/` | 初期スキーマ（マイグレーション）と設定 |
+| `docs/` | 設計ドキュメント |
 
 ## セットアップ
 
-Node.js 24.x を使用してください。web / admin の `engines.node` と
-GitHub Actions も 24 系に統一しています。
-Vercel の Settings → Build and Deployment → Node.js Version も
-24.x に設定し、依存関係の更新後は再デプロイしてください。
+Node.js 24.x と pnpm、Docker（ローカルで Supabase を動かす場合）が必要です。
 
 ```bash
-# Supabaseの起動
+# Supabase の起動
 npx supabase start
 
-# 環境変数の設定（必要に応じて.envの内容を変更してください）
+# 環境変数の設定（必要に応じて .env の内容を変更）
 cp .env.example .env
 
-# パッケージインストール
+# パッケージのインストール
 pnpm install
 
-# SupabaseのDB初期化, 開発用シードデータのセットアップ
+# DB 初期化（スキーマ適用・型生成・開発用シード投入）
 pnpm db:reset
 
-# サーバー起動
+# 開発サーバー起動（web: http://localhost:3002 / admin: http://localhost:3001）
 pnpm dev
 ```
 
-## マイグレーション
+開発環境では `admin@example.com / admin123456` の管理者ユーザーが作成されます。
+
+新しい Supabase プロジェクトに接続して自治体のデータを登録する手順（初期スキーマの適用、最初の管理者の作成、環境変数一覧、設定の切り替え方）は
+[新規自治体セットアップ手順](docs/20261201_1200_新規自治体セットアップ手順.md) を参照してください。
+
+## 自治体ごとの設定
+
+設定は [packages/shared/src/config/site-config.ts](packages/shared/src/config/site-config.ts) に集約されています。
+サイト名・自治体名・議会名・議会URL・AI インタビューの口調（`standard` / `oita`）は、環境変数 `NEXT_PUBLIC_*` でも切り替えられます。
+
+## 開発コマンド
 
 ```bash
-# マイグレーションファイル生成
-npx supabase migration new マイグレーション名
-
-# マイグレーション実行 & 型ファイル更新
-pnpm db:migrate
+pnpm lint        # Biome（format + lint）
+pnpm typecheck   # TypeScript の型チェック
+pnpm test        # 全ワークスペースのユニットテスト
+pnpm db:migrate  # マイグレーション適用 + 型ファイル更新
 ```
 
-## Adminユーザーの作成
+スキーマを変更する場合は `npx supabase migration new <名前>` で新しいマイグレーションを追加し、`pnpm db:types:gen` で型を再生成します。
 
-1. Supabase Studio上で Authentication > Add User からユーザーを作成
-2. Supabase Studio上で以下のSQLを実行
+## 帰属表示・ライセンス
 
-```sql
-UPDATE auth.users
-SET raw_app_meta_data = raw_app_meta_data || '{"roles": ["admin"]}'::jsonb
-WHERE email = '<1で作成したユーザーのemail>';
-```
-
-> [!NOTE]
-> 開発環境では、seedデータによって、`email: admin@example.com, password: admin123456` のAdminユーザーが作成されます。
-
-## 本番デプロイ
-
-[公開デプロイ手順書](docs/fukuoka/20260330_1500_公開デプロイ手順書.md) を参照してください。
+- このプロジェクトは「チームみらい」が開発・運営している「みらい議会」（https://github.com/team-mirai/mirai-gikai ／ https://team-mir.ai/ ）をフォークして開発したものです。
+- 本テンプレートから作成したサイトは **非公式** です。不具合や気になる点は、党公式ではなく各サイトの運営者へ連絡してください。
+- サイト上の帰属表示・免責（トップページ・FAQ・フッター）は削除しないでください。
+- ライセンスは [LICENSE](LICENSE)、コントリビューションは [CLA](CLA.md) を参照してください。

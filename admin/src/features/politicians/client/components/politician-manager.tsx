@@ -199,7 +199,7 @@ export function PoliticianManager({
                 onChange={(event) =>
                   setForm({ ...form, avatar_url: event.target.value })
                 }
-                placeholder="https://www.city.oita.oita.jp/..."
+                placeholder="https://..."
               />
             </div>
             <div className="space-y-2">
@@ -211,7 +211,7 @@ export function PoliticianManager({
                 onChange={(event) =>
                   setForm({ ...form, profile_source_url: event.target.value })
                 }
-                placeholder="https://www.city.oita.oita.jp/..."
+                placeholder="https://..."
                 required={form.is_published}
               />
             </div>

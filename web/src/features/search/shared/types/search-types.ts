@@ -1,4 +1,4 @@
-export type SearchTab = "all" | "bills" | "topics" | "committees";
+export type SearchTab = "all" | "bills" | "topics";
 
 export type BillSearchResult = {
   id: string;
@@ -16,19 +16,7 @@ export type TopicSearchResult = {
   summary: string;
 };
 
-export type CommitteeSearchResult = {
-  id: string;
-  committeeName: string;
-  committeeSlug: string;
-  title: string;
-  summary: string | null;
-  meetingDate: string;
-  sourceDocumentId: number;
-  matchedTopics: string[];
-};
-
 export type SearchResults = {
   bills: BillSearchResult[];
   topics: TopicSearchResult[];
-  committees: CommitteeSearchResult[];
 };

@@ -36,7 +36,7 @@ export function ArticleCategoryFilter({
               onClick={() => setSelectedCategory(category)}
               className={`h-auto min-h-9 whitespace-normal rounded-md px-3 py-2 text-sm font-medium ${
                 isSelected
-                  ? "border-oita-pink bg-oita-pink-light text-mirai-text"
+                  ? "border-brand bg-brand-light text-mirai-text"
                   : "border-mirai-border bg-white text-mirai-text hover:bg-mirai-surface"
               }`}
             >

@@ -18,14 +18,14 @@ export function Hero() {
       <div className="absolute bottom-[28vh] left-0 right-0 py-4">
         <Container>
           <div className="inline-flex items-center rounded-full border border-[#f3bfd3] bg-[#fffafc]/80 px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-[#8a496b] md:text-[11px]">
-            大分の暮らしとつながる議会情報
+            {siteConfig.cityName}の暮らしとつながる議会情報
           </div>
           <p className="mt-4 max-w-4xl font-bold text-2xl leading-[1.15] text-[#5a2d3f] drop-shadow-[0_2px_8px_rgba(255,255,255,0.7)] md:text-4xl md:leading-[1.1]">
-            「おおいたん市議会、いま何しよん？」
+            「{siteConfig.catchphrase}」
           </p>
           {/* ↓ ここに text-center を追加したよ！ */}
           <p className="mt-2 text-lg font-semibold leading-relaxed text-[#7f3d5a] md:text-xl text-center">
-            むずかしい議会をわかりやすく。
+            {siteConfig.subCatchphrase}
           </p>
         </Container>
       </div>

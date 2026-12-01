@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, FileText, Newspaper, Search, Users } from "lucide-react";
+import { ChevronDown, FileText, Newspaper, Search } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -11,7 +11,6 @@ import {
 } from "@/features/bills/shared/utils/article-category";
 import type {
   BillSearchResult,
-  CommitteeSearchResult,
   SearchResults,
   SearchTab,
   TopicSearchResult,
@@ -21,7 +20,6 @@ const TAB_LABELS: Record<SearchTab, string> = {
   all: "すべて",
   bills: "議案",
   topics: "トピックス",
-  committees: "議事録",
 };
 
 const SECTION_LIMIT = 3;
@@ -76,39 +74,6 @@ function TopicCard({ topic }: { topic: TopicSearchResult }) {
         <p className="text-xs text-mirai-text-secondary line-clamp-2">
           {topic.summary}
         </p>
-      )}
-    </Link>
-  );
-}
-
-function CommitteeCard({ committee }: { committee: CommitteeSearchResult }) {
-  return (
-    <Link
-      href={`/committees/${committee.committeeSlug}/${committee.sourceDocumentId}`}
-      className="block border border-mirai-border rounded-lg p-4 bg-white hover:bg-mirai-surface transition-colors"
-    >
-      <div className="flex items-center gap-2 mb-1">
-        <Users className="size-4 text-mirai-text-muted shrink-0" />
-        <span className="text-xs text-mirai-text-muted">
-          議事録 · {committee.committeeName}
-        </span>
-      </div>
-      <p className="font-medium text-mirai-text text-sm leading-snug mb-2">
-        {committee.title}
-      </p>
-      {committee.summary && (
-        <p className="text-xs text-mirai-text-secondary line-clamp-2 mb-2">
-          {committee.summary}
-        </p>
-      )}
-      {committee.matchedTopics.length > 0 && (
-        <div className="flex flex-wrap gap-1">
-          {committee.matchedTopics.slice(0, 3).map((topic) => (
-            <Badge key={topic} variant="muted" className="text-xs">
-              {topic}
-            </Badge>
-          ))}
-        </div>
       )}
     </Link>
   );
@@ -180,8 +145,8 @@ export function SearchResultTabs({
     );
   }
 
-  const { bills, topics, committees } = results;
-  const totalCount = bills.length + topics.length + committees.length;
+  const { bills, topics } = results;
+  const totalCount = bills.length + topics.length;
 
   if (totalCount === 0) {
     return (
@@ -199,7 +164,6 @@ export function SearchResultTabs({
   const tabs: { key: SearchTab; count: number }[] = [
     { key: "all", count: totalCount },
     { key: "topics", count: topics.length },
-    { key: "committees", count: committees.length },
     { key: "bills", count: bills.length },
   ];
 
@@ -242,13 +206,6 @@ export function SearchResultTabs({
             title="トピックス"
             items={topics}
             renderCard={(topic, i) => <TopicCard key={i} topic={topic} />}
-          />
-        )}
-        {(tab === "all" || tab === "committees") && committees.length > 0 && (
-          <ResultSection
-            title="議事録"
-            items={committees}
-            renderCard={(c, i) => <CommitteeCard key={i} committee={c} />}
           />
         )}
         {(tab === "all" || tab === "bills") && bills.length > 0 && (

@@ -19,7 +19,7 @@ const lexendGiga = Lexend_Giga({
 });
 
 const ogImage = {
-  url: "/ogp-oita-city.jpg",
+  url: siteConfig.assets.ogpImage,
   width: 1200,
   height: 630,
   alt: `${siteConfig.siteName}のOGPイメージ`,
@@ -31,10 +31,9 @@ export const metadata: Metadata = {
   description: siteConfig.siteDescription,
   keywords: [...siteConfig.keywords],
   icons: {
-    icon: "/icons/pwa/icon_oita.svg",
-    apple: "/icons/pwa/icon_oita.svg",
+    icon: siteConfig.assets.icon,
+    apple: siteConfig.assets.icon,
   },
-  manifest: "/manifest.json",
   openGraph: {
     title: siteConfig.siteName,
     description: siteConfig.siteDescription,
@@ -64,7 +63,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  themeColor: "#2aa693",
+  themeColor: siteConfig.themeColor,
   // モバイルでキーボード表示時にチャット入力欄が隠れないようにする
   interactiveWidget: "resizes-content",
 };

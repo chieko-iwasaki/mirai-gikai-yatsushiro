@@ -56,4 +56,14 @@ export const policyLinks: FooterPolicyLink[] = [
     label: "プライバシーポリシー",
     href: "/privacy",
   },
+  // AGPL-3.0: 改変後のソースコードへのアクセス手段を提供する
+  ...(siteConfig.externalLinks.sourceCode
+    ? [
+        {
+          label: "ソースコード（GitHub）",
+          href: siteConfig.externalLinks.sourceCode,
+          external: true,
+        },
+      ]
+    : []),
 ];

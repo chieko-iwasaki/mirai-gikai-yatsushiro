@@ -1,6 +1,7 @@
 import "server-only";
 import { ChevronRight, Landmark } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site.config";
 import type { MeetingArchive } from "../repositories/meeting-repository";
 
 type Props = {
@@ -46,7 +47,8 @@ export function CommitteesView({
           本会議・委員会で話し合われたこと
         </h1>
         <p className="text-sm text-mirai-text-secondary leading-relaxed">
-          大分市議会には、議案の最終決定を行う「本会議」と、テーマごとにくわしく議論する「委員会」があります。
+          {siteConfig.councilName}
+          には、議案の最終決定を行う「本会議」と、テーマごとにくわしく議論する「委員会」があります。
           それぞれでどんな議題が話し合われたのかを、会議ごとに記録して残していきます。
         </p>
       </header>

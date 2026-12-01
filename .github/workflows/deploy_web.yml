@@ -1,18 +1,14 @@
 name: Migrate DB then Deploy Web
 
 on:
-  push:
-    # 福岡県版の統合ブランチ。市版からのfork時の設定（fukuoka-city/develop）が
-    # 残っていたため、このワークフローは一度も起動していなかった
-    branches: [fukuoka-pref/develop]
+  # テンプレートでは手動実行のみ。自動デプロイしたい場合は、Environment と Secrets を
+  # 用意したうえで push トリガー（例: branches: [main]）を追加してください。
   workflow_dispatch:
 
 jobs:
   migrate-and-deploy:
     runs-on: ubuntu-latest
-    # このリポジトリに存在するEnvironmentは Production のみ（main ブランチも無く、
-    # fukuoka-pref/develop が既定ブランチ兼デプロイ元）。以前は 'staging' に解決され、
-    # 存在しないEnvironment＝Secret空で必ず失敗する状態だった
+    # Environment "Production" と Secrets（SUPABASE_ACCESS_TOKEN など）が必要
     environment: Production
     steps:
       - uses: actions/checkout@v5

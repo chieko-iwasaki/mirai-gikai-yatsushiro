@@ -18,13 +18,29 @@ type FaqItem = {
   answer: React.ReactNode;
 };
 
+function OperatorLink() {
+  const { name, contactUrl } = siteConfig.operator;
+  if (!contactUrl) return <>{name}</>;
+  return (
+    <Link
+      href={contactUrl}
+      target="_blank"
+      rel="noreferrer"
+      className="underline underline-offset-2"
+    >
+      {name}
+    </Link>
+  );
+}
+
 const faqs: FaqItem[] = [
   {
     question: `${siteConfig.siteName}とは何ですか？`,
     answer: (
       <>
         {siteConfig.siteDescription}
-        。議案の情報収集や解説にAIを活用し、県民の皆さまが議会の動向を把握しやすくすることを目的としています。
+        。議案の情報収集や解説にAIを活用し、{siteConfig.residentLabel}
+        の皆さまが議会の動向を把握しやすくすることを目的としています。
       </>
     ),
   },
@@ -34,17 +50,12 @@ const faqs: FaqItem[] = [
       <>
         いいえ、{siteConfig.siteName}
         はチームみらいの公式サービスではありません。「チームみらい」が開発・公開した「みらい議会」をベースに、有志が独自に運営している非公式サービスです。
+        {siteConfig.councilName}や{siteConfig.cityName}
+        の公式サービスでもありません。
         <br />
         ご意見・不具合等は、チームみらい公式ではなく、開発者（
-        <Link
-          href={siteConfig.operator.contactUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="underline underline-offset-2"
-        >
-          {siteConfig.operator.name}
-        </Link>
-        ）にご連絡ください。
+        <OperatorLink />
+        ）までご連絡ください。
       </>
     ),
   },
@@ -52,14 +63,18 @@ const faqs: FaqItem[] = [
     question: "議案の情報はどこから取得していますか？",
     answer: (
       <>
-        <Link
-          href={siteConfig.councilBillsDetailUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="underline underline-offset-2"
-        >
-          {siteConfig.councilName}公式サイト
-        </Link>
+        {siteConfig.councilBillsDetailUrl ? (
+          <Link
+            href={siteConfig.councilBillsDetailUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-2"
+          >
+            {siteConfig.councilName}公式サイト
+          </Link>
+        ) : (
+          <>{siteConfig.councilName}公式サイト</>
+        )}
         に公開されている情報をもとに掲載しています。最新情報や正確な内容については公式サイトをご確認ください。
       </>
     ),
@@ -86,14 +101,7 @@ const faqs: FaqItem[] = [
     answer: (
       <>
         開発者（
-        <Link
-          href={siteConfig.operator.contactUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="underline underline-offset-2"
-        >
-          {siteConfig.operator.name}
-        </Link>
+        <OperatorLink />
         ）までご連絡ください。なお、チームみらいの公式窓口への連絡はご遠慮ください。
       </>
     ),

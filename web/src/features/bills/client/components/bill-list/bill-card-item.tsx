@@ -21,6 +21,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { siteConfig } from "@/config/site.config";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
 import {
@@ -127,7 +128,7 @@ export function BillCard({ bill, onOpenAiModal }: BillCardProps) {
           </Link>
         </CardTitle>
 
-        <div className="space-y-2 rounded-md border border-oita-pink-accent/60 bg-oita-pink-light p-4">
+        <div className="space-y-2 rounded-md border border-brand-accent/60 bg-brand-light p-4">
           <h3 className="flex items-center gap-1.5 text-xs font-bold text-primary">
             <Sparkles aria-hidden="true" className="size-4" />📢
             この取り組みを3行でいうと？
@@ -196,8 +197,8 @@ export function BillCard({ bill, onOpenAiModal }: BillCardProps) {
               <h3 className="mb-2 font-bold">議論で出た意見</h3>
               <div className="grid gap-3 sm:grid-cols-2">
                 {supportingArguments.length > 0 && (
-                  <div className="space-y-2 rounded-md border border-jimu-up/20 bg-jimu-up-bg/40 p-3">
-                    <h4 className="flex items-center gap-1.5 font-bold text-jimu-up">
+                  <div className="space-y-2 rounded-md border                   border-trend-up/20 bg-trend-up-bg/40 p-3">
+                    <h4 className="flex items-center gap-1.5 font-bold text-trend-up">
                       <ThumbsUp aria-hidden="true" className="size-4" />
                       期待・推進の声
                     </h4>
@@ -205,8 +206,8 @@ export function BillCard({ bill, onOpenAiModal }: BillCardProps) {
                   </div>
                 )}
                 {cautiousArguments.length > 0 && (
-                  <div className="space-y-2 rounded-md border border-jimu-down/20 bg-jimu-down-bg/40 p-3">
-                    <h4 className="flex items-center gap-1.5 font-bold text-jimu-down">
+                  <div className="space-y-2 rounded-md border                   border-trend-down/20 bg-trend-down-bg/40 p-3">
+                    <h4 className="flex items-center gap-1.5 font-bold text-trend-down">
                       <AlertCircle aria-hidden="true" className="size-4" />
                       慎重・懸念の声
                     </h4>
@@ -244,7 +245,7 @@ export function BillCard({ bill, onOpenAiModal }: BillCardProps) {
           {article && (article.positive_voice || article.cautious_voice) && (
             <section>
               <h3 className="mb-2 font-bold">
-                💬 市民の声（大分弁のリアルな声）
+                💬 {siteConfig.interviewTone.citizenVoiceHeading}
               </h3>
               <div className="grid gap-3 sm:grid-cols-2">
                 {article.positive_voice && (
@@ -307,7 +308,7 @@ export function BillCard({ bill, onOpenAiModal }: BillCardProps) {
             type="button"
             size="sm"
             onClick={() => onOpenAiModal(bill)}
-            className="gap-1.5 bg-oita-pink text-xs font-bold text-white hover:bg-oita-pink/90"
+            className="gap-1.5 bg-brand text-xs font-bold text-white hover:bg-brand/90"
           >
             <MessageSquareText aria-hidden="true" className="size-4" />
             これ、どう思う？話してみらん？
@@ -316,7 +317,7 @@ export function BillCard({ bill, onOpenAiModal }: BillCardProps) {
           <Button
             asChild
             size="sm"
-            className="gap-1.5 bg-oita-pink text-xs font-bold text-white hover:bg-oita-pink/90"
+            className="gap-1.5 bg-brand text-xs font-bold text-white hover:bg-brand/90"
           >
             <Link href={`/bills/${bill.id}`}>
               <MessageSquareText aria-hidden="true" className="size-4" />

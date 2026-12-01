@@ -55,7 +55,7 @@ export type StanceTypeEnum = Database["public"]["Enums"]["stance_type_enum"];
 export type ArticleCategoryEnum =
   Database["public"]["Enums"]["article_category_enum"];
 
-// mirai_stances テーブルは福岡県DB上には存在しないが、
+// mirai_stances テーブルは現行スキーマに存在しないが、
 // stance-styles.ts と関連テストが参照するためローカル型として定義する
 export type MiraiStance = {
   id: string;

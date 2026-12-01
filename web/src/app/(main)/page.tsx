@@ -1,14 +1,14 @@
 import { Container } from "@/components/layouts/container";
+import { siteConfig } from "@/config/site.config";
 import { BillsByTagSectionSkeleton } from "@/components/skeletons/bills-by-tag-section-skeleton";
 import { CouncilSessionSkeleton } from "@/components/skeletons/council-session-skeleton";
 import { FeaturedBillSectionSkeleton } from "@/components/skeletons/featured-bill-section-skeleton";
 
 import { About } from "@/components/top/about";
 import { CommitteeBanner } from "@/components/top/committee-banner";
-import { GeneralQuestionsBanner } from "@/components/top/general-questions-banner";
 import { Hero } from "@/components/top/hero";
-import { PoliticiansBanner } from "@/components/top/politicians-banner";
 import { TeamMirai } from "@/components/top/team-mirai";
+import { PoliticiansBanner } from "@/components/top/politicians-banner";
 import { TopicsBanner } from "@/components/top/topics-banner";
 
 import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/bill-disclaimer";
@@ -20,7 +20,6 @@ import { loadHomeData } from "@/features/bills/server/loaders/load-home-data";
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { getNextCouncilSession } from "@/features/council-sessions/server/loaders/get-next-council-session";
-import { getLatestSessionWithQuestions } from "@/features/general-questions/server/loaders/get-latest-session-with-questions";
 import { InformationSection } from "@/features/information/server/components/information-section";
 import { getJapanTime } from "@/lib/utils/date";
 
@@ -30,7 +29,6 @@ export default async function Home() {
   let articles: any[] = [];
   let currentSession: any = null;
   let nextSession: any = null;
-  let latestQuestionsSlug: any = null;
   let loadError = false;
   let errorMessage = "";
 
@@ -70,15 +68,10 @@ export default async function Home() {
       console.error("[DEBUG] getNextCouncilSession error:", e);
       return null;
     });
-    const latestQuestions = await getLatestSessionWithQuestions().catch((e) => {
-      console.error("[DEBUG] getLatestSessionWithQuestions error:", e);
-      return null;
-    });
 
     console.log("[DEBUG] Session data loaded");
     currentSession = current;
     nextSession = next;
-    latestQuestionsSlug = latestQuestions;
   } catch (error) {
     console.error("[DEBUG] Failed to load council session data:", error);
     if (!errorMessage) {
@@ -111,26 +104,18 @@ export default async function Home() {
         />
       )}
 
-      {/* 一般質問バナー */}
-
-      {latestQuestionsSlug && (
-        <Container className="pt-6">
-          <GeneralQuestionsBanner sessionSlug={latestQuestionsSlug} />
-        </Container>
-      )}
-
       <Container className="pt-6">
         <InformationSection />
       </Container>
 
       <Container className="pt-6">
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center rounded-full border border-oita-pink-accent bg-oita-pink-light px-3 py-1 text-[10px] font-bold text-oita-pink">
+          <span className="inline-flex items-center rounded-full border border-brand-accent bg-brand-light px-3 py-1 text-[10px] font-bold text-brand">
             議会
           </span>
 
           <h2 className="text-2xl font-bold text-mirai-text md:text-3xl">
-            議会で話し合われよんこと
+            {siteConfig.interviewTone.homeAgendaHeading}
           </h2>
         </div>
       </Container>
@@ -180,7 +165,7 @@ export default async function Home() {
       )}
 
       <Container>
-        {/* みらい議会とは セクション */}
+        {/* サイト紹介セクション */}
 
         <About />
 
