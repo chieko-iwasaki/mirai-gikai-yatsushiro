@@ -7,17 +7,57 @@
     "test:watch": "vitest"
   },
   "exports": {
-    "./config/site-config": {
-      "types": "./src/config/site-config.ts",
-      "default": "./src/config/site-config.ts"
+    "./homepage/content": {
+      "types": "./src/homepage/content.ts",
+      "default": "./src/homepage/content.ts"
     },
-    "./config/interview-tone": {
-      "types": "./src/config/interview-tone.ts",
-      "default": "./src/config/interview-tone.ts"
+    "./homepage/session-status": {
+      "types": "./src/homepage/session-status.ts",
+      "default": "./src/homepage/session-status.ts"
+    },
+    "./bills/related-links": {
+      "types": "./src/bills/related-links.ts",
+      "default": "./src/bills/related-links.ts"
+    },
+    "./politicians/office-history": {
+      "types": "./src/politicians/office-history.ts",
+      "default": "./src/politicians/office-history.ts"
+    },
+    "./politicians/mayor-policy": {
+      "types": "./src/politicians/mayor-policy.ts",
+      "default": "./src/politicians/mayor-policy.ts"
+    },
+    "./politicians/birth-date": {
+      "types": "./src/politicians/birth-date.ts",
+      "default": "./src/politicians/birth-date.ts"
+    },
+    "./bills/meeting-bill-filter": {
+      "types": "./src/bills/meeting-bill-filter.ts",
+      "default": "./src/bills/meeting-bill-filter.ts"
     },
     "./ai/models": {
       "types": "./src/ai/models.ts",
       "default": "./src/ai/models.ts"
+    },
+    "./meetings/session-path": {
+      "types": "./src/meetings/session-path.ts",
+      "default": "./src/meetings/session-path.ts"
+    },
+    "./interview/municipality-connection": {
+      "types": "./src/interview/municipality-connection.ts",
+      "default": "./src/interview/municipality-connection.ts"
+    },
+    "./politicians/speech-mode": {
+      "types": "./src/politicians/speech-mode.ts",
+      "default": "./src/politicians/speech-mode.ts"
+    },
+    "./politicians/speech-quote": {
+      "types": "./src/politicians/speech-quote.ts",
+      "default": "./src/politicians/speech-quote.ts"
+    },
+    "./politicians/speech-speaker": {
+      "types": "./src/politicians/speech-speaker.ts",
+      "default": "./src/politicians/speech-speaker.ts"
     },
     "./stream/inject-json-fields": {
       "types": "./src/stream/inject-json-fields.ts",

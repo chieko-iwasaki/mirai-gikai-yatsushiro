@@ -1,7 +1,6 @@
 import "server-only";
 
 import { generateObject } from "ai";
-import { siteConfig } from "@/config/site.config";
 import {
   TOPIC_ANALYSIS_BATCH_SIZE,
   TOPIC_ANALYSIS_MAX_CONCURRENCY,
@@ -59,7 +58,7 @@ async function extractTopicsFromBatch(
   const { object } = await generateObject({
     model: TOPIC_ANALYSIS_MODEL,
     schema: topicExtractionSchema,
-    prompt: `あなたは議案に対する${siteConfig.residentLabel}の意見を分析する専門家です。
+    prompt: `あなたは議案に対する県民の意見を分析する専門家です。
 
 ## 議案情報
 タイトル: ${billTitle}

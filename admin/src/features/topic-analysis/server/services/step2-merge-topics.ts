@@ -1,7 +1,6 @@
 import "server-only";
 
 import { generateObject } from "ai";
-import { siteConfig } from "@/config/site.config";
 import { TOPIC_ANALYSIS_MODEL } from "../../shared/constants";
 import { topicMergeSchema } from "../../shared/schemas";
 
@@ -20,7 +19,7 @@ export async function mergeTopics(
   const { object } = await generateObject({
     model: TOPIC_ANALYSIS_MODEL,
     schema: topicMergeSchema,
-    prompt: `あなたは日本の法案に関する${siteConfig.residentLabel}意見のトピック整理を行います。
+    prompt: `あなたは日本の法案に関する県民意見のトピック整理を行います。
 
 ## 法案
 ${billTitle}

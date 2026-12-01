@@ -5,6 +5,7 @@ import NextTopLoader from "nextjs-toploader";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site.config";
 import { env } from "@/lib/env";
+import { NewPostProvider } from "@/features/new-posts/client/components/new-post-provider";
 
 const notoSansJP = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
@@ -19,7 +20,7 @@ const lexendGiga = Lexend_Giga({
 });
 
 const ogImage = {
-  url: siteConfig.assets.ogpImage,
+  url: "/ogp-oita-city.jpg",
   width: 1200,
   height: 630,
   alt: `${siteConfig.siteName}のOGPイメージ`,
@@ -31,9 +32,10 @@ export const metadata: Metadata = {
   description: siteConfig.siteDescription,
   keywords: [...siteConfig.keywords],
   icons: {
-    icon: siteConfig.assets.icon,
-    apple: siteConfig.assets.icon,
+    icon: "/icons/pwa/icon_oita.svg",
+    apple: "/icons/pwa/icon_oita.svg",
   },
+  manifest: "/manifest.json",
   openGraph: {
     title: siteConfig.siteName,
     description: siteConfig.siteDescription,
@@ -63,7 +65,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  themeColor: siteConfig.themeColor,
+  themeColor: "#2aa693",
   // モバイルでキーボード表示時にチャット入力欄が隠れないようにする
   interactiveWidget: "resizes-content",
 };
@@ -79,7 +81,7 @@ export default function RootLayout({
         className={`${notoSansJP.variable} ${lexendGiga.variable} font-sans antialiased bg-mirai-surface-light`}
       >
         <NextTopLoader showSpinner={false} color="#2aa693" />
-        {children}
+        <NewPostProvider>{children}</NewPostProvider>
       </body>
     </html>
   );

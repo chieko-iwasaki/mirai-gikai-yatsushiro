@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <LegalPageLayout
-      className="bg-transparent pt-24 md:pt-12"
+      className="bg-transparent"
       title="プライバシーポリシー"
       description={`${siteConfig.siteName}における個人情報の取り扱いについてご説明します。`}
     >
@@ -105,18 +105,14 @@ export default function PrivacyPage() {
             {siteConfig.operator.name} 個人情報保護管理責任者
           </LegalParagraph>
           <LegalParagraph>
-            {siteConfig.operator.contactUrl ? (
-              <a
-                href={siteConfig.operator.contactUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="underline underline-offset-2"
-              >
-                {siteConfig.operator.contactUrl}
-              </a>
-            ) : (
-              siteConfig.operator.name
-            )}
+            <a
+              href={siteConfig.operator.contactUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-2"
+            >
+              {siteConfig.operator.contactUrl}
+            </a>
           </LegalParagraph>
         </section>
       </Container>

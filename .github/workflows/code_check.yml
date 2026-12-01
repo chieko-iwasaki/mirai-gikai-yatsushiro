@@ -1,9 +1,10 @@
-name: Code Check
+name: Code Check kawasaki/develop
 
 on:
   push:
-    branches: [main, develop]
+    branches: [kawasaki/develop]
   pull_request:
+    branches: [kawasaki/develop]
 
 jobs:
   lint-and-typecheck:

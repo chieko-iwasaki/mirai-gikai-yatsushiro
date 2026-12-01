@@ -1,6 +1,6 @@
 // GAS版の statusClass / ステータスラベルをバッジの背景色クラスに変換する
 const CLASS_TO_BG: Record<string, string> = {
-  "status-settled": "bg-brand", // 予算可決・法案成立・計画承認
+  "status-settled": "bg-oita-pink", // 予算可決・法案成立・計画承認
   "status-review": "bg-blue-500", // 審議中
   "status-discussions": "bg-amber-500", // 議会提言・審議中（旧表記）
   "status-before": "bg-gray-400", // 提出前

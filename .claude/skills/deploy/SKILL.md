@@ -12,8 +12,8 @@ description: 本番反映手順（migration→Vercel）。「本番に反映し�
 
 | 項目 | 値 |
 |---|---|
-| 統合ブランチ（デプロイ元） | `<統合ブランチ>`（CLAUDE.mdの「ベースブランチ」と同一） |
-| Supabaseプロジェクト名 | `<Supabaseプロジェクト名>` |
+| 統合ブランチ（デプロイ元） | `fukuoka-pref/develop`（CLAUDE.mdの「ベースブランチ」と同一） |
+| Supabaseプロジェクト名 | `mirai-gikai-fukuoka-pref Project` |
 | mainブランチ | **存在しない**（develop→mainのフローは無い） |
 
 ## 自動経路（通常はこれだけ）
@@ -48,7 +48,7 @@ PRを統合ブランチにマージ
 ```bash
 # 実行前に必ず投入内容・件数をユーザーに提示して承認を得る（本番書き込みのため）
 cd packages/seed
-node --import=tsx/esm --env-file=<本番用env> <seedスクリプト>.ts
+node --import=tsx/esm --env-file=<本番用env> fukuoka/<seedスクリプト>.ts
 ```
 
 - 本番用envは `SUPABASE_URL` と `SUPABASE_SERVICE_ROLE_KEY` のみの一時ファイルを作り、

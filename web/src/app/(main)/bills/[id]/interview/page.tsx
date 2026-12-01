@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { siteConfig } from "@/config/site.config";
 import { getBillById } from "@/features/bills/server/loaders/get-bill-by-id";
 import { InterviewLPPage } from "@/features/interview-config/client/components/interview-lp-page";
 import { getInterviewConfig } from "@/features/interview-config/server/loaders/get-interview-config";
@@ -27,10 +26,7 @@ export async function generateMetadata({
 
   const billName = bill.bill_content?.title ?? bill.name;
   const description = `議案についてのAIインタビュー - ${billName}`;
-  const defaultOgpUrl = new URL(
-    siteConfig.assets.ogpImage,
-    env.webUrl
-  ).toString();
+  const defaultOgpUrl = new URL("/ogp-oita-city.jpg", env.webUrl).toString();
   const shareImageUrl =
     bill.share_thumbnail_url || bill.thumbnail_url || defaultOgpUrl;
 

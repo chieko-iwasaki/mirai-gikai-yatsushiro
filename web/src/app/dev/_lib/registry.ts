@@ -36,6 +36,31 @@ export const previewRegistry: PreviewGroup[] = [
     ],
   },
   {
+    name: "General Questions",
+    items: [
+      {
+        path: "/dev/features/general-questions/oita-prototype",
+        label: "大分市議会版（一問一答×一覧）",
+        description: "一問一答の往復チャットとテーマ別一覧を統合した試作案",
+      },
+      {
+        path: "/dev/features/general-questions/chat-style",
+        label: "チャット形式（案）",
+        description: "質問・答弁をLINE風バブルで表示",
+      },
+      {
+        path: "/dev/features/general-questions/overview",
+        label: "概観ビュー（案）",
+        description: "テーマタグで絞り込み、全議員の質問を俯瞰",
+      },
+      {
+        path: "/dev/features/general-questions/topics-d",
+        label: "テーマ別：県民向けキャッチー型",
+        description: "市の方針を先に・大きく。カテゴリカラー",
+      },
+    ],
+  },
+  {
     name: "Interview",
     items: [
       {

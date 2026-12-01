@@ -1,4 +1,3 @@
-import { INTERVIEW_TONE_PRESETS } from "@mirai-gikai/shared/config/interview-tone";
 import { describe, expect, it } from "vitest";
 import {
   BILL_STATUS_ORDER,
@@ -29,6 +28,7 @@ const makeBill = (
   status_order: BILL_STATUS_ORDER.submitted,
   publish_status_order: 2,
   thumbnail_url: null,
+  source: "meeting",
   source_url: null,
   created_at: new Date().toISOString(),
   updated_at: new Date().toISOString(),
@@ -248,22 +248,6 @@ describe("buildLoopModeSystemPrompt", () => {
     });
 
     expect(result).toContain("完了済み");
-  });
-
-  it("口調プリセットに応じてペルソナが切り替わる", () => {
-    const oita = buildLoopModeSystemPrompt({
-      ...baseParams,
-      tone: INTERVIEW_TONE_PRESETS.oita,
-    });
-    expect(oita).toContain("大分弁の聞き役AI");
-    expect(oita).toContain("九州・大分弁");
-
-    const standard = buildLoopModeSystemPrompt({
-      ...baseParams,
-      tone: INTERVIEW_TONE_PRESETS.standard,
-    });
-    expect(standard).toContain("「聞き役AI」");
-    expect(standard).not.toContain("大分弁");
   });
 });
 

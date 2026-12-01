@@ -1,3 +1,4 @@
+import { formatDateJST } from "@/lib/utils/date";
 import type { BillStatusEnum } from "../../../shared/types";
 import {
   calculateProgressWidth,
@@ -8,6 +9,7 @@ import {
 interface BillStatusProgressProps {
   status: BillStatusEnum;
   statusNote?: string | null;
+  decisionDate?: string | null;
 }
 
 interface StatusBadgeProps {
@@ -22,7 +24,7 @@ interface ProgressStepProps {
   isPreparing: boolean;
 }
 
-// 基本ステップ定義（一院制）
+// 基本ステップ定義（福岡県議会: 一院制）
 const BASE_STEPS = [
   { label: "議案\n上程" },
   { label: "委員会\n審査" },
@@ -52,13 +54,14 @@ function StatusBadge({ message }: StatusBadgeProps) {
       <div className="w-full text-center bg-mirai-gradient rounded-lg px-4 py-3.5">
         <span className="text-base font-medium text-black">{message}</span>
       </div>
-      {/* 下向き三角形 */}
+      {/* 下向き三角形（吹き出し下辺中央のピンクに合わせる） */}
       <div
         className="absolute left-1/2 -translate-x-1/2 w-0 h-0"
         style={{
           borderLeft: "7.5px solid transparent",
           borderRight: "7.5px solid transparent",
-          borderTop: "7.5px solid var(--color-mirai-progress-fill)",
+          borderTop:
+            "7.5px solid color-mix(in srgb, var(--color-mirai-gradient-start), var(--color-mirai-gradient-end))",
         }}
       />
     </div>
@@ -106,6 +109,7 @@ function ProgressStep({
 export function BillStatusProgress({
   status,
   statusNote,
+  decisionDate,
 }: BillStatusProgressProps) {
   const isPreparing = status === "preparing";
   const currentStep = getCurrentStep(status);
@@ -126,6 +130,17 @@ export function BillStatusProgress({
         <div className="flex flex-col items-center gap-7">
           {/* ステータスメッセージバッジ */}
           <StatusBadge message={statusMessage} />
+          {decisionDate &&
+            ["approved", "rejected", "adopted", "partially_adopted"].includes(
+              status
+            ) && (
+              <p className="text-sm text-mirai-text-secondary text-center -mt-4">
+                議決日：
+                <time dateTime={decisionDate}>
+                  {formatDateJST(decisionDate)}
+                </time>
+              </p>
+            )}
           {/* ステータス備考 */}
           {statusNote && (
             <p className="text-sm text-gray-600 text-center -mt-4">

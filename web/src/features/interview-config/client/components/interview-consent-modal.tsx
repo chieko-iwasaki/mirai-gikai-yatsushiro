@@ -154,7 +154,7 @@ export function InterviewConsentModal({
               onChange={(event) => setNickname(event.target.value)}
               maxLength={24}
               autoComplete="nickname"
-              placeholder={siteConfig.interviewTone.consentPlaceholder}
+              placeholder="例：おおいた好き"
             />
             <p className="text-xs text-mirai-text-muted">
               ニックネームはセッション記録に保存されます。本名は使わないでください。

@@ -21,7 +21,7 @@ description: 本番DB・ローカルDB接続の規約。DBデータを参照・�
 set -a; . ./.env.production; set +a
 ```
 
-**mirai-gikai は地域ごとに別プロジェクトが並存し得る**。
+**mirai-gikai は地域ごとに別プロジェクトが並存している**（福岡県版／福岡市版／安芸高田市版…）。
 それぞれ別のクローンに別の `.env.production` があり、**リポジトリを間違えると平然と別地域の本番に繋がる**。
 書き込み前には必ず接続先を確認すること。
 
@@ -35,7 +35,7 @@ curl -s "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_REF" \
 # 2. データで確認（上が使えないとき）
 curl -s "$SUPABASE_URL/rest/v1/bills?select=name&limit=2" \
   -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY"
-# → 議案名などから、対象自治体のデータであることを確認する
+# → 県版なら議案名が「福岡県○○条例」等になっている
 ```
 
 ## DBを操作する際のルール

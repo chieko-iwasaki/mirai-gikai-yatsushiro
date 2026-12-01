@@ -1,4 +1,3 @@
-import type { InterviewToneConfig } from "@mirai-gikai/shared/config/interview-tone";
 import type { BillWithContent } from "@/features/bills/shared/types";
 
 /**
@@ -31,8 +30,6 @@ export interface InterviewPromptInput {
   currentStage: "chat" | "summary" | "summary_complete";
   askedQuestionIds: Set<string>;
   remainingMinutes?: number | null;
-  /** 聞き役AIの口調（未指定の場合はサイト設定の口調を使用） */
-  tone?: InterviewToneConfig;
 }
 
 /**

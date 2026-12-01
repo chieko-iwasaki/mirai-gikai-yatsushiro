@@ -24,6 +24,7 @@ const makeBill = (
   status_order: BILL_STATUS_ORDER.submitted,
   publish_status_order: 2,
   thumbnail_url: null,
+  source: "meeting",
   source_url: null,
   created_at: new Date().toISOString(),
   updated_at: new Date().toISOString(),
@@ -148,5 +149,25 @@ describe("buildSummarySystemPrompt", () => {
     });
 
     expect(result).toContain("source_message_id");
+  });
+
+  it("まとめやスキップの操作を回答者の意見に含めないよう指示する", () => {
+    const result = buildSummarySystemPrompt({
+      bill: null,
+      interviewConfig: null,
+      messages: [],
+    });
+
+    expect(result).toContain("画面操作のための発言を意見として扱わない");
+  });
+
+  it("会話再開時のレポートをスキーマどおりnullにするよう指示する", () => {
+    const result = buildSummarySystemPrompt({
+      bill: null,
+      interviewConfig: null,
+      messages: [],
+    });
+
+    expect(result).toContain("reportフィールドはnullにしてください");
   });
 });

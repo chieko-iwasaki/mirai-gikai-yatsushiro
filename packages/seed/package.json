@@ -5,12 +5,16 @@
   "type": "module",
   "scripts": {
     "seed": "tsx main/run.ts",
+    "seed:csv": "tsx csv/import-csv.ts",
+    "seed:jimu-jigyo": "tsx fukuoka/seed-jimu-jigyo.ts",
+    "seed:jimu-ai-summary": "tsx fukuoka/apply-jimu-ai-summary.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@mirai-gikai/supabase": "workspace:*",
-    "@supabase/supabase-js": "^2.57.0"
+    "@supabase/supabase-js": "^2.57.0",
+    "csv-parse": "^6.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.5.5",

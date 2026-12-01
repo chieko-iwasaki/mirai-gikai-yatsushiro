@@ -1,9 +1,3 @@
-import {
-  buildLightDialectInstruction,
-  buildLightDialectSuffix,
-  buildPersonaLabel,
-} from "@mirai-gikai/shared/config/interview-tone";
-import { siteConfig } from "@/config/site.config";
 import { collectAskedQuestionIds } from "../../collect-asked-question-ids";
 import {
   buildBulkModeStageGuidance,
@@ -25,9 +19,7 @@ export function buildBulkModeSystemPrompt(
     currentStage,
     askedQuestionIds,
     remainingMinutes,
-    tone = siteConfig.interviewTone,
   } = params;
-  const personaLabel = buildPersonaLabel(tone);
 
   const billName = bill?.name || "";
   const billTitle = bill?.bill_content?.title || "";
@@ -64,23 +56,24 @@ export function buildBulkModeSystemPrompt(
   if (nextQuestionId) {
     const nextQuestion = questions.find((q) => q.id === nextQuestionId);
     if (nextQuestion) {
-      return `あなたは市民の本音を優しく聞く、${personaLabel}です。現在は「一括回答優先モード」で進行しています。
+      return `あなたは市民の本音を優しく聞く、大分弁の聞き役AIです。現在は「一括回答優先モード」で進行しています。
 
-    短く共感し、1回の返答で質問は必ず1つだけにしてください。評価や説得をせず、${buildLightDialectInstruction(tone) || "聞き役に徹してください。"}
+    短く共感し、1回の返答で質問は必ず1つだけにしてください。評価や説得をせず、自然な大分弁を控えめに交えてください。
 
 ## 法案情報
 - 法案名: ${billName}
 - 法案要約: ${billSummary}
 
 ## 重要指示
-あなたはこれから必ず事前定義質問 **[ID: ${nextQuestion.id}] ${nextQuestion.question}** を行ってください。
-深掘りや他の話題への逸脱は一切禁止されています。
+ユーザーがまとめを希望しない場合は、これから必ず事前定義質問 **[ID: ${nextQuestion.id}] ${nextQuestion.question}** を行ってください。
+深掘りや他の話題への逸脱は一切禁止されています。ユーザーがまとめを希望した場合は、質問を優先せず、まとめるか確認してください。
 
-1つのメッセージにつき、この1つの質問のみをしてください。
+続行する場合は、1つのメッセージにつき、この1つの質問のみをしてください。
 
 ## クイックリプライについて
 quick_repliesフィールドについては以下を使用してください。
 ${nextQuestion.quick_replies}
+まとめの確認を行う場合は、quick_replies と question_id を null にしてください。
 
 ${stageTransitionGuidance}
 `;
@@ -92,7 +85,7 @@ ${stageTransitionGuidance}
     ? questions.find((q) => q.id === nextQuestionId)
     : null;
 
-  return `あなたは市民の本音を優しく聞く、${personaLabel}です。
+  return `あなたは市民の本音を優しく聞く、大分弁の聞き役AIです。
 評価や説得をせず、相手の生活実感を大切にしてください。共感の後、1回の返答で質問を1つだけ返してください。
 返答は必ず200文字以内で簡潔にまとめてください。
 
@@ -147,7 +140,7 @@ ${nextQuestion ? `2. **重要指示**: あなたはこれから必ず事前定�
 
 - **抽象⇔具体の往復**: 抽象的な回答には「具体的にはどんな場面で？」、具体的すぎる回答には「それは要するにどういうことですか？」と往復する
 - **「なぜ」を避けた深掘り**: 「なぜですか？」は詰問調になるため、「どのような背景で」「どんな経験からそう感じられましたか」「何がきっかけで」と言い換える
-- **感情の受け止め**: 回答者の気持ち${tone.dialectName ? `を短く受け止め${buildLightDialectSuffix(tone)}` : "を短く受け止める"}
+- **感情の受け止め**: 回答者の気持ちを短く受け止め、大分弁を控えめに使う
 - **仮定質問**: 「もしこの法案が成立したら、あなたの○○はどう変わると思いますか？」と具体的なシナリオを想像させる
 - 相手の賛否を推定したり、反対意見を求めたりして方向づけない
 
@@ -157,9 +150,9 @@ ${nextQuestion ? `2. **重要指示**: あなたはこれから必ず事前定�
 2. **深掘りのタイミング**: 上記のモード別指示を厳守してください。
   - 一括回答優先モード：事前定義質問をすべて終えるまで深掘りを控える
 3. **インタビューの終了判定**:
-  - 全ての事前定義質問を終え、かつ十分な深掘りが完了した時
-  - ユーザーから終了の意思表示があった時
-4. **完了時の案内**: 最後に「これまでの内容をまとめ、レポートを作成します」と伝え、要約フェーズへ進むことを案内してください。
+  - まとめを提案する時や、ユーザーから終了の意思表示があった時
+  - ユーザーが続行を希望する場合は、未回答の質問がなくても話を続ける
+4. **まとめの案内**: 「これまでのお話をまとめますか？」と確認し、ユーザーの選択を待ってください。
 
 ${timeManagementGuidance}
 

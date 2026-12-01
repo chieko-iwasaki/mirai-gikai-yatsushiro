@@ -4,9 +4,9 @@ import { getProposalStatusStyle } from "./proposal-status";
 describe("getProposalStatusStyle", () => {
   it("approvedは緑系スタイルを返す", () => {
     const result = getProposalStatusStyle("approved");
-    expect(result.textClass).toBe("text-trend-up");
+    expect(result.textClass).toBe("text-jimu-up");
     expect(result.bgClass).toBe("bg-stance-for-bg");
-    expect(result.borderClass).toBe("border-trend-up/30");
+    expect(result.borderClass).toBe("border-jimu-up/30");
   });
 
   it("rejectedは赤系スタイルを返す", () => {
@@ -18,8 +18,8 @@ describe("getProposalStatusStyle", () => {
 
   it("未知のステータスはデフォルト（ピンク）を返す", () => {
     const result = getProposalStatusStyle("in_progress");
-    expect(result.textClass).toBe("text-brand");
-    expect(result.bgClass).toBe("bg-brand-light");
-    expect(result.borderClass).toBe("border-brand-accent");
+    expect(result.textClass).toBe("text-oita-pink");
+    expect(result.bgClass).toBe("bg-oita-pink-light");
+    expect(result.borderClass).toBe("border-oita-pink-accent");
   });
 });

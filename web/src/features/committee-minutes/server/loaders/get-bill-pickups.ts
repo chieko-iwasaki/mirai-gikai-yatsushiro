@@ -1,10 +1,19 @@
 import "server-only";
 import { getPublishedArticles } from "@/features/bills/server/loaders/get-articles";
-import { findBillUpdatedAtByIds } from "@/features/bills/server/repositories/bill-repository";
+import {
+  findBillContentTitlesByIds,
+  findBillStatusByIds,
+  findBillUpdatedAtByIds,
+  findTagsByBillIds,
+} from "@/features/bills/server/repositories/bill-repository";
 import {
   addBillPickupCategories,
+  addBillPickupStatuses,
+  addBillPickupTagCategories,
+  addBillPickupTitles,
   addBillPickupUpdatedAt,
   buildBillPickupItems,
+  sortBillPickupItemsByUpdatedAt,
 } from "../../shared/utils/build-bill-pickup-items";
 import { getAllMeetingsAndCommittees } from "./get-all-meetings";
 
@@ -15,12 +24,34 @@ export async function getBillPickups() {
     ...plenaryMeetings,
     ...committeeMeetings,
   ]);
-  const [articles, dates] = await Promise.all([
+  const billIds = items.map((item) => item.billId);
+  const [articles, dates, statuses, tagsByBillId, titles] = await Promise.all([
     getPublishedArticles(),
-    findBillUpdatedAtByIds(items.map((item) => item.billId)),
+    findBillUpdatedAtByIds(billIds),
+    findBillStatusByIds(billIds),
+    findTagsByBillIds(billIds),
+    findBillContentTitlesByIds(billIds),
   ]);
-  return addBillPickupUpdatedAt(
-    addBillPickupCategories(items, articles),
-    dates
+  const tagLabelsByBillId = new Map<string, string[]>();
+  for (const [billId, tags] of tagsByBillId) {
+    tagLabelsByBillId.set(
+      billId,
+      tags.map((tag) => tag.label)
+    );
+  }
+  return sortBillPickupItemsByUpdatedAt(
+    addBillPickupStatuses(
+      addBillPickupUpdatedAt(
+        addBillPickupTitles(
+          addBillPickupTagCategories(
+            addBillPickupCategories(items, articles),
+            tagLabelsByBillId
+          ),
+          titles
+        ),
+        dates
+      ),
+      statuses
+    )
   );
 }

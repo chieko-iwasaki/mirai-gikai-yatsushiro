@@ -1,139 +1,607 @@
-import { createAdminClient, clearAllData } from "../shared/helper";
 import {
   bills,
-  committees,
+  tags,
   councilSessions,
-  createBillContents,
-  createBillsTags,
-  createBillsWithRelations,
+  factions,
+  committees,
+  politicians,
   createFactionStances,
+  createBillsTags,
   createInterviewConfig,
   createInterviewQuestions,
-  factions,
-  politicians,
-  tags,
+  createInterviewSessions,
+  createInterviewMessages,
+  createInterviewReports,
+  createDemoSession,
+  createDemoMessages,
+  createDemoReport,
+  createAdditionalDemoSessions,
+  createAdditionalDemoMessages,
+  createAdditionalDemoReports,
+  DEMO_REPORT_ID,
+  DEMO_REPORT_ID_WORK,
+  DEMO_REPORT_ID_DAILY,
+  DEMO_REPORT_ID_CITIZEN,
 } from "./data";
-
-type Client = ReturnType<typeof createAdminClient>;
-
-function fail(label: string, message: string): never {
-  throw new Error(`Failed to insert ${label}: ${message}`);
-}
-
-async function insertRows<T extends object>(
-  label: string,
-  result: PromiseLike<{ data: T[] | null; error: { message: string } | null }>
-): Promise<T[]> {
-  const { data, error } = await result;
-  if (error) fail(label, error.message);
-  if (!data) fail(label, "no rows were returned");
-  console.log(`✅ Inserted ${data.length} ${label}`);
-  return data;
-}
+import { createBillContents } from "./bill-contents-data";
+import { validateOitaSeed } from "./validate-oita-seed";
+import {
+  createShippingBillInterviewConfig,
+  createShippingBillQuestions,
+  createShippingBillSessions,
+  createShippingBillMessages,
+  createShippingBillReports,
+} from "./shipping-bill-data";
+import { createAdminClient, clearAllData } from "../shared/helper";
 
 async function seedDatabase() {
-  const supabase: Client = createAdminClient();
+  const supabase = createAdminClient();
   console.log("🌱 Starting database seeding...");
 
   try {
+    validateOitaSeed({ councilSessions, bills, tags, politicians });
     await clearAllData(supabase);
 
-    const insertedTags = await insertRows(
-      "tags",
-      supabase.from("tags").insert(tags).select("id, label")
-    );
-    const insertedSessions = await insertRows(
-      "council sessions",
-      supabase.from("council_sessions").insert(councilSessions).select("id")
-    );
-    const insertedCommittees = await insertRows(
-      "committees",
-      supabase.from("committees").insert(committees).select("id")
-    );
-    const insertedFactions = await insertRows(
-      "factions",
-      supabase.from("factions").insert(factions).select("id, name")
-    );
+    // Insert tags
+    console.log("🏷️  Inserting tags...");
+    const { data: insertedTags, error: tagsError } = await supabase
+      .from("tags")
+      .insert(tags)
+      .select("id, label");
 
-    await insertRows(
-      "politicians",
-      supabase
-        .from("politicians")
-        .insert(
-          politicians.map((politician, index) => ({
-            ...politician,
-            seat_number: index + 1,
-            is_published: true,
-            data_verified_at: new Date().toISOString(),
-            faction_id: insertedFactions[index % insertedFactions.length].id,
-          }))
-        )
-        .select("id")
-    );
+    if (tagsError) {
+      throw new Error(`Failed to insert tags: ${tagsError.message}`);
+    }
 
-    const insertedBills = await insertRows(
-      "bills",
-      supabase
-        .from("bills")
-        .insert(
-          createBillsWithRelations(
-            insertedSessions.map((session) => session.id),
-            insertedCommittees.map((committee) => committee.id)
-          )
-        )
-        .select("id, name")
-    );
-    // bills.name は一意ではないが、シードでは挿入順に対応させる
-    const orderedBills = bills.map(
-      (bill) => insertedBills.find((inserted) => inserted.name === bill.name)!
-    );
+    if (!insertedTags) {
+      throw new Error("No tags were inserted");
+    }
 
-    await insertRows(
-      "bill contents",
-      supabase
-        .from("bill_contents")
-        .insert(createBillContents(orderedBills))
-        .select("id")
-    );
-    await insertRows(
-      "bill-tag relations",
-      supabase
-        .from("bills_tags")
-        .insert(createBillsTags(orderedBills, insertedTags))
-        .select("bill_id")
-    );
+    console.log(`✅ Inserted ${insertedTags.length} tags`);
 
-    const sampleFaction = insertedFactions[0];
-    if (sampleFaction) {
-      await insertRows(
-        "faction stances",
-        supabase
-          .from("faction_stances")
-          .insert(createFactionStances(orderedBills, sampleFaction.id))
-          .select("id")
+    // Insert council sessions
+    console.log("🏛️  Inserting council sessions...");
+    const { data: insertedCouncilSessions, error: councilSessionsError } =
+      await supabase
+        .from("council_sessions")
+        .insert(councilSessions)
+        .select("id");
+
+    if (councilSessionsError) {
+      throw new Error(
+        `Failed to insert council sessions: ${councilSessionsError.message}`
       );
     }
 
-    const interviewConfig = createInterviewConfig(orderedBills);
-    if (interviewConfig) {
-      const [config] = await insertRows(
-        "interview config",
-        supabase.from("interview_configs").insert(interviewConfig).select("id")
+    if (!insertedCouncilSessions) {
+      throw new Error("No council sessions were inserted");
+    }
+
+    console.log(
+      `✅ Inserted ${insertedCouncilSessions.length} council sessions`
+    );
+
+    // Insert committees
+    console.log("🏢 Inserting committees...");
+    const { data: insertedCommittees, error: committeesError } = await supabase
+      .from("committees")
+      .insert(committees)
+      .select("id, name");
+
+    if (committeesError) {
+      throw new Error(
+        `Failed to insert committees: ${committeesError.message}`
       );
-      await insertRows(
-        "interview questions",
-        supabase
-          .from("interview_questions")
-          .insert(createInterviewQuestions(config.id))
+    }
+
+    if (!insertedCommittees) {
+      throw new Error("No committees were inserted");
+    }
+
+    console.log(`✅ Inserted ${insertedCommittees.length} committees`);
+
+    // Insert factions
+    console.log("🏛️  Inserting factions...");
+    const { data: insertedFactions, error: factionsError } = await supabase
+      .from("factions")
+      .insert(factions)
+      .select("id, name");
+
+    if (factionsError) {
+      throw new Error(
+        `Failed to insert factions: ${factionsError.message}`
+      );
+    }
+
+    if (!insertedFactions) {
+      throw new Error("No factions were inserted");
+    }
+
+    console.log(`✅ Inserted ${insertedFactions.length} factions`);
+
+    // Insert politicians
+    console.log("👤 Inserting politicians...");
+    const politiciansWithFaction = politicians.map((p, idx) => ({
+      ...p,
+      faction: insertedFactions[idx % insertedFactions.length]?.name,
+      is_current: true,
+    }));
+    const { data: insertedPoliticians, error: politiciansError } =
+      await supabase
+        .from("politicians")
+        .insert(politiciansWithFaction)
+        .select(
+          "id, name, number, faction, standing_committee, special_committee"
+        );
+
+    if (politiciansError) {
+      console.warn(`Politicians insert note: ${politiciansError.message}`);
+    } else {
+      if (insertedPoliticians?.length) {
+        const { error } = await supabase.from("office_terms").insert(
+          insertedPoliticians.map((person) => ({
+            role: "councillor",
+            politician_id: person.id,
+            seat_number: person.number,
+            faction: person.faction,
+            standing_committee: person.standing_committee,
+            special_committee: person.special_committee,
+          }))
+        );
+        if (error)
+          throw new Error(
+            `Failed to insert seeded office terms: ${error.message}`
+          );
+      }
+      console.log(`✅ Inserted ${insertedPoliticians?.length ?? 0} politicians`);
+    }
+
+    // Insert bills
+    console.log("📄 Inserting bills...");
+    const { data: insertedBills, error: billsError } = await supabase
+      .from("bills")
+      .insert(bills)
+      .select("id, name");
+
+    if (billsError) {
+      throw new Error(`Failed to insert bills: ${billsError.message}`);
+    }
+
+    if (!insertedBills) {
+      throw new Error("No bills were inserted");
+    }
+
+    console.log(`✅ Inserted ${insertedBills.length} bills`);
+
+    // Link first 3 bills to the current council session
+    const currentSessionId = insertedCouncilSessions[0]?.id;
+    if (currentSessionId) {
+      const billsToLink = insertedBills.slice(0, 3);
+      for (const bill of billsToLink) {
+        await supabase
+          .from("bills")
+          .update({ council_session_id: currentSessionId })
+          .eq("id", bill.id);
+      }
+      console.log(
+        `🔗 Linked ${billsToLink.length} bills to current council session`
+      );
+    }
+
+    // Link last 5 bills to the previous council session
+    const previousSessionId = insertedCouncilSessions[1]?.id;
+    if (previousSessionId) {
+      const previousBills = insertedBills.slice(-5);
+      for (const bill of previousBills) {
+        await supabase
+          .from("bills")
+          .update({ council_session_id: previousSessionId })
+          .eq("id", bill.id);
+      }
+      console.log(
+        `🔗 Linked ${previousBills.length} bills to previous council session`
+      );
+    }
+
+    // Insert bill_contents
+    console.log("📚 Inserting bill contents...");
+    const billContents = createBillContents(insertedBills);
+
+    const { data: insertedContents, error: contentsError } = await supabase
+      .from("bill_contents")
+      .insert(billContents)
+      .select("id");
+
+    if (contentsError) {
+      throw new Error(
+        `Failed to insert bill contents: ${contentsError.message}`
+      );
+    }
+
+    if (!insertedContents) {
+      throw new Error("No bill contents were inserted");
+    }
+
+    console.log(`✅ Inserted ${insertedContents.length} bill contents`);
+
+    // Insert faction_stances (みらい会派の見解)
+    console.log("🎯 Inserting faction stances...");
+    const miraiFaction = insertedFactions.find((f) => f.name === "mirai");
+    let insertedStancesCount = 0;
+
+    if (miraiFaction) {
+      const factionStances = createFactionStances(
+        insertedBills,
+        miraiFaction.id
+      );
+
+      const { data: insertedStances, error: stancesError } = await supabase
+        .from("faction_stances")
+        .insert(factionStances)
+        .select("id");
+
+      if (stancesError) {
+        throw new Error(
+          `Failed to insert faction stances: ${stancesError.message}`
+        );
+      }
+
+      if (insertedStances) {
+        insertedStancesCount = insertedStances.length;
+      }
+    }
+
+    console.log(`✅ Inserted ${insertedStancesCount} faction stances`);
+
+    // Insert bills_tags (関連付け)
+    console.log("🔗 Inserting bills-tags relations...");
+    const billsTags = createBillsTags(insertedBills, insertedTags);
+
+    const { data: insertedBillsTags, error: billsTagsError } = await supabase
+      .from("bills_tags")
+      .insert(billsTags)
+      .select();
+
+    if (billsTagsError) {
+      throw new Error(
+        `Failed to insert bills-tags relations: ${billsTagsError.message}`
+      );
+    }
+
+    if (!insertedBillsTags) {
+      throw new Error("No bills-tags relations were inserted");
+    }
+
+    console.log(`✅ Inserted ${insertedBillsTags.length} bills-tags relations`);
+
+    // Insert interview config (for first bill)
+    console.log("💬 Inserting interview config...");
+    const interviewConfigData = createInterviewConfig(insertedBills);
+    let insertedQuestionsCount = 0;
+    let insertedSessionsCount = 0;
+    let insertedMessagesCount = 0;
+    let insertedReportsCount = 0;
+
+    if (interviewConfigData) {
+      const { data: insertedConfig, error: configError } = await supabase
+        .from("interview_configs")
+        .insert(interviewConfigData)
+        .select("id")
+        .single();
+
+      if (configError) {
+        throw new Error(
+          `Failed to insert interview config: ${configError.message}`
+        );
+      }
+
+      if (insertedConfig) {
+        console.log(`✅ Inserted interview config`);
+
+        // Insert interview questions
+        console.log("❓ Inserting interview questions...");
+        const questionsData = createInterviewQuestions(insertedConfig.id);
+
+        const { data: insertedQuestions, error: questionsError } =
+          await supabase
+            .from("interview_questions")
+            .insert(questionsData)
+            .select("id");
+
+        if (questionsError) {
+          throw new Error(
+            `Failed to insert interview questions: ${questionsError.message}`
+          );
+        }
+
+        if (insertedQuestions) {
+          insertedQuestionsCount = insertedQuestions.length;
+          console.log(
+            `✅ Inserted ${insertedQuestionsCount} interview questions`
+          );
+        }
+
+        // Insert interview sessions
+        console.log("🗣️ Inserting interview sessions...");
+        const sessionsData = createInterviewSessions(insertedConfig.id);
+
+        const { data: insertedSessions, error: sessionsError } = await supabase
+          .from("interview_sessions")
+          .insert(sessionsData)
+          .select("id");
+
+        if (sessionsError) {
+          throw new Error(
+            `Failed to insert interview sessions: ${sessionsError.message}`
+          );
+        }
+
+        if (insertedSessions && insertedSessions.length > 0) {
+          insertedSessionsCount = insertedSessions.length;
+          console.log(
+            `✅ Inserted ${insertedSessionsCount} interview sessions`
+          );
+
+          // Insert interview messages
+          console.log("💬 Inserting interview messages...");
+          const sessionIds = insertedSessions.map((s) => s.id);
+          const messagesData = createInterviewMessages(sessionIds);
+
+          const { data: insertedMessages, error: messagesError } =
+            await supabase
+              .from("interview_messages")
+              .insert(messagesData)
+              .select("id");
+
+          if (messagesError) {
+            throw new Error(
+              `Failed to insert interview messages: ${messagesError.message}`
+            );
+          }
+
+          if (insertedMessages) {
+            insertedMessagesCount = insertedMessages.length;
+            console.log(
+              `✅ Inserted ${insertedMessagesCount} interview messages`
+            );
+          }
+
+          // Insert interview reports
+          console.log("📊 Inserting interview reports...");
+          const reportsData = createInterviewReports(sessionIds);
+
+          const { data: insertedReports, error: reportsError } = await supabase
+            .from("interview_report")
+            .insert(reportsData)
+            .select("id");
+
+          if (reportsError) {
+            throw new Error(
+              `Failed to insert interview reports: ${reportsError.message}`
+            );
+          }
+
+          if (insertedReports) {
+            insertedReportsCount = insertedReports.length;
+            console.log(
+              `✅ Inserted ${insertedReportsCount} interview reports`
+            );
+          }
+
+          // Insert demo session, messages, and report with fixed IDs
+          console.log("🎯 Inserting demo data with fixed IDs...");
+
+          const demoSession = createDemoSession(insertedConfig.id);
+          const { error: demoSessionError } = await supabase
+            .from("interview_sessions")
+            .insert(demoSession);
+
+          if (demoSessionError) {
+            throw new Error(
+              `Failed to insert demo session: ${demoSessionError.message}`
+            );
+          }
+
+          const demoMessages = createDemoMessages();
+          const { error: demoMessagesError } = await supabase
+            .from("interview_messages")
+            .insert(demoMessages);
+
+          if (demoMessagesError) {
+            throw new Error(
+              `Failed to insert demo messages: ${demoMessagesError.message}`
+            );
+          }
+
+          const demoReport = createDemoReport();
+          const { error: demoReportError } = await supabase
+            .from("interview_report")
+            .insert(demoReport);
+
+          if (demoReportError) {
+            throw new Error(
+              `Failed to insert demo report: ${demoReportError.message}`
+            );
+          }
+
+          console.log(`✅ Inserted demo data`);
+          console.log(
+            `   Demo report URL: /report/${DEMO_REPORT_ID}/chat-log`
+          );
+
+          // Insert additional demo sessions, messages, and reports (for 4 role types)
+          console.log(
+            "🎭 Inserting additional demo data for all role types..."
+          );
+
+          const additionalDemoSessions = createAdditionalDemoSessions(
+            insertedConfig.id
+          );
+          const { error: additionalSessionsError } = await supabase
+            .from("interview_sessions")
+            .insert(additionalDemoSessions);
+
+          if (additionalSessionsError) {
+            throw new Error(
+              `Failed to insert additional demo sessions: ${additionalSessionsError.message}`
+            );
+          }
+
+          const additionalDemoMessages = createAdditionalDemoMessages();
+          const { error: additionalMessagesError } = await supabase
+            .from("interview_messages")
+            .insert(additionalDemoMessages);
+
+          if (additionalMessagesError) {
+            throw new Error(
+              `Failed to insert additional demo messages: ${additionalMessagesError.message}`
+            );
+          }
+
+          const additionalDemoReports = createAdditionalDemoReports();
+          const { error: additionalReportsError } = await supabase
+            .from("interview_report")
+            .insert(additionalDemoReports);
+
+          if (additionalReportsError) {
+            throw new Error(
+              `Failed to insert additional demo reports: ${additionalReportsError.message}`
+            );
+          }
+
+          console.log(
+            `✅ Inserted additional demo data for all 4 role types`
+          );
+          console.log(
+            `   subject_expert: /report/${DEMO_REPORT_ID}/chat-log`
+          );
+          console.log(
+            `   work_related: /report/${DEMO_REPORT_ID_WORK}/chat-log`
+          );
+          console.log(
+            `   daily_life_affected: /report/${DEMO_REPORT_ID_DAILY}/chat-log`
+          );
+          console.log(
+            `   general_citizen: /report/${DEMO_REPORT_ID_CITIZEN}/chat-log`
+          );
+        }
+      }
+    } else {
+      console.log("⚠️ Skipped interview config (no bills found)");
+    }
+
+    // === 船荷証券法案のインタビューデータ（トピック解析テスト用）===
+    console.log("🚢 Inserting shipping bill interview data...");
+    const shippingConfig = createShippingBillInterviewConfig(insertedBills);
+    let shippingSessionsCount = 0;
+    let shippingReportsCount = 0;
+
+    if (shippingConfig) {
+      const { data: insertedShippingConfig, error: shippingConfigError } =
+        await supabase
+          .from("interview_configs")
+          .insert(shippingConfig)
           .select("id")
-      );
+          .single();
+
+      if (shippingConfigError) {
+        throw new Error(
+          `Failed to insert shipping bill config: ${shippingConfigError.message}`
+        );
+      }
+
+      if (insertedShippingConfig) {
+        // Questions
+        const shippingQuestions = createShippingBillQuestions(
+          insertedShippingConfig.id
+        );
+        const { error: sqError } = await supabase
+          .from("interview_questions")
+          .insert(shippingQuestions);
+        if (sqError) {
+          throw new Error(
+            `Failed to insert shipping questions: ${sqError.message}`
+          );
+        }
+
+        // Sessions (100件)
+        const shippingSessions = createShippingBillSessions(
+          insertedShippingConfig.id
+        );
+        const { data: insertedShippingSessions, error: ssError } =
+          await supabase
+            .from("interview_sessions")
+            .insert(shippingSessions)
+            .select("id");
+        if (ssError) {
+          throw new Error(
+            `Failed to insert shipping sessions: ${ssError.message}`
+          );
+        }
+
+        if (insertedShippingSessions) {
+          shippingSessionsCount = insertedShippingSessions.length;
+          const shippingSessionIds = insertedShippingSessions.map(
+            (s) => s.id
+          );
+
+          // Messages
+          const shippingMessages =
+            createShippingBillMessages(shippingSessionIds);
+          const { error: smError } = await supabase
+            .from("interview_messages")
+            .insert(shippingMessages);
+          if (smError) {
+            throw new Error(
+              `Failed to insert shipping messages: ${smError.message}`
+            );
+          }
+
+          // Reports (100件、各3 opinions)
+          const shippingReports =
+            createShippingBillReports(shippingSessionIds);
+          const { data: insertedShippingReports, error: srError } =
+            await supabase
+              .from("interview_report")
+              .insert(shippingReports)
+              .select("id");
+          if (srError) {
+            throw new Error(
+              `Failed to insert shipping reports: ${srError.message}`
+            );
+          }
+
+          if (insertedShippingReports) {
+            shippingReportsCount = insertedShippingReports.length;
+          }
+        }
+
+        console.log(
+          `✅ Shipping bill: ${shippingSessionsCount} sessions, ${shippingReportsCount} reports (each with 3 opinions)`
+        );
+      }
     }
 
     console.log("🎉 Database seeding completed successfully!");
+    console.log("\n📊 Summary:");
+    console.log(`  Council Sessions: ${insertedCouncilSessions.length}`);
+    console.log(`  Committees: ${insertedCommittees.length}`);
+    console.log(`  Factions: ${insertedFactions.length}`);
+    console.log(`  Tags: ${insertedTags.length}`);
+    console.log(`  Bills: ${insertedBills.length}`);
+    console.log(`  Bill Contents: ${insertedContents.length}`);
+    console.log(`  Faction Stances: ${insertedStancesCount}`);
+    console.log(`  Bills-Tags Relations: ${insertedBillsTags.length}`);
+    console.log(`  Interview Config: ${interviewConfigData ? 1 : 0}`);
+    console.log(`  Interview Questions: ${insertedQuestionsCount}`);
+    console.log(`  Interview Sessions: ${insertedSessionsCount}`);
+    console.log(`  Interview Messages: ${insertedMessagesCount}`);
+    console.log(`  Interview Reports: ${insertedReportsCount}`);
   } catch (error) {
     console.error("❌ Error seeding database:", error);
     process.exit(1);
   }
 }
 
+// Run the seed function
 seedDatabase();

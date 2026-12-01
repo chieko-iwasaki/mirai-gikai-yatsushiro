@@ -34,33 +34,261 @@ export type Database = {
   }
   public: {
     Tables: {
-      meetings: {
+      portal_sites: {
         Row: {
+          id: string
+          prefecture: string
+          municipality: string
+          site_name: string
+          url: string
+          author_name: string
+          author_social_url: string | null
+          description: string
+          genres: string[]
+          governance_type: string
+          region: string
+          is_official: boolean
+          display_order: number
+          is_active: boolean
           created_at: string
-          date: string
-          id: number
-          meeting_type: string
-          term: string
-          title: string
           updated_at: string
         }
         Insert: {
+          id: string
+          prefecture: string
+          municipality: string
+          site_name: string
+          url: string
+          author_name: string
+          author_social_url?: string | null
+          description: string
+          genres?: string[]
+          governance_type?: string
+          region?: string
+          is_official?: boolean
+          display_order?: number
+          is_active?: boolean
           created_at?: string
-          date: string
-          id?: never
-          meeting_type: string
-          term: string
-          title: string
           updated_at?: string
         }
         Update: {
+          id?: string
+          prefecture?: string
+          municipality?: string
+          site_name?: string
+          url?: string
+          author_name?: string
+          author_social_url?: string | null
+          description?: string
+          genres?: string[]
+          governance_type?: string
+          region?: string
+          is_official?: boolean
+          display_order?: number
+          is_active?: boolean
           created_at?: string
-          date?: string
-          id?: never
-          meeting_type?: string
-          term?: string
-          title?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      portal_submissions: {
+        Row: {
+          id: string
+          report_type: string
+          prefecture: string | null
+          municipality: string | null
+          site_name: string
+          url: string | null
+          author_name: string | null
+          author_social_url: string | null
+          description: string | null
+          genres: string[]
+          governance_type: string
+          region: string
+          reporter_name: string | null
+          reporter_contact: string | null
+          broken_detail: string | null
+          status: string
+          admin_notes: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          report_type?: string
+          prefecture?: string | null
+          municipality?: string | null
+          site_name: string
+          url?: string | null
+          author_name?: string | null
+          author_social_url?: string | null
+          description?: string | null
+          genres?: string[]
+          governance_type?: string
+          region?: string
+          reporter_name?: string | null
+          reporter_contact?: string | null
+          broken_detail?: string | null
+          status?: string
+          admin_notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          report_type?: string
+          prefecture?: string | null
+          municipality?: string | null
+          site_name?: string
+          url?: string | null
+          author_name?: string | null
+          author_social_url?: string | null
+          description?: string | null
+          genres?: string[]
+          governance_type?: string
+          region?: string
+          reporter_name?: string | null
+          reporter_contact?: string | null
+          broken_detail?: string | null
+          status?: string
+          admin_notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      homepage_content: {
+        Row: {
+          content: Json
+          id: boolean
+          revision: number
+          updated_at: string
+        }
+        Insert: {
+          content: Json
+          id?: boolean
+          revision: number
+          updated_at?: string
+        }
+        Update: {
+          content?: Json
+          id?: boolean
+          revision?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      content_publications: {
+        Row: {
+          content_type: string
+          content_id: string
+          first_published_at: string | null
+          is_public: boolean
+          historical_date_unknown: boolean
+        }
+        Insert: {
+          content_type: string
+          content_id: string
+          first_published_at?: string | null
+          is_public: boolean
+          historical_date_unknown?: boolean
+        }
+        Update: {
+          content_type?: string
+          content_id?: string
+          first_published_at?: string | null
+          is_public?: boolean
+          historical_date_unknown?: boolean
+        }
+        Relationships: []
+      }
+      mayor_profile: {
+        Row: {
+          bio: string | null
+          birth_date: string | null
+          blog_url: string | null
+          created_at: string
+          end_date: string | null
+          homepage: string | null
+          id: number
+          image_url: string | null
+          is_current: boolean | null
+          name: string | null
+          name_kana: string | null
+          official_url: string | null
+          sns_links: Json | null
+          start_date: string | null
+          term_number: number | null
+        }
+        Insert: {
+          bio?: string | null
+          birth_date?: string | null
+          blog_url?: string | null
+          created_at?: string
+          end_date?: string | null
+          homepage?: string | null
+          id?: number
+          image_url?: string | null
+          is_current?: boolean | null
+          name?: string | null
+          name_kana?: string | null
+          official_url?: string | null
+          sns_links?: Json | null
+          start_date?: string | null
+          term_number?: number | null
+        }
+        Update: {
+          bio?: string | null
+          birth_date?: string | null
+          blog_url?: string | null
+          created_at?: string
+          end_date?: string | null
+          homepage?: string | null
+          id?: number
+          image_url?: string | null
+          is_current?: boolean | null
+          name?: string | null
+          name_kana?: string | null
+          official_url?: string | null
+          sns_links?: Json | null
+          start_date?: string | null
+          term_number?: number | null
+        }
+        Relationships: []
+      }
+      meetings: {
+        Row: {
+          created_at: string
+          date: string | null
+          id: number
+          mayor_proposal_source_url: string | null
+          mayor_proposal_summary: string | null
+          mayor_proposal_text: string | null
+          meeting_type: string | null
+          term: string | null
+          title: string | null
+        }
+        Insert: {
+          created_at?: string
+          date?: string | null
+          id?: number
+          mayor_proposal_source_url?: string | null
+          mayor_proposal_summary?: string | null
+          mayor_proposal_text?: string | null
+          meeting_type?: string | null
+          term?: string | null
+          title?: string | null
+        }
+        Update: {
+          created_at?: string
+          date?: string | null
+          id?: number
+          mayor_proposal_source_url?: string | null
+          mayor_proposal_summary?: string | null
+          mayor_proposal_text?: string | null
+          meeting_type?: string | null
+          term?: string | null
+          title?: string | null
         }
         Relationships: []
       }
@@ -70,42 +298,39 @@ export type Database = {
           bills: Json | null
           content: string | null
           created_at: string
-          date: string
+          date: string | null
           decisions: string | null
           detailed_summary: string | null
           id: number
-          meeting_id: number
-          session_title: string
+          meeting_id: number | null
+          session_title: string | null
           summary: string | null
-          updated_at: string
         }
         Insert: {
           attendees?: Json | null
           bills?: Json | null
           content?: string | null
           created_at?: string
-          date: string
+          date?: string | null
           decisions?: string | null
           detailed_summary?: string | null
-          id?: never
-          meeting_id: number
-          session_title: string
+          id?: number
+          meeting_id?: number | null
+          session_title?: string | null
           summary?: string | null
-          updated_at?: string
         }
         Update: {
           attendees?: Json | null
           bills?: Json | null
           content?: string | null
           created_at?: string
-          date?: string
+          date?: string | null
           decisions?: string | null
           detailed_summary?: string | null
-          id?: never
-          meeting_id?: number
-          session_title?: string
+          id?: number
+          meeting_id?: number | null
+          session_title?: string | null
           summary?: string | null
-          updated_at?: string
         }
         Relationships: [
           {
@@ -147,15 +372,15 @@ export type Database = {
       }
       bill_articles: {
         Row: {
-          publish_status: "draft" | "published"
-          first_published_at: string | null
           bill_id: number
           category: Database["public"]["Enums"]["article_category_enum"]
           cautious_voice: string
           created_at: string
           decision_date: string | null
           details: string
+          first_published_at: string | null
           id: string
+          interview_bill_id: string | null
           link_label: string | null
           link_url: string | null
           point_1: string
@@ -163,7 +388,9 @@ export type Database = {
           point_3: string
           positive_voice: string
           proposal_id: number | null
+          publish_status: string
           reason: string
+          related_links: Json | null
           source_refs: Json | null
           status_class: string
           status_label: string
@@ -175,15 +402,15 @@ export type Database = {
           updated_at: string
         }
         Insert: {
-          publish_status?: "draft" | "published"
-          first_published_at?: string | null
           bill_id: number
           category: Database["public"]["Enums"]["article_category_enum"]
           cautious_voice: string
           created_at?: string
           decision_date?: string | null
           details: string
+          first_published_at?: string | null
           id?: string
+          interview_bill_id?: string | null
           link_label?: string | null
           link_url?: string | null
           point_1: string
@@ -191,7 +418,9 @@ export type Database = {
           point_3: string
           positive_voice: string
           proposal_id?: number | null
+          publish_status?: string
           reason: string
+          related_links?: Json | null
           source_refs?: Json | null
           status_class: string
           status_label: string
@@ -203,15 +432,15 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          publish_status?: "draft" | "published"
-          first_published_at?: string | null
           bill_id?: number
           category?: Database["public"]["Enums"]["article_category_enum"]
           cautious_voice?: string
           created_at?: string
           decision_date?: string | null
           details?: string
+          first_published_at?: string | null
           id?: string
+          interview_bill_id?: string | null
           link_label?: string | null
           link_url?: string | null
           point_1?: string
@@ -219,7 +448,9 @@ export type Database = {
           point_3?: string
           positive_voice?: string
           proposal_id?: number | null
+          publish_status?: string
           reason?: string
+          related_links?: Json | null
           source_refs?: Json | null
           status_class?: string
           status_label?: string
@@ -238,75 +469,211 @@ export type Database = {
             referencedRelation: "proposals"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "bill_articles_interview_bill_id_fkey"
+            columns: ["interview_bill_id"]
+            isOneToOne: false
+            referencedRelation: "bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bill_articles_interview_bill_id_fkey"
+            columns: ["interview_bill_id"]
+            isOneToOne: false
+            referencedRelation: "meeting_bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bill_articles_interview_bill_id_fkey"
+            columns: ["interview_bill_id"]
+            isOneToOne: false
+            referencedRelation: "topic_interview_bills"
+            referencedColumns: ["id"]
+          },
         ]
       }
-      politicians: {
+      politician_speech_highlights: {
         Row: {
-          id: string
-          name: string
-          name_kana: string
-          avatar_url: string | null
-          terms_count: number
-          seat_number: number | null
-          faction_id: string | null
-          committee_names: string[]
-          is_published: boolean
-          data_verified_at: string | null
-          profile_source_url: string | null
-          website_url: string | null
-          twitter_url: string | null
-          contact_info: string | null
-          bio: string | null
+          context: string | null
           created_at: string
+          id: string
+          is_published: boolean
+          meeting_session_id: number
+          politician_id: string
+          quote: string
+          title: string
           updated_at: string
         }
         Insert: {
-          id?: string
-          name: string
-          name_kana: string
-          avatar_url?: string | null
-          terms_count?: number
-          seat_number?: number | null
-          faction_id?: string | null
-          committee_names?: string[]
-          is_published?: boolean
-          data_verified_at?: string | null
-          profile_source_url?: string | null
-          website_url?: string | null
-          twitter_url?: string | null
-          contact_info?: string | null
-          bio?: string | null
+          context?: string | null
           created_at?: string
+          id?: string
+          is_published?: boolean
+          meeting_session_id: number
+          politician_id: string
+          quote: string
+          title: string
           updated_at?: string
         }
         Update: {
-          id?: string
-          name?: string
-          name_kana?: string
-          avatar_url?: string | null
-          terms_count?: number
-          seat_number?: number | null
-          faction_id?: string | null
-          committee_names?: string[]
-          is_published?: boolean
-          data_verified_at?: string | null
-          profile_source_url?: string | null
-          website_url?: string | null
-          twitter_url?: string | null
-          contact_info?: string | null
-          bio?: string | null
+          context?: string | null
           created_at?: string
+          id?: string
+          is_published?: boolean
+          meeting_session_id?: number
+          politician_id?: string
+          quote?: string
+          title?: string
           updated_at?: string
         }
         Relationships: [
           {
-            foreignKeyName: "politicians_faction_id_fkey"
-            columns: ["faction_id"]
+            foreignKeyName: "politician_speech_highlights_meeting_session_id_fkey"
+            columns: ["meeting_session_id"]
             isOneToOne: false
-            referencedRelation: "factions"
+            referencedRelation: "meeting_sessions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "politician_speech_highlights_politician_id_fkey"
+            columns: ["politician_id"]
+            isOneToOne: false
+            referencedRelation: "politicians"
             referencedColumns: ["id"]
           },
         ]
+      }
+      office_terms: {
+        Row: {
+          created_at: string
+          ended_on: string | null
+          ended_source_url: string | null
+          faction: string | null
+          id: number
+          mayor_id: number | null
+          politician_id: string | null
+          role: string
+          seat_number: number | null
+          source_url: string | null
+          special_committee: string | null
+          standing_committee: string | null
+          started_on: string | null
+          term_number: number | null
+        }
+        Insert: {
+          created_at?: string
+          ended_on?: string | null
+          ended_source_url?: string | null
+          faction?: string | null
+          id?: never
+          mayor_id?: number | null
+          politician_id?: string | null
+          role: string
+          seat_number?: number | null
+          source_url?: string | null
+          special_committee?: string | null
+          standing_committee?: string | null
+          started_on?: string | null
+          term_number?: number | null
+        }
+        Update: {
+          created_at?: string
+          ended_on?: string | null
+          ended_source_url?: string | null
+          faction?: string | null
+          id?: never
+          mayor_id?: number | null
+          politician_id?: string | null
+          role?: string
+          seat_number?: number | null
+          source_url?: string | null
+          special_committee?: string | null
+          standing_committee?: string | null
+          started_on?: string | null
+          term_number?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "office_terms_mayor_id_fkey"
+            columns: ["mayor_id"]
+            isOneToOne: false
+            referencedRelation: "mayor_profile"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "office_terms_politician_id_fkey"
+            columns: ["politician_id"]
+            isOneToOne: false
+            referencedRelation: "politicians"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      politicians: {
+        Row: {
+          address: string | null
+          birth_date: string | null
+          blog_url: string | null
+          contact: string | null
+          created_at: string
+          election_count: number | null
+          faction: string | null
+          homepage: string | null
+          id: string
+          image_url: string | null
+          is_current: boolean
+          name: string
+          name_kana: string | null
+          number: number
+          seat_number: number | null
+          slug: string | null
+          sns_links: Json | null
+          special_committee: string | null
+          standing_committee: string | null
+        }
+        Insert: {
+          address?: string | null
+          birth_date?: string | null
+          blog_url?: string | null
+          contact?: string | null
+          created_at?: string
+          election_count?: number | null
+          faction?: string | null
+          homepage?: string | null
+          id?: string
+          image_url?: string | null
+          is_current?: boolean
+          name: string
+          name_kana?: string | null
+          number?: number
+          seat_number?: number | null
+          slug?: string | null
+          sns_links?: Json | null
+          special_committee?: string | null
+          standing_committee?: string | null
+        }
+        Update: {
+          address?: string | null
+          birth_date?: string | null
+          blog_url?: string | null
+          contact?: string | null
+          created_at?: string
+          election_count?: number | null
+          faction?: string | null
+          homepage?: string | null
+          id?: string
+          image_url?: string | null
+          is_current?: boolean
+          name?: string
+          name_kana?: string | null
+          number?: number
+          seat_number?: number | null
+          slug?: string | null
+          sns_links?: Json | null
+          special_committee?: string | null
+          standing_committee?: string | null
+        }
+        Relationships: []
       }
       politician_factions: {
         Row: {
@@ -511,6 +878,59 @@ export type Database = {
           },
         ]
       }
+      bill_votes: {
+        Row: {
+          bill_id: string
+          bill_number: string
+          created_at: string
+          decision_date: string
+          id: string
+          meeting: string
+          scope_note: string | null
+          source_page: number
+          source_url: string
+          target_title: string
+          updated_at: string
+          votes: Json
+        }
+        Insert: {
+          bill_id: string
+          bill_number: string
+          created_at?: string
+          decision_date: string
+          id?: string
+          meeting: string
+          scope_note?: string | null
+          source_page?: number
+          source_url: string
+          target_title: string
+          updated_at?: string
+          votes?: Json
+        }
+        Update: {
+          bill_id?: string
+          bill_number?: string
+          created_at?: string
+          decision_date?: string
+          id?: string
+          meeting?: string
+          scope_note?: string | null
+          source_page?: number
+          source_url?: string
+          target_title?: string
+          updated_at?: string
+          votes?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bill_votes_bill_id_fkey"
+            columns: ["bill_id"]
+            isOneToOne: true
+            referencedRelation: "bills"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bills: {
         Row: {
           bill_number: string
@@ -526,6 +946,7 @@ export type Database = {
           publish_status_order: number | null
           published_at: string | null
           share_thumbnail_url: string | null
+          source: string
           source_url: string | null
           status: Database["public"]["Enums"]["bill_status_enum"]
           status_note: string | null
@@ -547,6 +968,7 @@ export type Database = {
           publish_status_order?: number | null
           published_at?: string | null
           share_thumbnail_url?: string | null
+          source?: string
           source_url?: string | null
           status: Database["public"]["Enums"]["bill_status_enum"]
           status_note?: string | null
@@ -568,6 +990,7 @@ export type Database = {
           publish_status_order?: number | null
           published_at?: string | null
           share_thumbnail_url?: string | null
+          source?: string
           source_url?: string | null
           status?: Database["public"]["Enums"]["bill_status_enum"]
           status_note?: string | null
@@ -625,6 +1048,144 @@ export type Database = {
           },
         ]
       }
+      budget_initiatives: {
+        Row: {
+          badge: string | null
+          budget_amount: number | null
+          created_at: string
+          description: string | null
+          id: string
+          sort_order: number
+          theme_id: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          badge?: string | null
+          budget_amount?: number | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          sort_order?: number
+          theme_id: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          badge?: string | null
+          budget_amount?: number | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          sort_order?: number
+          theme_id?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "budget_initiatives_theme_id_fkey"
+            columns: ["theme_id"]
+            isOneToOne: false
+            referencedRelation: "budget_themes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      budget_overviews: {
+        Row: {
+          council_session_id: string
+          created_at: string
+          department_name: string
+          department_slug: string
+          direction: string | null
+          id: string
+          prev_budget: number | null
+          publish_status: string
+          sort_order: number
+          source_url: string | null
+          total_budget: number | null
+          updated_at: string
+        }
+        Insert: {
+          council_session_id: string
+          created_at?: string
+          department_name: string
+          department_slug: string
+          direction?: string | null
+          id?: string
+          prev_budget?: number | null
+          publish_status?: string
+          sort_order?: number
+          source_url?: string | null
+          total_budget?: number | null
+          updated_at?: string
+        }
+        Update: {
+          council_session_id?: string
+          created_at?: string
+          department_name?: string
+          department_slug?: string
+          direction?: string | null
+          id?: string
+          prev_budget?: number | null
+          publish_status?: string
+          sort_order?: number
+          source_url?: string | null
+          total_budget?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "budget_overviews_council_session_id_fkey"
+            columns: ["council_session_id"]
+            isOneToOne: false
+            referencedRelation: "council_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      budget_themes: {
+        Row: {
+          ai_summary: string | null
+          budget_amount: number | null
+          created_at: string
+          id: string
+          overview_id: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          ai_summary?: string | null
+          budget_amount?: number | null
+          created_at?: string
+          id?: string
+          overview_id: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          ai_summary?: string | null
+          budget_amount?: number | null
+          created_at?: string
+          id?: string
+          overview_id?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "budget_themes_overview_id_fkey"
+            columns: ["overview_id"]
+            isOneToOne: false
+            referencedRelation: "budget_overviews"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       chat_usage_events: {
         Row: {
           cost_usd: number
@@ -669,6 +1230,173 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      chats: {
+        Row: {
+          bill_id: string
+          created_at: string
+          id: string
+          message: string
+          role: Database["public"]["Enums"]["chat_role_enum"]
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          bill_id: string
+          created_at?: string
+          id?: string
+          message: string
+          role: Database["public"]["Enums"]["chat_role_enum"]
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          bill_id?: string
+          created_at?: string
+          id?: string
+          message?: string
+          role?: Database["public"]["Enums"]["chat_role_enum"]
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chats_bill_id_fkey"
+            columns: ["bill_id"]
+            isOneToOne: false
+            referencedRelation: "bills"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      committee_meeting_topics: {
+        Row: {
+          bill_id: string | null
+          budget_overview_id: string | null
+          created_at: string
+          discussion_summary: string | null
+          end_voice_no: number | null
+          id: string
+          meeting_id: string
+          speakers: Json
+          start_voice_no: number | null
+          summary: string | null
+          title: string
+          topic_order: number
+          updated_at: string
+        }
+        Insert: {
+          bill_id?: string | null
+          budget_overview_id?: string | null
+          created_at?: string
+          discussion_summary?: string | null
+          end_voice_no?: number | null
+          id?: string
+          meeting_id: string
+          speakers?: Json
+          start_voice_no?: number | null
+          summary?: string | null
+          title: string
+          topic_order: number
+          updated_at?: string
+        }
+        Update: {
+          bill_id?: string | null
+          budget_overview_id?: string | null
+          created_at?: string
+          discussion_summary?: string | null
+          end_voice_no?: number | null
+          id?: string
+          meeting_id?: string
+          speakers?: Json
+          start_voice_no?: number | null
+          summary?: string | null
+          title?: string
+          topic_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "committee_meeting_topics_bill_id_fkey"
+            columns: ["bill_id"]
+            isOneToOne: false
+            referencedRelation: "bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "committee_meeting_topics_budget_overview_id_fkey"
+            columns: ["budget_overview_id"]
+            isOneToOne: false
+            referencedRelation: "budget_overviews"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "committee_meeting_topics_meeting_id_fkey"
+            columns: ["meeting_id"]
+            isOneToOne: false
+            referencedRelation: "committee_meetings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      committee_meetings: {
+        Row: {
+          committee_id: string | null
+          committee_name: string
+          committee_slug: string
+          created_at: string
+          id: string
+          meeting_date: string
+          publish_status: string
+          raw_text: string
+          source_document_id: number
+          source_url: string
+          speeches: Json
+          summary: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          committee_id?: string | null
+          committee_name: string
+          committee_slug: string
+          created_at?: string
+          id?: string
+          meeting_date: string
+          publish_status?: string
+          raw_text: string
+          source_document_id: number
+          source_url: string
+          speeches?: Json
+          summary?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          committee_id?: string | null
+          committee_name?: string
+          committee_slug?: string
+          created_at?: string
+          id?: string
+          meeting_date?: string
+          publish_status?: string
+          raw_text?: string
+          source_document_id?: number
+          source_url?: string
+          speeches?: Json
+          summary?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "committee_meetings_committee_id_fkey"
+            columns: ["committee_id"]
+            isOneToOne: false
+            referencedRelation: "committees"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       committees: {
         Row: {
@@ -850,6 +1578,78 @@ export type Database = {
         }
         Relationships: []
       }
+      general_questions: {
+        Row: {
+          answer_raw_text: string | null
+          council_session_id: string
+          created_at: string | null
+          id: string
+          politician_id: string | null
+          publish_status: string
+          question_order: number
+          questioner_name: string
+          questioner_number: number | null
+          questioner_party: string | null
+          raw_text: string | null
+          session_day: number
+          source_url: string | null
+          summary: string | null
+          topics: Json
+          updated_at: string | null
+        }
+        Insert: {
+          answer_raw_text?: string | null
+          council_session_id: string
+          created_at?: string | null
+          id?: string
+          politician_id?: string | null
+          publish_status?: string
+          question_order?: number
+          questioner_name: string
+          questioner_number?: number | null
+          questioner_party?: string | null
+          raw_text?: string | null
+          session_day?: number
+          source_url?: string | null
+          summary?: string | null
+          topics?: Json
+          updated_at?: string | null
+        }
+        Update: {
+          answer_raw_text?: string | null
+          council_session_id?: string
+          created_at?: string | null
+          id?: string
+          politician_id?: string | null
+          publish_status?: string
+          question_order?: number
+          questioner_name?: string
+          questioner_number?: number | null
+          questioner_party?: string | null
+          raw_text?: string | null
+          session_day?: number
+          source_url?: string | null
+          summary?: string | null
+          topics?: Json
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "general_questions_council_session_id_fkey"
+            columns: ["council_session_id"]
+            isOneToOne: false
+            referencedRelation: "council_sessions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "general_questions_politician_id_fkey"
+            columns: ["politician_id"]
+            isOneToOne: false
+            referencedRelation: "politicians"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       interview_configs: {
         Row: {
           bill_id: string
@@ -980,6 +1780,7 @@ export type Database = {
           interview_session_id: string
           is_public_by_admin: boolean
           is_public_by_user: boolean
+          municipality_connection: "resident" | "connected" | "other" | null
           opinions: Json | null
           role: Database["public"]["Enums"]["interview_report_role_enum"] | null
           role_description: string | null
@@ -987,6 +1788,8 @@ export type Database = {
           scores: Json | null
           stance: Database["public"]["Enums"]["stance_type_enum"] | null
           summary: string | null
+          topic_voice_featured_at: string | null
+          topic_voice_first_featured_at: string | null
           total_score: number | null
           updated_at: string
         }
@@ -996,6 +1799,7 @@ export type Database = {
           interview_session_id: string
           is_public_by_admin?: boolean
           is_public_by_user?: boolean
+          municipality_connection?: "resident" | "connected" | "other" | null
           opinions?: Json | null
           role?:
             | Database["public"]["Enums"]["interview_report_role_enum"]
@@ -1005,6 +1809,8 @@ export type Database = {
           scores?: Json | null
           stance?: Database["public"]["Enums"]["stance_type_enum"] | null
           summary?: string | null
+          topic_voice_featured_at?: string | null
+          topic_voice_first_featured_at?: string | null
           total_score?: number | null
           updated_at?: string
         }
@@ -1014,6 +1820,7 @@ export type Database = {
           interview_session_id?: string
           is_public_by_admin?: boolean
           is_public_by_user?: boolean
+          municipality_connection?: "resident" | "connected" | "other" | null
           opinions?: Json | null
           role?:
             | Database["public"]["Enums"]["interview_report_role_enum"]
@@ -1023,6 +1830,8 @@ export type Database = {
           scores?: Json | null
           stance?: Database["public"]["Enums"]["stance_type_enum"] | null
           summary?: string | null
+          topic_voice_featured_at?: string | null
+          topic_voice_first_featured_at?: string | null
           total_score?: number | null
           updated_at?: string
         }
@@ -1082,6 +1891,221 @@ export type Database = {
             columns: ["interview_config_id"]
             isOneToOne: false
             referencedRelation: "interview_configs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jimu_jigyo_bureaus: {
+        Row: {
+          code: string
+          created_at: string
+          display_order: number
+          name: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          display_order?: number
+          name: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          display_order?: number
+          name?: string
+        }
+        Relationships: []
+      }
+      jimu_jigyo_evaluations: {
+        Row: {
+          created_at: string
+          fiscal_year: number
+          id: string
+          item_id: string
+          raw_data: Json
+          review_major: string | null
+          review_minor: string | null
+          source_page: number | null
+          source_pdf: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          fiscal_year: number
+          id?: string
+          item_id: string
+          raw_data: Json
+          review_major?: string | null
+          review_minor?: string | null
+          source_page?: number | null
+          source_pdf?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          fiscal_year?: number
+          id?: string
+          item_id?: string
+          raw_data?: Json
+          review_major?: string | null
+          review_minor?: string | null
+          source_page?: number | null
+          source_pdf?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "jimu_jigyo_evaluations_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "jimu_jigyo_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jimu_jigyo_items: {
+        Row: {
+          bureau_code: string
+          created_at: string
+          id: string
+          name: string
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          bureau_code: string
+          created_at?: string
+          id?: string
+          name: string
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          bureau_code?: string
+          created_at?: string
+          id?: string
+          name?: string
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "jimu_jigyo_items_bureau_code_fkey"
+            columns: ["bureau_code"]
+            isOneToOne: false
+            referencedRelation: "jimu_jigyo_bureaus"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      jimu_jigyo_reevaluations: {
+        Row: {
+          created_at: string
+          fiscal_year: number
+          id: string
+          raw_data: Json
+          slug: string
+          source_page: number | null
+          source_pdf: string | null
+        }
+        Insert: {
+          created_at?: string
+          fiscal_year: number
+          id?: string
+          raw_data: Json
+          slug: string
+          source_page?: number | null
+          source_pdf?: string | null
+        }
+        Update: {
+          created_at?: string
+          fiscal_year?: number
+          id?: string
+          raw_data?: Json
+          slug?: string
+          source_page?: number | null
+          source_pdf?: string | null
+        }
+        Relationships: []
+      }
+      press_conference_items: {
+        Row: {
+          created_at: string | null
+          detail: string | null
+          id: string
+          item_type: string
+          material_url: string | null
+          order_index: number
+          press_conference_id: string
+          summary: string | null
+          title: string
+        }
+        Insert: {
+          created_at?: string | null
+          detail?: string | null
+          id?: string
+          item_type: string
+          material_url?: string | null
+          order_index: number
+          press_conference_id: string
+          summary?: string | null
+          title: string
+        }
+        Update: {
+          created_at?: string | null
+          detail?: string | null
+          id?: string
+          item_type?: string
+          material_url?: string | null
+          order_index?: number
+          press_conference_id?: string
+          summary?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "press_conference_items_press_conference_id_fkey"
+            columns: ["press_conference_id"]
+            isOneToOne: false
+            referencedRelation: "press_conferences"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      press_conference_turns: {
+        Row: {
+          content: string
+          created_at: string | null
+          id: string
+          order_index: number
+          press_conference_item_id: string
+          speaker: string
+          speaker_name: string | null
+        }
+        Insert: {
+          content: string
+          created_at?: string | null
+          id?: string
+          order_index: number
+          press_conference_item_id: string
+          speaker: string
+          speaker_name?: string | null
+        }
+        Update: {
+          content?: string
+          created_at?: string | null
+          id?: string
+          order_index?: number
+          press_conference_item_id?: string
+          speaker?: string
+          speaker_name?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "press_conference_turns_press_conference_item_id_fkey"
+            columns: ["press_conference_item_id"]
+            isOneToOne: false
+            referencedRelation: "press_conference_items"
             referencedColumns: ["id"]
           },
         ]
@@ -1155,6 +2179,39 @@ export type Database = {
           summary2?: string | null
           summary3?: string | null
           title?: string | null
+        }
+        Relationships: []
+      }
+      press_conferences: {
+        Row: {
+          created_at: string | null
+          held_at: string
+          id: string
+          slug: string
+          status: string
+          title: string
+          updated_at: string | null
+          youtube_url: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          held_at: string
+          id?: string
+          slug: string
+          status?: string
+          title: string
+          updated_at?: string | null
+          youtube_url?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          held_at?: string
+          id?: string
+          slug?: string
+          status?: string
+          title?: string
+          updated_at?: string | null
+          youtube_url?: string | null
         }
         Relationships: []
       }
@@ -1397,6 +2454,58 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      save_admin_homepage_content: {
+        Args: { content_input: Json; expected_revision: number }
+        Returns: number
+      }
+      create_admin_topic_content: {
+        Args: { content_input: Json }
+        Returns: string
+      }
+      change_office_term: {
+        // postgres-meta omits NULL support for the six action-dependent inputs.
+        Args: {
+          p_action: string
+          p_ended_on: string | null
+          p_expected_term: number | null
+          p_person_id: string
+          p_role: string
+          p_seat_number: number | null
+          p_source_url: string
+          p_started_on: string | null
+          p_successor_id: string | null
+          p_term_number: number | null
+        }
+        Returns: number
+      }
+      save_admin_topic_with_sources: {
+        Args: {
+          article_id: string
+          expected_updated_at: string
+          content_input: Json
+        }
+        Returns: undefined
+      }
+      is_content_public: {
+        Args: { content_type: string; content: Json }
+        Returns: boolean
+      }
+      save_admin_topic_content: {
+        Args: {
+          article_id: string
+          content_input: Json
+          expected_updated_at: string
+        }
+        Returns: undefined
+      }
+      save_admin_topic_content_legacy: {
+        Args: {
+          article_id: string
+          content_input: Json
+          expected_updated_at: string
+        }
+        Returns: undefined
+      }
       count_reactions_by_report_ids: {
         Args: { report_ids: string[] }
         Returns: {
@@ -1444,6 +2553,7 @@ export type Database = {
         | "adopted"
         | "partially_adopted"
         | "reported"
+      chat_role_enum: "user" | "system" | "assistant"
       difficulty_level_enum: "normal" | "hard"
       interview_config_status_enum: "public" | "closed"
       interview_mode_enum: "loop" | "bulk"
@@ -1603,6 +2713,7 @@ export const Constants = {
         "partially_adopted",
         "reported",
       ],
+      chat_role_enum: ["user", "system", "assistant"],
       difficulty_level_enum: ["normal", "hard"],
       interview_config_status_enum: ["public", "closed"],
       interview_mode_enum: ["loop", "bulk"],

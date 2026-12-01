@@ -1,3 +1,5 @@
+import { getRelatedLinks } from "@mirai-gikai/shared/bills/related-links";
+import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import type { BillArticle } from "../../shared/types";
 import { getCategoryLabel } from "../../shared/utils/article-category";
 
@@ -6,6 +8,7 @@ interface ArticleCardProps {
 }
 
 export function ArticleCard({ article }: ArticleCardProps) {
+  const relatedLinks = getRelatedLinks(article);
   return (
     <div className="w-full rounded-lg border border-mirai-border bg-white p-4 sm:p-6 hover:shadow-md transition-shadow">
       {/* ヘッダー */}
@@ -13,6 +16,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
         <div className="flex-1">
           {/* ステータスバッジ */}
           <div className="mb-2">
+            <NewPostBadge contentType="bill_articles" contentId={article.id} />
             <span
               className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold text-white ${article.status_class || "bg-gray-500"}`}
             >
@@ -29,7 +33,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
 
       {/* カテゴリ表示 */}
       <div className="mb-4">
-        <span className="inline-flex items-center rounded-full bg-brand-light px-3 py-1 text-xs font-medium text-brand">
+        <span className="inline-flex items-center rounded-full bg-oita-pink-light px-3 py-1 text-xs font-medium text-oita-pink">
           {getCategoryLabel(article.category)}
         </span>
       </div>
@@ -62,19 +66,19 @@ export function ArticleCard({ article }: ArticleCardProps) {
           <ul className="space-y-1">
             {article.point_1 && (
               <li className="flex gap-2 text-sm text-mirai-text">
-                <span className="text-brand font-bold">1.</span>
+                <span className="text-oita-pink font-bold">1.</span>
                 <span>{article.point_1}</span>
               </li>
             )}
             {article.point_2 && (
               <li className="flex gap-2 text-sm text-mirai-text">
-                <span className="text-brand font-bold">2.</span>
+                <span className="text-oita-pink font-bold">2.</span>
                 <span>{article.point_2}</span>
               </li>
             )}
             {article.point_3 && (
               <li className="flex gap-2 text-sm text-mirai-text">
-                <span className="text-brand font-bold">3.</span>
+                <span className="text-oita-pink font-bold">3.</span>
                 <span>{article.point_3}</span>
               </li>
             )}
@@ -84,10 +88,10 @@ export function ArticleCard({ article }: ArticleCardProps) {
 
       {/* 市民の声 */}
       {(article.positive_voice || article.cautious_voice) && (
-        <div className="mb-4         space-y-3 bg-brand-light rounded p-3">
+        <div className="mb-4 space-y-3 bg-oita-pink-light rounded p-3">
           {article.positive_voice && (
             <div>
-              <p className="text-xs font-semibold text-brand mb-1">
+              <p className="text-xs font-semibold text-oita-pink mb-1">
                 ✨ 賛成の声
               </p>
               <p className="text-sm text-gray-700">
@@ -97,7 +101,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
           )}
           {article.cautious_voice && (
             <div>
-              <p className="text-xs font-semibold text-brand mb-1">
+              <p className="text-xs font-semibold text-oita-pink mb-1">
                 ⚠️ 慎重の声
               </p>
               <p className="text-sm text-gray-700">
@@ -109,18 +113,22 @@ export function ArticleCard({ article }: ArticleCardProps) {
       )}
 
       {/* リンク */}
-      {article.link_url && (
-        <div className="flex gap-2 pt-3 border-t border-gray-200">
-          <a
-            href={article.link_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline"
-          >
-            {article.link_label || "詳しく見る"}
-            <span>→</span>
-          </a>
-        </div>
+      {relatedLinks.length > 0 && (
+        <ul className="space-y-2 pt-3 border-t border-mirai-border">
+          {relatedLinks.map((link, index) => (
+            <li key={`${link.url}-${index}`}>
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-sm font-medium text-oita-pink hover:underline"
+              >
+                {link.label || "詳しく見る"}
+                <span>→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );

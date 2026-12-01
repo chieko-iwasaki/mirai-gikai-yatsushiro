@@ -1,7 +1,6 @@
 import { CalendarDays } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/layouts/container";
-import { siteConfig } from "@/config/site.config";
 import { DifficultySelector } from "@/features/bill-difficulty/client/components/difficulty-selector";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { MinutesContent } from "@/features/committee-minutes/server/components/minutes-content";
@@ -10,10 +9,12 @@ import {
   BillsSection,
 } from "@/features/committee-minutes/server/components/session-extras";
 import { getAllMeetingsAndCommittees } from "@/features/committee-minutes/server/loaders/get-all-meetings";
+import { MinutesPageNavigation } from "@/features/committee-minutes/shared/components/minutes-page-navigation";
 import { formatJapaneseDate } from "@/features/committee-minutes/shared/utils/format-japanese-date";
+import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 
 export const metadata = {
-  title: `セッション詳細 | ${siteConfig.siteName}`,
+  title: "セッション詳細 | みらいぎかいっち＠大分",
 };
 
 interface SessionDetailPageProps {
@@ -48,7 +49,7 @@ export default async function SessionDetailPage({
 
   return (
     <Container className="py-8">
-      <div className="mb-8">
+      <div id="minutes-page-top" tabIndex={-1} className="mb-8 scroll-mt-24">
         <Link
           href={`/committees/committee/${committee.id}`}
           className="text-sm text-primary-accent hover:text-primary font-medium mb-4 inline-block"
@@ -56,6 +57,7 @@ export default async function SessionDetailPage({
           ← 戻る
         </Link>
         <h1 className="text-2xl font-bold text-mirai-text mb-2">
+          <NewPostBadge contentType="meeting_sessions" contentId={session.id} />
           {committee.title}
         </h1>
         <div className="flex items-center gap-2 text-sm text-mirai-text-muted">
@@ -72,7 +74,7 @@ export default async function SessionDetailPage({
               <h2 className="text-lg font-bold text-mirai-text">
                 {currentDifficulty === "hard" && session.detailed_summary
                   ? "📋 詳しい要約"
-                  : "📋 やさしい要約"}
+                  : "📋 かんたんな要約"}
               </h2>
               <DifficultySelector currentLevel={currentDifficulty} />
             </div>
@@ -127,9 +129,26 @@ export default async function SessionDetailPage({
               📝 詳細議事録
             </h2>
             <MinutesContent content={session.content} />
+
+            {/* 出典情報・検索システムへのリンク */}
+            <div className="mt-6 pt-4 border-t border-mirai-border text-xs text-mirai-text-muted flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <span>出典：大分市議会会議録検索システム</span>
+              <a
+                href="https://www.kensakusystem.jp/oita/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary-accent hover:underline inline-flex items-center gap-1 font-medium"
+              >
+                「会議録閲覧」より ↗
+              </a>
+            </div>
           </section>
         )}
       </div>
+      <MinutesPageNavigation
+        backHref={`/committees/committee/${committee.id}`}
+        backLabel="委員会の一覧へ戻る"
+      />
     </Container>
   );
 }

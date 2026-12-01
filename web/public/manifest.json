@@ -1,0 +1,18 @@
+{
+  "name": "みらい議会＠福岡県",
+  "short_name": "みらい議会＠福岡県",
+  "description": "福岡県議会で今どんな議案が検討されているか、わかりやすく伝えるプラットフォーム",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F4F0",
+  "theme_color": "#a495d6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/pwa/icon_fukuoka.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

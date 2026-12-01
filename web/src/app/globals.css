@@ -55,10 +55,19 @@
 
   --color-gray-300: #c7c7cc;
 
-  /* ブランドカラー（自治体ごとに差し替え可能） */
-  --color-brand: #d97792;
-  --color-brand-light: #fff5f7;
-  --color-brand-accent: #ebdbe0;
+  /* 大分版 Pink Theme Tokens */
+  --color-home-hero-base: #f7dfe8;
+  --color-home-hero-middle: #f9e8ee;
+  --color-home-hero-surface: #fffafc;
+  --color-home-hero-border: #f3bfd3;
+  --color-home-hero-badge: #8a496b;
+  --color-home-hero-title: #5a2d3f;
+  --color-home-hero-subtitle: #7f3d5a;
+  --color-home-hero-scroll: #7a4f62;
+  --color-home-about-title: #2d231f;
+  --color-oita-pink: #d97792;
+  --color-oita-pink-light: #fff5f7;
+  --color-oita-pink-accent: #ebdbe0;
 
   /* --- Mirai Design System Color Tokens --- */
 
@@ -110,12 +119,12 @@
   --color-mirai-gradient-end: #fce4ed;
 
   /* 事務事業評価: 3軸方向インジケータ */
-  --color-trend-up: #1f8a4c;
-  --color-trend-up-bg: #e5f4ea;
-  --color-trend-down: #c0392b;
-  --color-trend-down-bg: #fbeae7;
-  --color-trend-flat: #6b7280;
-  --color-trend-flat-bg: #eef0f2;
+  --color-jimu-up: #1f8a4c;
+  --color-jimu-up-bg: #e5f4ea;
+  --color-jimu-down: #c0392b;
+  --color-jimu-down-bg: #fbeae7;
+  --color-jimu-flat: #6b7280;
+  --color-jimu-flat-bg: #eef0f2;
 
   /* 事務事業評価: 見直し区分バッジ（拡充=緑/改善系=青/縮小=琥珀/完了=灰/再構築=紫/廃止=赤） */
   --color-review-kakuju-bg: #e5f4ea;

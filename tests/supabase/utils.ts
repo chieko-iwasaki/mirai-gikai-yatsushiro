@@ -253,7 +253,7 @@ export async function createTestBillTag(billId: string, tagId: string) {
 }
 
 /** テスト用 mirai_stances を作成
- * mirai_stancesテーブルが存在しないためモックを返す
+ * 川崎市議会DBにはmirai_stancesテーブルが存在しないためモックを返す
  */
 export async function createTestMiraiStance(
   billId: string,
