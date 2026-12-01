@@ -2444,12 +2444,14 @@ alter default privileges in schema public grant execute on functions to service_
 
 -- 議案サムネイル
 insert into storage.buckets (id, name, public)
-values ('bill-thumbnails', 'bill-thumbnails', true);
+values ('bill-thumbnails', 'bill-thumbnails', true)
+on conflict (id) do nothing;
 
 -- ホームページ編集（管理画面）で使う画像
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('homepage-images', 'homepage-images', true, 5242880,
-  array['image/png', 'image/jpeg', 'image/gif', 'image/webp']);
+  array['image/png', 'image/jpeg', 'image/gif', 'image/webp'])
+on conflict (id) do nothing;
 
 -- 議案サムネイル: 誰でも閲覧可能
 create policy "Public Access"
