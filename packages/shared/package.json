@@ -7,6 +7,14 @@
     "test:watch": "vitest"
   },
   "exports": {
+    "./config/site-config": {
+      "types": "./src/config/site-config.ts",
+      "default": "./src/config/site-config.ts"
+    },
+    "./config/interview-tone": {
+      "types": "./src/config/interview-tone.ts",
+      "default": "./src/config/interview-tone.ts"
+    },
     "./homepage/content": {
       "types": "./src/homepage/content.ts",
       "default": "./src/homepage/content.ts"
