@@ -10,7 +10,7 @@ import {
 } from "@mirai-gikai/shared/homepage/content";
 import { resolveCouncilActivityStatus } from "@mirai-gikai/shared/homepage/session-status";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -47,6 +47,16 @@ export function HomepageForm({
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const hasFiles = Object.keys(files).length > 0;
+  const errorRef = useRef<HTMLParagraphElement>(null);
+  const previewRef = useRef<HTMLElement>(null);
+
+  // 確認ボタンはフォームの下端にあるため、結果（エラー/プレビュー）が見える位置まで移動する
+  useEffect(() => {
+    if (error) errorRef.current?.scrollIntoView?.({ block: "center" });
+  }, [error]);
+  useEffect(() => {
+    if (preview) previewRef.current?.scrollIntoView?.({ block: "start" });
+  }, [preview]);
 
   function invalidatePreview() {
     setPreview(null);
@@ -141,7 +151,11 @@ export function HomepageForm({
 
   return (
     <form onSubmit={submit} className="space-y-5">
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p role="alert" ref={errorRef}>
+          {error}
+        </p>
+      )}
       {message && <p role="status">{message}</p>}
       <p className="text-sm text-muted-foreground">
         画像はPNG・JPEG・GIF・WebP（5MB以下）をアップロードするか、httpsの画像URL・サイト内パスを入力できます。アップロードした画像は公開URLに保存されるため、個人情報や利用権限のない画像を選ばないでください。アップロードだけではトップの表示は変わりません。既存の画像は削除しません。
@@ -286,6 +300,7 @@ export function HomepageForm({
         </div>
         {preview && (
           <section
+            ref={previewRef}
             aria-label="保存前のトップページ"
             className="space-y-5 rounded-lg border bg-card p-5"
           >
