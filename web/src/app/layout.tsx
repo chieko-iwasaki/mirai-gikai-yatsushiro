@@ -89,15 +89,13 @@ export default async function RootLayout({
   const themeCss = buildThemeCss(appearance.brandColor);
   return (
     <html lang="ja">
-      <head>
-        {themeCss && (
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: 色は #RRGGBB 形式で検証済みの値から生成している
-          <style dangerouslySetInnerHTML={{ __html: themeCss }} />
-        )}
-      </head>
       <body
         className={`${notoSansJP.variable} ${lexendGiga.variable} font-sans antialiased bg-mirai-surface-light`}
       >
+        {themeCss ? (
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: 色は #RRGGBB 形式で検証済みの値から生成している
+          <style dangerouslySetInnerHTML={{ __html: themeCss }} />
+        ) : null}
         <NextTopLoader showSpinner={false} color={appearance.brandColor} />
         <SiteAppearanceProvider value={appearance}>
           <NewPostProvider>{children}</NewPostProvider>
