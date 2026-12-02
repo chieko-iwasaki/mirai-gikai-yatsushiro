@@ -292,6 +292,50 @@ export async function findPublishedBillsByDietSession(
 }
 
 /**
+ * 公開済みで本文のある議案を持つ、最新の会期のスラッグを返す（トップの「議案」バナー用）。
+ * 議案がなければ null
+ */
+export async function findLatestSessionSlugWithPublishedBills(): Promise<
+  string | null
+> {
+  const supabase = createAdminClient();
+  const meetingFilter = await getMeetingBillFilter();
+  const { data: rows, error } = await applyMeetingBillFilter(
+    supabase
+      .from("bills")
+      .select("council_session_id, bill_contents!inner (id)")
+      .not("council_session_id", "is", null),
+    meetingFilter
+  )
+    .eq("publish_status", "published")
+    .eq("bill_contents.difficulty_level", "normal");
+
+  if (error || !rows?.length) return null;
+
+  const ids = [
+    ...new Set(
+      rows
+        .map(
+          (row: { council_session_id: string | null }) => row.council_session_id
+        )
+        .filter((id): id is string => Boolean(id))
+    ),
+  ];
+  if (ids.length === 0) return null;
+
+  const { data: session, error: sessionError } = await supabase
+    .from("council_sessions")
+    .select("slug")
+    .in("id", ids)
+    .order("start_date", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (sessionError) return null;
+  return session?.slug ?? null;
+}
+
+/**
  * 前回の定例会の公開済み議案を取得（件数制限あり）
  */
 export async function findPreviousSessionBills(

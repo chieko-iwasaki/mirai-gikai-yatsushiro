@@ -19,6 +19,9 @@ import { CurrentCouncilSession } from "@/features/council-sessions/client/compon
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { getNextCouncilSession } from "@/features/council-sessions/server/loaders/get-next-council-session";
 import { getLatestSessionWithQuestions } from "@/features/general-questions/server/loaders/get-latest-session-with-questions";
+import { getLatestSessionWithBills } from "@/features/bills/server/loaders/get-latest-session-with-bills";
+import { hasPublishedMeetings } from "@/features/committee-minutes/server/loaders/has-published-meetings";
+import { homepageDefaults } from "@mirai-gikai/shared/homepage/content";
 import { InformationSection } from "@/features/information/server/components/information-section";
 import { getJapanTime } from "@/lib/utils/date";
 import {
@@ -37,6 +40,9 @@ export async function HomeView() {
     null;
   let nextSession: Awaited<ReturnType<typeof getNextCouncilSession>> = null;
   let latestQuestionsSlug: string | null = null;
+  let latestBillsSlug: string | null = null;
+  // 議事録がない自治体ではトップの「本会議・委員会」バナーを出さない（エラー時は表示する）
+  let showCommitteesBanner = true;
   let loadError = false;
   let errorMessage = "";
 
@@ -80,6 +86,17 @@ export async function HomeView() {
       console.error("[DEBUG] getLatestSessionWithQuestions error:", e);
       return null;
     });
+    latestBillsSlug = await getLatestSessionWithBills().catch((e) => {
+      console.error("[DEBUG] getLatestSessionWithBills error:", e);
+      return null;
+    });
+    const hasMeetings = await hasPublishedMeetings().catch((e) => {
+      console.error("[DEBUG] hasPublishedMeetings error:", e);
+      return true;
+    });
+    // 管理画面でリンク先を独自のURLに変えている場合は、記録の有無に関わらず表示する
+    showCommitteesBanner =
+      hasMeetings || content.committeesUrl !== homepageDefaults.committeesUrl;
 
     console.log("[DEBUG] Session data loaded");
     currentSession = current;
@@ -134,6 +151,18 @@ export async function HomeView() {
         </Container>
       )}
 
+      {/* 議案バナー（議事録がなくても、公開した議案から入れる） */}
+
+      {(latestBillsSlug || content.billsUrl) && (
+        <Container className="pt-3">
+          <HomeGuideBanner
+            content={content}
+            kind="bills"
+            sessionSlug={latestBillsSlug ?? undefined}
+          />
+        </Container>
+      )}
+
       {/* 一般質問バナー */}
 
       {latestQuestionsSlug && (
@@ -156,9 +185,11 @@ export async function HomeView() {
 
       {/* 委員会バナー */}
 
-      <Container className="pt-3">
-        <HomeGuideBanner content={content} kind="committees" />
-      </Container>
+      {showCommitteesBanner && (
+        <Container className="pt-3">
+          <HomeGuideBanner content={content} kind="committees" />
+        </Container>
+      )}
 
       {/* 議員紹介バナー */}
 

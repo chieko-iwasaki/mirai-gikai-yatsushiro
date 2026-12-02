@@ -95,6 +95,7 @@ describe("editable homepage rendering", () => {
           <HomeCouncilHeading content={content} />
           {(
             [
+              "bills",
               "questions",
               "topics",
               "committees",
@@ -106,7 +107,9 @@ describe("editable homepage rendering", () => {
               key={kind}
               kind={kind}
               content={content}
-              sessionSlug={key === "questionsUrl" ? undefined : "r8"}
+              sessionSlug={
+                key === "questionsUrl" || key === "billsUrl" ? undefined : "r8"
+              }
             />
           ))}
           <CityIntroduction content={content} />
@@ -140,6 +143,32 @@ describe("editable homepage rendering", () => {
     );
     expect(html).toContain(siteConfig.externalLinks.localPortal);
     expect(html).toContain("AIを使って情報を整理しています");
+  });
+  it("議案バナーは最新会期の議案一覧へ自動でつながり、会期もリンク先もないときは出ない", () => {
+    const withSession = renderToStaticMarkup(
+      <HomeGuideBanner
+        kind="bills"
+        content={homepageDefaults}
+        sessionSlug="r8-1-teirei"
+      />
+    );
+    expect(withSession).toContain('href="/sessions/r8-1-teirei/bills"');
+    expect(withSession).toContain(homepageDefaults.billsTitle);
+
+    const custom = renderToStaticMarkup(
+      <HomeGuideBanner
+        kind="bills"
+        content={{ ...homepageDefaults, billsUrl: "/sessions/custom/bills" }}
+        sessionSlug="r8-1-teirei"
+      />
+    );
+    expect(custom).toContain('href="/sessions/custom/bills"');
+
+    expect(
+      renderToStaticMarkup(
+        <HomeGuideBanner kind="bills" content={homepageDefaults} />
+      )
+    ).toBe("");
   });
   it("retains latest-session links and safely renders text rather than HTML", () => {
     const html = renderToStaticMarkup(

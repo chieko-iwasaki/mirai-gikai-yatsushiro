@@ -5,6 +5,7 @@ import {
 import {
   ArrowRight,
   BarChart3,
+  FileText,
   MessageSquare,
   Newspaper,
   User,
@@ -13,6 +14,7 @@ import {
 import Link from "next/link";
 
 const icons = {
+  bills: FileText,
   questions: MessageSquare,
   topics: Newspaper,
   committees: Users,

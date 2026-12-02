@@ -146,6 +146,24 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
       kind: "text",
       value: homeAgendaHeading,
     },
+    billsTitle: {
+      section: "案内バナー",
+      label: "議案の見出し",
+      kind: "text",
+      value: "議案",
+    },
+    billsDescription: {
+      section: "案内バナー",
+      label: "議案の説明",
+      kind: "body",
+      value: "議会に提出された議案を、暮らしへの影響などからわかりやすく解説します",
+    },
+    billsUrl: {
+      section: "案内バナー",
+      label: "議案のリンク先（空欄で最新会期の議案一覧に自動設定）",
+      kind: "optional-link",
+      value: "",
+    },
     questionsTitle: {
       section: "案内バナー",
       label: "一般質問の見出し",
@@ -554,7 +572,7 @@ export function parseHomepageRevision(value: unknown): number {
 
 export function homepageGuide(
   content: HomepageContent,
-  kind: "questions" | "topics" | "committees" | "politicians" | "budget",
+  kind: "bills" | "questions" | "topics" | "committees" | "politicians" | "budget",
   sessionSlug?: string
 ) {
   return {
@@ -564,7 +582,10 @@ export function homepageGuide(
       kind === "questions"
         ? content.questionsUrl ||
           (sessionSlug ? `/sessions/${sessionSlug}/questions` : "")
-        : content[`${kind}Url`],
+        : kind === "bills"
+          ? content.billsUrl ||
+            (sessionSlug ? `/sessions/${sessionSlug}/bills` : "")
+          : content[`${kind}Url`],
   };
 }
 
