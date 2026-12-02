@@ -1186,47 +1186,6 @@ COMMENT ON COLUMN public.interview_sessions.completed_at IS '完了日時';
 
 COMMENT ON COLUMN public.interview_sessions.nickname IS '本人を特定しない任意の表示用ニックネーム';
 
-CREATE TABLE public.jimu_jigyo_bureaus (
-    code text NOT NULL,
-    name text NOT NULL,
-    display_order integer DEFAULT 0 NOT NULL,
-    created_at timestamp with time zone DEFAULT now() NOT NULL
-);
-
-CREATE TABLE public.jimu_jigyo_evaluations (
-    id uuid DEFAULT gen_random_uuid() NOT NULL,
-    item_id uuid NOT NULL,
-    fiscal_year integer NOT NULL,
-    raw_data jsonb NOT NULL,
-    review_major text GENERATED ALWAYS AS (((raw_data -> '見直し'::text) ->> '大区分'::text)) STORED,
-    review_minor text GENERATED ALWAYS AS (((raw_data -> '見直し'::text) ->> '小区分'::text)) STORED,
-    source_pdf text,
-    source_page integer,
-    created_at timestamp with time zone DEFAULT now() NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() NOT NULL,
-    CONSTRAINT jimu_jigyo_evaluations_fiscal_year_check CHECK (((fiscal_year >= 2022) AND (fiscal_year <= 2032)))
-);
-
-CREATE TABLE public.jimu_jigyo_items (
-    id uuid DEFAULT gen_random_uuid() NOT NULL,
-    slug text NOT NULL,
-    name text NOT NULL,
-    bureau_code text NOT NULL,
-    created_at timestamp with time zone DEFAULT now() NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() NOT NULL
-);
-
-CREATE TABLE public.jimu_jigyo_reevaluations (
-    id uuid DEFAULT gen_random_uuid() NOT NULL,
-    slug text NOT NULL,
-    fiscal_year integer NOT NULL,
-    raw_data jsonb NOT NULL,
-    source_pdf text,
-    source_page integer,
-    created_at timestamp with time zone DEFAULT now() NOT NULL,
-    CONSTRAINT jimu_jigyo_reevaluations_fiscal_year_check CHECK (((fiscal_year >= 2022) AND (fiscal_year <= 2032)))
-);
-
 CREATE TABLE public.mayor_profile (
     id bigint NOT NULL,
     created_at timestamp with time zone DEFAULT now() NOT NULL,
@@ -1765,30 +1724,6 @@ ALTER TABLE ONLY public.interview_report
 ALTER TABLE ONLY public.interview_sessions
     ADD CONSTRAINT interview_sessions_pkey PRIMARY KEY (id);
 
-ALTER TABLE ONLY public.jimu_jigyo_bureaus
-    ADD CONSTRAINT jimu_jigyo_bureaus_name_key UNIQUE (name);
-
-ALTER TABLE ONLY public.jimu_jigyo_bureaus
-    ADD CONSTRAINT jimu_jigyo_bureaus_pkey PRIMARY KEY (code);
-
-ALTER TABLE ONLY public.jimu_jigyo_evaluations
-    ADD CONSTRAINT jimu_jigyo_evaluations_item_id_fiscal_year_key UNIQUE (item_id, fiscal_year);
-
-ALTER TABLE ONLY public.jimu_jigyo_evaluations
-    ADD CONSTRAINT jimu_jigyo_evaluations_pkey PRIMARY KEY (id);
-
-ALTER TABLE ONLY public.jimu_jigyo_items
-    ADD CONSTRAINT jimu_jigyo_items_pkey PRIMARY KEY (id);
-
-ALTER TABLE ONLY public.jimu_jigyo_items
-    ADD CONSTRAINT jimu_jigyo_items_slug_key UNIQUE (slug);
-
-ALTER TABLE ONLY public.jimu_jigyo_reevaluations
-    ADD CONSTRAINT jimu_jigyo_reevaluations_pkey PRIMARY KEY (id);
-
-ALTER TABLE ONLY public.jimu_jigyo_reevaluations
-    ADD CONSTRAINT jimu_jigyo_reevaluations_slug_fiscal_year_key UNIQUE (slug, fiscal_year);
-
 ALTER TABLE ONLY public.mayor_profile
     ADD CONSTRAINT mayor_profile_pkey PRIMARY KEY (id);
 
@@ -1962,10 +1897,6 @@ CREATE INDEX idx_interview_sessions_config_user ON public.interview_sessions USI
 CREATE INDEX idx_interview_sessions_started_at ON public.interview_sessions USING btree (started_at);
 
 CREATE INDEX idx_interview_sessions_user_id ON public.interview_sessions USING btree (user_id);
-
-CREATE INDEX idx_jimu_jigyo_evaluations_fy ON public.jimu_jigyo_evaluations USING btree (fiscal_year);
-
-CREATE INDEX idx_jimu_jigyo_items_bureau ON public.jimu_jigyo_items USING btree (bureau_code);
 
 CREATE INDEX idx_meeting_sessions_date ON public.meeting_sessions USING btree (date DESC);
 
@@ -2174,12 +2105,6 @@ ALTER TABLE ONLY public.interview_report
 ALTER TABLE ONLY public.interview_sessions
     ADD CONSTRAINT interview_sessions_interview_config_id_fkey FOREIGN KEY (interview_config_id) REFERENCES public.interview_configs(id) ON DELETE CASCADE;
 
-ALTER TABLE ONLY public.jimu_jigyo_evaluations
-    ADD CONSTRAINT jimu_jigyo_evaluations_item_id_fkey FOREIGN KEY (item_id) REFERENCES public.jimu_jigyo_items(id) ON DELETE CASCADE;
-
-ALTER TABLE ONLY public.jimu_jigyo_items
-    ADD CONSTRAINT jimu_jigyo_items_bureau_code_fkey FOREIGN KEY (bureau_code) REFERENCES public.jimu_jigyo_bureaus(code) ON DELETE RESTRICT;
-
 ALTER TABLE ONLY public.meeting_sessions
     ADD CONSTRAINT meeting_sessions_meeting_id_fkey FOREIGN KEY (meeting_id) REFERENCES public.meetings(id) ON DELETE CASCADE;
 
@@ -2283,14 +2208,6 @@ ALTER TABLE public.interview_questions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.interview_report ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE public.interview_sessions ENABLE ROW LEVEL SECURITY;
-
-ALTER TABLE public.jimu_jigyo_bureaus ENABLE ROW LEVEL SECURITY;
-
-ALTER TABLE public.jimu_jigyo_evaluations ENABLE ROW LEVEL SECURITY;
-
-ALTER TABLE public.jimu_jigyo_items ENABLE ROW LEVEL SECURITY;
-
-ALTER TABLE public.jimu_jigyo_reevaluations ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE public.mayor_profile ENABLE ROW LEVEL SECURITY;
 
