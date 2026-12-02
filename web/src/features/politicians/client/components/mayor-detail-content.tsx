@@ -1,3 +1,5 @@
+"use client";
+
 import type { OfficeTerm } from "@mirai-gikai/shared/politicians/office-history";
 import {
   ArrowLeft,
@@ -12,6 +14,7 @@ import { PhotoBackground } from "@/components/layouts/photo-background";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { siteConfig } from "@/config/site.config";
 import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
+import { useSiteAppearance } from "@/features/site-appearance/client/components/site-appearance-provider";
 import { formatDateJST } from "@/lib/utils/date";
 import { getHttpUrl } from "@/lib/utils/external-url";
 import { OfficeTermList } from "../../shared/components/office-term-list";
@@ -45,6 +48,7 @@ export function MayorDetailContent({
   former = false,
   terms = [],
 }: Props) {
+  const { councilBaseUrl } = useSiteAppearance();
   const officialUrl = getHttpUrl(mayor?.official_url);
   const imageUrl = getHttpUrl(mayor?.image_url);
   const mayorName = mayor?.name?.trim();
@@ -277,7 +281,7 @@ export function MayorDetailContent({
                   proposal.mayor_proposal_source_url
                 );
                 const fallbackSourceUrl =
-                  sourceUrl ?? getHttpUrl(siteConfig.councilBaseUrl);
+                  sourceUrl ?? getHttpUrl(councilBaseUrl);
                 return (
                   <li key={proposal.id}>
                     <details className="group rounded-lg border border-mirai-border bg-card">

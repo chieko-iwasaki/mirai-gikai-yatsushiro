@@ -23,14 +23,17 @@ const lexendGiga = Lexend_Giga({
 });
 
 const ogImage = {
-  url: siteConfig.assets.ogpImage,
   width: 1200,
   height: 630,
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { siteTitle } = await getSiteAppearance();
-  const image = { ...ogImage, alt: `${siteTitle}のOGPイメージ` };
+  const { siteTitle, iconUrl, ogpImageUrl } = await getSiteAppearance();
+  const image = {
+    ...ogImage,
+    url: ogpImageUrl,
+    alt: `${siteTitle}のOGPイメージ`,
+  };
   return {
     metadataBase: new URL(env.webUrl),
     // 各ページは短いタイトルだけを指定し、「 | サイト名」はここで付ける
@@ -38,8 +41,8 @@ export async function generateMetadata(): Promise<Metadata> {
     description: siteConfig.siteDescription,
     keywords: [...siteConfig.keywords],
     icons: {
-      icon: siteConfig.assets.icon,
-      apple: siteConfig.assets.icon,
+      icon: iconUrl,
+      apple: iconUrl,
     },
     manifest: "/manifest.webmanifest",
     openGraph: {

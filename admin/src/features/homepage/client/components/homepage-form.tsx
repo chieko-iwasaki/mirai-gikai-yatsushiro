@@ -230,7 +230,7 @@ export function HomepageForm({
                           className="max-w-40"
                         />
                       </div>
-                    ) : field.kind === "date" ? (
+                    ) : field.kind === "optional-date" ? (
                       <Input
                         id={`home-${key}`}
                         type="date"

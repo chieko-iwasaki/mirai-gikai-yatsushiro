@@ -12,6 +12,7 @@ type Field = {
     | "optional-link"
     | "optional-text"
     | "date"
+    | "optional-date"
     | "color";
   value: string;
 };
@@ -23,6 +24,7 @@ export const HOMEPAGE_PLACEHOLDER_IMAGE = "/img/placeholder-photo.png";
 export const DEFAULT_SITE_SYMBOL = "/illustrations/site-symbol.svg";
 
 const APPEARANCE_SECTION = "サイト全体の見た目";
+const OPERATION_SECTION = "サイト運営・外部リンク";
 
 export type HomepageMunicipality = {
   siteName: string;
@@ -31,15 +33,11 @@ export type HomepageMunicipality = {
   catchphrase: string;
   subCatchphrase: string;
   homeAgendaHeading: string;
-  /** 会期ステータスの初期値に使う直近の会期（未指定なら例示の値） */
+  /** 会期ステータスの初期値に使う直近の会期（未指定なら空。トップには「閉会中（次回定例会未定）」と出る） */
   session?: { name: string; startDate: string; endDate: string };
 };
 
-const FALLBACK_SESSION = {
-  name: "令和8年第4回定例会",
-  startDate: "2026-11-30",
-  endDate: "2026-12-14",
-};
+const EMPTY_SESSION = { name: "", startDate: "", endDate: "" };
 
 /**
  * トップページの既定文言を自治体設定から組み立てる。
@@ -54,7 +52,7 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
     subCatchphrase,
     homeAgendaHeading,
   } = municipality;
-  const session = municipality.session ?? FALLBACK_SESSION;
+  const session = municipality.session ?? EMPTY_SESSION;
   const citySection = `${cityName}紹介`;
 
   return {
@@ -75,6 +73,42 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
       label: "サイト全体の色（ボタン・見出し・背景のもとになる1色）",
       kind: "color",
       value: DEFAULT_BRAND_COLOR,
+    },
+    siteIcon: {
+      section: APPEARANCE_SECTION,
+      label: "ブラウザのタブのアイコン（正方形のPNG・SVGなど）",
+      kind: "image",
+      value: siteConfig.assets.icon,
+    },
+    ogpImage: {
+      section: APPEARANCE_SECTION,
+      label: "SNSで共有されたときに表示される画像（横長 1200×630 推奨）",
+      kind: "image",
+      value: siteConfig.assets.ogpImage,
+    },
+    operatorName: {
+      section: OPERATION_SECTION,
+      label: "運営者名（フッター・利用規約・お問い合わせ先に表示）",
+      kind: "text",
+      value: siteConfig.operator.name,
+    },
+    operatorContactUrl: {
+      section: OPERATION_SECTION,
+      label: "運営者への連絡先URL（空欄でリンクなし）",
+      kind: "optional-link",
+      value: siteConfig.operator.contactUrl,
+    },
+    councilBaseUrl: {
+      section: OPERATION_SECTION,
+      label: "議会の公式サイトのURL（空欄でリンクなし）",
+      kind: "optional-link",
+      value: siteConfig.councilBaseUrl,
+    },
+    councilBillsUrl: {
+      section: OPERATION_SECTION,
+      label: "議会の議案・議決結果ページのURL（空欄でリンクなし）",
+      kind: "optional-link",
+      value: siteConfig.councilBillsDetailUrl,
     },
     heroBadge: {
       section: "メイン画像・文章",
@@ -368,20 +402,21 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
     },
     sessionStatusName: {
       section: "議会の活動ステータス",
-      label: "会期名（例: 令和8年第4回定例会、令和8年第1回臨時会）",
-      kind: "text",
+      label:
+        "会期名（例: 令和8年第4回定例会。空欄のときは「閉会中（次回定例会未定）」と表示）",
+      kind: "optional-text",
       value: session.name,
     },
     sessionStatusStartDate: {
       section: "議会の活動ステータス",
       label: "会期開始日（YYYY-MM-DD）",
-      kind: "date",
+      kind: "optional-date",
       value: session.startDate,
     },
     sessionStatusEndDate: {
       section: "議会の活動ステータス",
       label: "会期終了日（YYYY-MM-DD）",
-      kind: "date",
+      kind: "optional-date",
       value: session.endDate,
     },
     sessionStatusCustomText: {
@@ -472,18 +507,23 @@ export function parseHomepageContent(input: unknown): HomepageContent {
         ? 5000
         : field.kind === "text" || field.kind === "optional-text"
           ? 200
-          : field.kind === "date"
+          : field.kind === "date" || field.kind === "optional-date"
             ? 20
             : 4000;
     if (
       value.length > limit ||
       (!value &&
         field.kind !== "optional-link" &&
-        field.kind !== "optional-text")
+        field.kind !== "optional-text" &&
+        field.kind !== "optional-date")
     ) {
       throw new Error(`${field.label}は1〜${limit}文字で入力してください`);
     }
-    if (value && field.kind === "date" && !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    if (
+      value &&
+      (field.kind === "date" || field.kind === "optional-date") &&
+      !/^\d{4}-\d{2}-\d{2}$/.test(value)
+    ) {
       throw new Error(
         `${field.label}はYYYY-MM-DD形式（例: 2026-11-30）で入力してください`
       );

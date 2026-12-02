@@ -1,3 +1,5 @@
+"use client";
+
 import {
   type HomepageContent,
   homepageDefaults,
@@ -6,6 +8,7 @@ import { ExternalLink, Github } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site.config";
+import { useSiteAppearance } from "@/features/site-appearance/client/components/site-appearance-provider";
 import { SiteTitle } from "@/features/site-appearance/client/components/site-symbol";
 import { LinkButton } from "./link-button";
 
@@ -14,6 +17,7 @@ export function About({
 }: {
   content?: HomepageContent;
 }) {
+  const { operatorName, operatorContactUrl } = useSiteAppearance();
   return (
     <div className="py-10">
       <div className="flex flex-col gap-4">
@@ -201,14 +205,18 @@ export function About({
                   ご意見や不具合等がございましたら党公式への連絡ではなく、
                   <br />
                   開発者の　
-                  <Link
-                    href={siteConfig.operator.contactUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline underline-offset-2 hover:opacity-70 transition-opacity"
-                  >
-                    {siteConfig.operator.name}
-                  </Link>
+                  {operatorContactUrl ? (
+                    <Link
+                      href={operatorContactUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-2 hover:opacity-70 transition-opacity"
+                    >
+                      {operatorName}
+                    </Link>
+                  ) : (
+                    operatorName
+                  )}
                   　にご連絡お願いします。
                 </p>
               </div>

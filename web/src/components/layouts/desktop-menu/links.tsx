@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { siteConfig } from "@/config/site.config";
+import { useSiteAppearance } from "@/features/site-appearance/client/components/site-appearance-provider";
 
 type FooterLinkItem = {
   label: string;
@@ -38,6 +41,7 @@ const links: FooterLinkItem[] = [
  * デスクトップメニュー: フッターリンク（サイドバー内）
  */
 export function DesktopMenuLinks() {
+  const { operatorName } = useSiteAppearance();
   return (
     <div className="flex flex-col gap-1.5">
       {links.map((link) => (
@@ -60,7 +64,7 @@ export function DesktopMenuLinks() {
           lineHeight: "1.48em",
         }}
       >
-        © 2025 {siteConfig.operator.name}
+        © 2025 {operatorName}
       </p>
     </div>
   );

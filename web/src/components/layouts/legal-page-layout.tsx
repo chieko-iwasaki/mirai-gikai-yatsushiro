@@ -80,18 +80,24 @@ export function LegalSubSectionTitle({
 interface LegalParagraphProps {
   children: ReactNode;
   className?: string;
+  /** 中にリストなどの塊を含む場合は "div" を指定する（<p> の中に <ul> を置けないため） */
+  as?: "p" | "div";
 }
 
-export function LegalParagraph({ children, className }: LegalParagraphProps) {
+export function LegalParagraph({
+  children,
+  className,
+  as: Tag = "p",
+}: LegalParagraphProps) {
   return (
-    <p
+    <Tag
       className={cn(
         "text-sm leading-relaxed text-slate-600 sm:text-base",
         className
       )}
     >
       {children}
-    </p>
+    </Tag>
   );
 }
 

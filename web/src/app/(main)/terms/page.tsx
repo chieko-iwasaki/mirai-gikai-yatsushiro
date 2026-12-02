@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TermsPage() {
-  const { siteTitle } = await getSiteAppearance();
+  const { siteTitle, operatorName } = await getSiteAppearance();
   return (
     <LegalPageLayout
       title="利用規約"
@@ -37,7 +37,7 @@ export default async function TermsPage() {
               "法令または公序良俗に反する行為",
               "本サービスの運営を妨げる行為",
               "本サービスの情報を改ざん・加工し、誤解を招く形で利用する行為",
-              `${siteConfig.operator.name}（以下「当団体」といいます。）または第三者の権利・利益を侵害する行為`,
+              `${operatorName}（以下「当団体」といいます。）または第三者の権利・利益を侵害する行為`,
               "サーバへの過剰な負荷、システムへの妨害・改ざん・侵入行為",
               "自動化ツール、ボット等による操作",
               "本サービスの提供するAIチャット機能に個人情報を入力する行為",

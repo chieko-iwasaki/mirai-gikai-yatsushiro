@@ -14,13 +14,46 @@ import { siteConfig } from "@/config/site.config";
 describe("editable homepage rendering", () => {
   it("uses every editable field on its intended public surface", () => {
     for (const key of homepageKeys) {
-      // サイト全体の見た目（表示名・シンボル・色）はトップ本体ではなく共通レイアウトで使う
-      if (key === "siteTitle" || key === "siteSymbol" || key === "brandColor") {
+      // サイト全体の見た目・運営設定（表示名・シンボル・色・アイコン・共有画像・運営者・議会URL）は
+      // トップ本体ではなく共通レイアウトや各ページで使う
+      if (
+        [
+          "siteTitle",
+          "siteSymbol",
+          "brandColor",
+          "siteIcon",
+          "ogpImage",
+          "operatorName",
+          "operatorContactUrl",
+          "councilBaseUrl",
+          "councilBillsUrl",
+        ].includes(key)
+      ) {
+        continue;
+      }
+      if (key === "sessionStatusName") {
+        // 会期名は開始日と一緒に入っているときだけ表示される
+        const named = {
+          ...homepageDefaults,
+          sessionStatusName: "homepage-test-sessionStatusName",
+          sessionStatusStartDate: "2026-11-30",
+          sessionStatusEndDate: "2026-12-14",
+        };
+        expect(
+          renderToStaticMarkup(
+            <CurrentCouncilSession
+              currentSession={null}
+              nextSession={null}
+              content={named}
+            />
+          )
+        ).toContain("homepage-test-sessionStatusName");
         continue;
       }
       if (key === "sessionStatusStartDate" || key === "sessionStatusEndDate") {
         const sessionContent = {
           ...homepageDefaults,
+          sessionStatusName: "令和8年第4回定例会",
           sessionStatusStartDate: "2026-11-30",
           sessionStatusEndDate: "2026-12-14",
         };

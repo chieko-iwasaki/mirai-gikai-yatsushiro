@@ -15,7 +15,8 @@ export const metadata: Metadata = {
 };
 
 export default async function PrivacyPage() {
-  const { siteTitle } = await getSiteAppearance();
+  const { siteTitle, operatorName, operatorContactUrl } =
+    await getSiteAppearance();
   return (
     <LegalPageLayout
       className="bg-transparent"
@@ -103,19 +104,19 @@ export default async function PrivacyPage() {
             個人情報の確認・修正・削除・利用停止等をご希望される場合は、下記のお問い合わせ窓口までご連絡ください。なお、ご請求内容がご本人によるものであることが確認できた場合に限り、必要な調査を行い、その結果に基づき適切な対応を行います。
           </LegalParagraph>
           <LegalParagraph>お問い合わせ窓口</LegalParagraph>
-          <LegalParagraph>
-            {siteConfig.operator.name} 個人情報保護管理責任者
-          </LegalParagraph>
-          <LegalParagraph>
-            <a
-              href={siteConfig.operator.contactUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-2"
-            >
-              {siteConfig.operator.contactUrl}
-            </a>
-          </LegalParagraph>
+          <LegalParagraph>{operatorName} 個人情報保護管理責任者</LegalParagraph>
+          {operatorContactUrl && (
+            <LegalParagraph>
+              <a
+                href={operatorContactUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2"
+              >
+                {operatorContactUrl}
+              </a>
+            </LegalParagraph>
+          )}
         </section>
       </Container>
     </LegalPageLayout>

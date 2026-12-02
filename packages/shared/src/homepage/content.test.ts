@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "../config/site-config";
+import { resolveCouncilActivityStatus } from "./session-status";
 import {
   createHomepageFields,
   homepageDefaults,
@@ -13,7 +14,7 @@ import {
 describe("homepage content", () => {
   it("accepts every existing field and preserves the initial content", () => {
     expect(parseHomepageContent(homepageDefaults)).toEqual(homepageDefaults);
-    expect(homepageKeys).toHaveLength(55);
+    expect(homepageKeys).toHaveLength(61);
   });
   it("derives default texts from siteConfig without municipality literals", () => {
     expect(homepageDefaults.heroBadge).toContain(siteConfig.cityName);
@@ -72,6 +73,45 @@ describe("homepage content", () => {
       heroImage: "",
     });
     expect(result.heroImage).toBe(homepageDefaults.heroImage);
+  });
+  it("会期の初期値は空で、空のままでも保存でき、トップには「次回定例会未定」と出る", () => {
+    expect(homepageDefaults.sessionStatusName).toBe("");
+    expect(homepageDefaults.sessionStatusStartDate).toBe("");
+    const parsed = parseHomepageContent({
+      ...homepageDefaults,
+      sessionStatusName: "",
+      sessionStatusStartDate: "",
+      sessionStatusEndDate: "",
+    });
+    expect(resolveCouncilActivityStatus(parsed).label).toBe(
+      "閉会中（次回定例会未定）"
+    );
+    expect(() =>
+      parseHomepageContent({
+        ...homepageDefaults,
+        sessionStatusStartDate: "2026/11/30",
+      })
+    ).toThrow();
+  });
+  it("アイコン・共有画像・運営者・議会URLの既定値があり、リンクは空欄にできる", () => {
+    expect(homepageDefaults.siteIcon).toBeTruthy();
+    expect(homepageDefaults.ogpImage).toBeTruthy();
+    expect(homepageDefaults.operatorName).toBeTruthy();
+    const parsed = parseHomepageContent({
+      ...homepageDefaults,
+      siteIcon: "",
+      operatorContactUrl: "",
+      councilBaseUrl: "https://www.example.lg.jp/",
+    });
+    expect(parsed.siteIcon).toBe(homepageDefaults.siteIcon);
+    expect(parsed.operatorContactUrl).toBe("");
+    expect(parsed.councilBaseUrl).toBe("https://www.example.lg.jp/");
+    expect(() =>
+      parseHomepageContent({ ...homepageDefaults, councilBaseUrl: "javascript:1" })
+    ).toThrow();
+    expect(() =>
+      parseHomepageContent({ ...homepageDefaults, operatorName: "" })
+    ).toThrow();
   });
   it("サイト名・シンボル・色の既定値があり、色は #RRGGBB だけ受け付ける", () => {
     expect(homepageDefaults.siteTitle).toBeTruthy();

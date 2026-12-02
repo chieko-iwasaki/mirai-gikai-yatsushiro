@@ -19,7 +19,41 @@ type FaqItem = {
   answer: React.ReactNode;
 };
 
-const buildFaqs = (siteName: string): FaqItem[] => [
+type FaqParams = {
+  siteName: string;
+  operatorName: string;
+  operatorContactUrl: string;
+  councilBaseUrl: string;
+  councilBillsUrl: string;
+};
+
+function FaqExternalLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
+  if (!href) return <>{children}</>;
+  return (
+    <Link
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="underline underline-offset-2"
+    >
+      {children}
+    </Link>
+  );
+}
+
+const buildFaqs = ({
+  siteName,
+  operatorName,
+  operatorContactUrl,
+  councilBaseUrl,
+  councilBillsUrl,
+}: FaqParams): FaqItem[] => [
   {
     question: `${siteName}とは何ですか？`,
     answer: (
@@ -38,14 +72,9 @@ const buildFaqs = (siteName: string): FaqItem[] => [
         はチームみらいの公式サービスではありません。「チームみらい」が開発・公開した「みらい議会」をベースに、有志が独自に運営している非公式サービスです。
         <br />
         ご意見・不具合等は、チームみらい公式ではなく、開発者（
-        <Link
-          href={siteConfig.operator.contactUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="underline underline-offset-2"
-        >
-          {siteConfig.operator.name}
-        </Link>
+        <FaqExternalLink href={operatorContactUrl}>
+          {operatorName}
+        </FaqExternalLink>
         ）にご連絡ください。
       </>
     ),
@@ -54,14 +83,9 @@ const buildFaqs = (siteName: string): FaqItem[] => [
     question: "議案の情報はどこから取得していますか？",
     answer: (
       <>
-        <Link
-          href={siteConfig.councilBillsDetailUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="underline underline-offset-2"
-        >
+        <FaqExternalLink href={councilBillsUrl}>
           {siteConfig.councilName}公式サイト
-        </Link>
+        </FaqExternalLink>
         に公開されている情報をもとに掲載しています。最新情報や正確な内容については公式サイトをご確認ください。
       </>
     ),
@@ -75,14 +99,9 @@ const buildFaqs = (siteName: string): FaqItem[] => [
         の会議や議案だけでなく、議員や{siteConfig.mayorLabel}の情報も対象です。
         {siteConfig.records.before}
         の記録は掲載していません。それより前の情報は、
-        <Link
-          href={siteConfig.councilBaseUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="underline underline-offset-2"
-        >
+        <FaqExternalLink href={councilBaseUrl}>
           {siteConfig.councilName}公式サイト
-        </Link>
+        </FaqExternalLink>
         をご確認ください。
       </>
     ),
@@ -109,14 +128,9 @@ const buildFaqs = (siteName: string): FaqItem[] => [
     answer: (
       <>
         開発者（
-        <Link
-          href={siteConfig.operator.contactUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="underline underline-offset-2"
-        >
-          {siteConfig.operator.name}
-        </Link>
+        <FaqExternalLink href={operatorContactUrl}>
+          {operatorName}
+        </FaqExternalLink>
         ）までご連絡ください。なお、チームみらいの公式窓口への連絡はご遠慮ください。
       </>
     ),
@@ -163,8 +177,20 @@ const buildFaqs = (siteName: string): FaqItem[] => [
 ];
 
 export default async function FaqPage() {
-  const { siteTitle } = await getSiteAppearance();
-  const faqs = buildFaqs(siteTitle);
+  const {
+    siteTitle,
+    operatorName,
+    operatorContactUrl,
+    councilBaseUrl,
+    councilBillsUrl,
+  } = await getSiteAppearance();
+  const faqs = buildFaqs({
+    siteName: siteTitle,
+    operatorName,
+    operatorContactUrl,
+    councilBaseUrl,
+    councilBillsUrl,
+  });
   return (
     <LegalPageLayout
       title="よくあるご質問"
@@ -175,7 +201,7 @@ export default async function FaqPage() {
         {faqs.map((faq) => (
           <section key={faq.question} className="space-y-3">
             <LegalSectionTitle>{faq.question}</LegalSectionTitle>
-            <LegalParagraph>{faq.answer}</LegalParagraph>
+            <LegalParagraph as="div">{faq.answer}</LegalParagraph>
           </section>
         ))}
       </Container>

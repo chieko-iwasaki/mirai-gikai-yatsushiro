@@ -12,6 +12,7 @@ import { getAllMeetingsAndCommittees } from "@/features/committee-minutes/server
 import { MinutesPageNavigation } from "@/features/committee-minutes/shared/components/minutes-page-navigation";
 import { formatJapaneseDate } from "@/features/committee-minutes/shared/utils/format-japanese-date";
 import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
+import { getSiteAppearance } from "@/features/site-appearance/server/loaders/get-site-appearance";
 import { siteConfig } from "@/config/site.config";
 
 export const metadata = {
@@ -26,10 +27,12 @@ export default async function SessionDetailPage({
   params,
 }: SessionDetailPageProps) {
   const { id, sessionId } = await params;
-  const [{ allCommitteeMeetings }, currentDifficulty] = await Promise.all([
-    getAllMeetingsAndCommittees(),
-    getDifficultyLevel(),
-  ]);
+  const [{ allCommitteeMeetings }, currentDifficulty, { councilBaseUrl }] =
+    await Promise.all([
+      getAllMeetingsAndCommittees(),
+      getDifficultyLevel(),
+      getSiteAppearance(),
+    ]);
 
   const committee = allCommitteeMeetings.find((m) => m.id.toString() === id);
   const session = committee?.sessions.find(
@@ -134,9 +137,9 @@ export default async function SessionDetailPage({
             {/* 出典情報・検索システムへのリンク */}
             <div className="mt-6 pt-4 border-t border-mirai-border text-xs text-mirai-text-muted flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <span>出典：{siteConfig.councilName}会議録</span>
-              {siteConfig.councilBaseUrl && (
+              {councilBaseUrl && (
                 <a
-                  href={siteConfig.councilBaseUrl}
+                  href={councilBaseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary-accent hover:underline inline-flex items-center gap-1 font-medium"
