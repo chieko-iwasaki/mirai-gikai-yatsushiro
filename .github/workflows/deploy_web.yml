@@ -34,9 +34,11 @@ jobs:
       # 本番へpushすると認証のリダイレクト先がlocalhostに書き換わり、
       # マジックリンク・パスワードリセットが壊れる。
       # 本番のプロジェクト設定はSupabaseダッシュボードで管理する。
+      # Supabase CLI v3 では、db push は --remote を付けないとローカルのDBが対象になり、
+      # 本番への変更は --yes を付けないと確認待ちで止まる（CIでは必須）
       - name: Supabase db push
         run: |
-          supabase db push --include-all
+          supabase db push --include-all --remote --yes
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
 

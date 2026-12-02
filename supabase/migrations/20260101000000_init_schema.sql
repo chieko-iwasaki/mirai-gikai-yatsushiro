@@ -2284,7 +2284,7 @@ GRANT SELECT,INSERT,UPDATE ON TABLE public.homepage_content TO service_role;
 -- 新しい Supabase プロジェクトでは、public スキーマのオブジェクトに API 用ロールの権限が
 -- 自動では付与されません。本アプリはデータアクセスをすべて Service Role Key
 -- （service_role）経由で行うため、service_role にのみ付与します。
--- anon / authenticated には付与しません（RLS 有効・ポリシーなしの方針と整合）。
+-- anon / authenticated には付与しません（RLS 有効・ポリシーなしの方針と整合。ただし is_admin() を除く）。
 -- ============================================================
 
 grant usage on schema public to service_role;
@@ -2294,6 +2294,10 @@ grant execute on all functions in schema public to service_role;
 
 revoke all on all functions in schema public from public, anon, authenticated;
 grant execute on all functions in schema public to service_role;
+
+-- is_admin() は「呼び出したユーザーが管理者か」を返すだけの関数で、Storage のポリシーや
+-- クライアントからの確認に使われるため、anon / authenticated にも実行を許可する
+grant execute on function public.is_admin() to anon, authenticated;
 
 -- 今後このスキーマに追加されるオブジェクトにも同様に付与する
 alter default privileges in schema public grant all on tables to service_role;
