@@ -10,6 +10,8 @@ permalink: /
 地方議会で「今どんな議案が検討されているか」を、AI を使って暮らしの視点でわかりやすく伝える、市民向けの情報サイトを作るためのテンプレートです。
 自治体名・サイト名・色・画像などは、**管理画面から変えられます**。プログラミングの経験がなくても、ブラウザだけで公開・更新できます。
 
+このテンプレートは、[大分市版「みらいぎかいっち」](https://mirai-gikai-oitacity-web.vercel.app/) をベースにしています。
+
 [はじめての導入・公開・更新マニュアルを読む]({{ '/manual/' | relative_url }}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [テンプレートを見る（GitHub）](https://github.com/shiosasa/mirai-gikai-template){: .btn .fs-5 .mb-4 .mb-md-0 }
 
