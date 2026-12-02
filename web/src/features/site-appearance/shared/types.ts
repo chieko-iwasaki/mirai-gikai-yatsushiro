@@ -1,6 +1,8 @@
 export type SiteAppearance = {
-  /** サイトの表示名（ヘッダー・タブ・フッターなど） */
+  /** 画面に出るサイトの名前「サイト名＠自治体名」（ヘッダー・タブ・フッターなど） */
   siteTitle: string;
+  /** サイト名（ブランド名）。「＠自治体名」を含まない */
+  brandName: string;
   /** シンボル画像のURL（サイト内パスまたはhttps） */
   symbolUrl: string;
   /** サイト全体の基準色（#RRGGBB） */

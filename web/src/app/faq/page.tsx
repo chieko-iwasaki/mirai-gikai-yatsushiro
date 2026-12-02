@@ -9,10 +9,13 @@ import {
 import { siteConfig } from "@/config/site.config";
 import { getSiteAppearance } from "@/features/site-appearance/server/loaders/get-site-appearance";
 
-export const metadata: Metadata = {
-  title: `よくあるご質問`,
-  description: `${siteConfig.siteName}に関するよくあるご質問`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { siteTitle } = await getSiteAppearance();
+  return {
+    title: `よくあるご質問`,
+    description: `${siteTitle}に関するよくあるご質問`,
+  };
+}
 
 type FaqItem = {
   question: string;

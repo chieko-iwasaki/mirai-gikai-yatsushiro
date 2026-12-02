@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site.config";
 import type { BillWithContent } from "@/features/bills/shared/types";
 import type { BudgetChatContext } from "@/features/chat/server/services/handle-chat-request";
+import { useSiteAppearance } from "@/features/site-appearance/client/components/site-appearance-provider";
 import { useIsDesktop } from "@/hooks/use-is-desktop";
 import { useViewportHeight } from "@/hooks/use-viewport-height";
 import { SystemMessage } from "./system-message";
@@ -75,6 +76,7 @@ function ChatMessages({
   sessionId: string;
 }) {
   const { scrollToBottom } = useStickToBottomContext();
+  const { siteTitle } = useSiteAppearance();
   const userMessageLength = messages.filter((x) => x.role === "user").length;
   const isResponding = status === "streaming" || status === "submitted";
 
@@ -106,7 +108,7 @@ function ChatMessages({
           {(billContext
             ? [`この議案のポイントは？`, "この議案は私にどんな影響がある？"]
             : [
-                `${siteConfig.siteName}って何？`,
+                `${siteTitle}って何？`,
                 `${siteConfig.councilName}って何をするところ？`,
                 "注目の議案について教えて",
               ]

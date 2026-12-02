@@ -23,11 +23,24 @@ describe("homepage content", () => {
     expect(homepageDefaults.councilTitle).toBe(
       siteConfig.interviewTone.homeAgendaHeading
     );
-    expect(homepageDefaults.aboutBadge).toContain(siteConfig.siteName);
+    expect(homepageDefaults.aboutBadge).toBe("{siteName}とは");
+    expect(homepageDefaults.siteBrandName).toBe(siteConfig.brandName);
+  });
+  it("旧データの siteTitle はサイト名として読み替え、「＠自治体名」は取り除く", () => {
+    const { siteBrandName: _omit, ...rest } = homepageDefaults;
+    const parsed = parseHomepageContent({
+      ...rest,
+      siteTitle: "みらい議会＠由布市",
+    });
+    expect(parsed.siteBrandName).toBe("みらい議会");
+    expect(
+      parseHomepageContent({ ...homepageDefaults, siteBrandName: "ほげ@町" })
+        .siteBrandName
+    ).toBe("ほげ");
   });
   it("builds fields for another municipality and keeps them parseable", () => {
     const fields = createHomepageFields({
-      siteName: "みらいぎかいっち＠△△町",
+      brandName: "みらいぎかいっち",
       cityName: "△△町",
       councilName: "△△町議会",
       catchphrase: "△△町議会、いま何してる？",
@@ -135,7 +148,7 @@ describe("homepage content", () => {
     ).toThrow();
   });
   it("サイト名・シンボル・色の既定値があり、色は #RRGGBB だけ受け付ける", () => {
-    expect(homepageDefaults.siteTitle).toBeTruthy();
+    expect(homepageDefaults.siteBrandName).toBeTruthy();
     expect(homepageDefaults.siteSymbol).toBe("/illustrations/site-symbol.svg");
     expect(
       parseHomepageContent({ ...homepageDefaults, brandColor: "#2266cc" })

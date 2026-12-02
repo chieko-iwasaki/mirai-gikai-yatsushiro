@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { siteConfig } from "@/config/site.config";
+import { getSiteAppearance } from "@/features/site-appearance/server/loaders/get-site-appearance";
 import { SOCIAL_LINKS } from "@/lib/social-links";
 import { LinkButton } from "./link-button";
 
@@ -12,10 +13,11 @@ const TEAM_MIRAI_SNS_ORDER = [
   "tiktok",
 ] as const;
 
-export function TeamMirai() {
+export async function TeamMirai() {
   if (!siteConfig.features.showTeamMiraiSection) {
     return null;
   }
+  const { siteTitle } = await getSiteAppearance();
   return (
     <div className="py-10">
       <div className="flex flex-col gap-6">
@@ -40,7 +42,7 @@ export function TeamMirai() {
           <div className="flex flex-col gap-3">
             <p className="text-[15px] leading-[28px] text-black">
               テクノロジーで政治の課題を解決することを目指す政党です。
-              {siteConfig.siteName}は、{siteConfig.councilName}
+              {siteTitle}は、{siteConfig.councilName}
               の議論を{siteConfig.residentShortLabel}
               に届けるために運営しています。
             </p>

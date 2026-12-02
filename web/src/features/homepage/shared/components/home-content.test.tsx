@@ -18,7 +18,7 @@ describe("editable homepage rendering", () => {
       // トップ本体ではなく共通レイアウトや各ページで使う
       if (
         [
-          "siteTitle",
+          "siteBrandName",
           "siteSymbol",
           "brandColor",
           "siteIcon",

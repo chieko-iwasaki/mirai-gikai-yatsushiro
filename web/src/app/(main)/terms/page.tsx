@@ -9,10 +9,13 @@ import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { getSiteAppearance } from "@/features/site-appearance/server/loaders/get-site-appearance";
 
-export const metadata: Metadata = {
-  title: `利用規約`,
-  description: `${siteConfig.siteName}の利用規約`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { siteTitle } = await getSiteAppearance();
+  return {
+    title: `利用規約`,
+    description: `${siteTitle}の利用規約`,
+  };
+}
 
 export default async function TermsPage() {
   const { siteTitle, operatorName } = await getSiteAppearance();

@@ -3,12 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site.config";
+import { useSiteAppearance } from "@/features/site-appearance/client/components/site-appearance-provider";
 import { usePathname } from "next/navigation";
 import { isInterviewPage } from "@/lib/page-layout-utils";
-import { policyLinks, primaryLinks } from "./footer.config";
+import { buildPrimaryLinks, policyLinks } from "./footer.config";
 
 export function Footer() {
   const pathname = usePathname();
+  const { siteTitle } = useSiteAppearance();
 
   if (isInterviewPage(pathname)) {
     return null;
@@ -17,8 +19,10 @@ export function Footer() {
   return (
     <footer className="bg-mirai-gradient text-slate-900">
       <div className="mx-auto flex w-full max-w-[500px] flex-col items-center px-6 py-14 pb-20 text-center">
-        {siteConfig.features.showTeamMiraiSection && <FooterLogoSection />}
-        <FooterPrimaryLinks />
+        {siteConfig.features.showTeamMiraiSection && (
+          <FooterLogoSection siteTitle={siteTitle} />
+        )}
+        <FooterPrimaryLinks siteTitle={siteTitle} />
         <FooterPolicies />
         <FooterDisclaimer />
         {siteConfig.features.showTeamMiraiSection && <FooterCopyright />}
@@ -27,13 +31,13 @@ export function Footer() {
   );
 }
 
-function FooterLogoSection() {
+function FooterLogoSection({ siteTitle }: { siteTitle: string }) {
   return (
     <div className="flex flex-col items-center text-center mb-9">
-      <Link href="/" aria-label={`${siteConfig.siteName} トップページ`}>
+      <Link href="/" aria-label={`${siteTitle} トップページ`}>
         <Image
           src="/img/logo.svg"
-          alt={siteConfig.siteName}
+          alt={siteTitle}
           width={150}
           height={128}
           className="h-auto"
@@ -43,7 +47,7 @@ function FooterLogoSection() {
   );
 }
 
-function FooterPrimaryLinks() {
+function FooterPrimaryLinks({ siteTitle }: { siteTitle: string }) {
   return (
     <nav aria-label="主要リンク" className="w-full mb-5">
       <ul
@@ -52,7 +56,7 @@ function FooterPrimaryLinks() {
       md:flex-row md:justify-center md:gap-5
       "
       >
-        {primaryLinks.map((link) => (
+        {buildPrimaryLinks(siteTitle).map((link) => (
           <li key={link.label}>
             <Link
               href={link.href}

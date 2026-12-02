@@ -3,11 +3,15 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site.config";
 import { contentLinks } from "../navigation";
 
-export function DashboardContent() {
+export function DashboardContent({
+  brandName = siteConfig.brandName,
+}: {
+  brandName?: string;
+}) {
   return (
     <div className="space-y-8">
       <header className="space-y-2">
-        <p className="text-sm text-muted-foreground">みらいぎかいっちの更新</p>
+        <p className="text-sm text-muted-foreground">{brandName}の更新</p>
         <h1 className="text-2xl font-bold">今日は何を更新しますか？</h1>
         <p className="text-muted-foreground">
           公開サイトの内容から、更新したいものを選んでください。

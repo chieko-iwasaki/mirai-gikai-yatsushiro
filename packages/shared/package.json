@@ -27,6 +27,10 @@
       "types": "./src/homepage/brand-palette.ts",
       "default": "./src/homepage/brand-palette.ts"
     },
+    "./homepage/site-name": {
+      "types": "./src/homepage/site-name.ts",
+      "default": "./src/homepage/site-name.ts"
+    },
     "./bills/related-links": {
       "types": "./src/bills/related-links.ts",
       "default": "./src/bills/related-links.ts"

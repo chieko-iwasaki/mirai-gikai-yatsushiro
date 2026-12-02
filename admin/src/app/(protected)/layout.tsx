@@ -1,9 +1,9 @@
 import { Home, User } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { siteConfig } from "@/config/site.config";
 import { LogoutButton } from "@/features/auth/client/components/logout-button";
 import { getCurrentAdmin } from "@/features/auth/server/lib/auth-server";
+import { getAdminSiteName } from "@/features/homepage/server/loaders/get-admin-site-name";
 import { NavigationLinks } from "./layout/navigation-links";
 
 export default async function MainLayout({
@@ -11,7 +11,10 @@ export default async function MainLayout({
 }: {
   children: ReactNode;
 }) {
-  const admin = await getCurrentAdmin();
+  const [admin, { siteTitle }] = await Promise.all([
+    getCurrentAdmin(),
+    getAdminSiteName(),
+  ]);
   return (
     <div className="min-h-dvh bg-muted/40">
       {/* Header */}
@@ -24,7 +27,7 @@ export default async function MainLayout({
                   <Home className="h-5 w-5 text-primary-foreground" />
                 </div>
                 <span className="text-sm sm:text-lg font-semibold">
-                  {siteConfig.siteName} 管理画面
+                  {siteTitle} 管理画面
                 </span>
               </Link>
             </div>

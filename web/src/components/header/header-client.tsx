@@ -8,6 +8,7 @@ import { siteConfig } from "@/config/site.config";
 import { DifficultySelector } from "@/features/bill-difficulty/client/components/difficulty-selector";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { InterviewHeaderActions } from "@/features/interview-session/client/components/interview-header-actions";
+import { useSiteAppearance } from "@/features/site-appearance/client/components/site-appearance-provider";
 import {
   SiteSymbol,
   SiteTitle,
@@ -24,6 +25,7 @@ interface HeaderClientProps {
 
 export function HeaderClient({ difficultyLevel }: HeaderClientProps) {
   const pathname = usePathname();
+  const { siteTitle } = useSiteAppearance();
   const showDifficultySelector = shouldShowDifficultySelector(pathname);
   const showInterviewActions = isInterviewPage(pathname);
 
@@ -42,7 +44,7 @@ export function HeaderClient({ difficultyLevel }: HeaderClientProps) {
               {siteConfig.features.showTeamMiraiSection && (
                 <Image
                   src="/img/logo.svg"
-                  alt={siteConfig.siteName}
+                  alt={siteTitle}
                   width={42}
                   height={36}
                 />

@@ -17,7 +17,7 @@ export function About({
 }: {
   content?: HomepageContent;
 }) {
-  const { operatorName, operatorContactUrl } = useSiteAppearance();
+  const { operatorName, operatorContactUrl, brandName } = useSiteAppearance();
   return (
     <div className="py-10">
       <div className="flex flex-col gap-4">
@@ -44,7 +44,7 @@ export function About({
 
           <details className="group rounded-xl border border-home-hero-border bg-home-hero-base p-4 text-sm text-mirai-text-secondary">
             <summary className="cursor-pointer list-none text-sm font-bold leading-snug text-home-about-title">
-              みらいぎかいっちの目的とポリシー
+              {brandName}の目的とポリシー
               <span className="mt-0.5 block text-xs sm:text-sm">
                 （
                 {siteConfig.interviewTone.dialectName

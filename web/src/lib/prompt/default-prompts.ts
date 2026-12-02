@@ -3,11 +3,10 @@ import type { CompiledPrompt, PromptVariables } from "./interface/types";
 
 /**
  * Langfuse未設定時やネットワーク障害時のデフォルトフォールバックプロンプト
- * サイト名・議会名は siteConfig から呼び出し時に組み立てる
+ * サイト名・議会名は呼び出し時に組み立てる（siteTitle は管理画面で変更したサイト名）
  */
-function buildDefaultPromptTemplates(): Record<string, string> {
-  const { siteName, councilName, residentShortLabel, municipalityKind } =
-    siteConfig;
+function buildDefaultPromptTemplates(siteName: string): Record<string, string> {
+  const { councilName, residentShortLabel, municipalityKind } = siteConfig;
   return {
     "top-chat-system": `あなたは${residentShortLabel}情報サイト「${siteName}」のAIアシスタントです。
 ${councilName}や${municipalityKind}政、掲載されている議案について、${residentShortLabel}の方に親しみやすく分かりやすく回答してください。
@@ -78,13 +77,14 @@ export function renderPromptTemplate(
  */
 export function getDefaultPrompt(
   name: string,
-  variables?: PromptVariables
+  variables?: PromptVariables,
+  siteTitle: string = siteConfig.siteName
 ): CompiledPrompt {
-  const templates = buildDefaultPromptTemplates();
+  const templates = buildDefaultPromptTemplates(siteTitle);
   const template =
     templates[name] ||
     templates["bill-chat-system-normal"] ||
-    `あなたは「${siteConfig.siteName}」のAIアシスタントです。${siteConfig.residentShortLabel}からの質問に丁寧に答えてください。`;
+    `あなたは「${siteTitle}」のAIアシスタントです。${siteConfig.residentShortLabel}からの質問に丁寧に答えてください。`;
 
   return {
     content: renderPromptTemplate(template, variables),

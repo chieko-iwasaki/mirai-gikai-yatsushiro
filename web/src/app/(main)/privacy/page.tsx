@@ -9,10 +9,13 @@ import {
 import { siteConfig } from "@/config/site.config";
 import { getSiteAppearance } from "@/features/site-appearance/server/loaders/get-site-appearance";
 
-export const metadata: Metadata = {
-  title: `プライバシーポリシー`,
-  description: `${siteConfig.siteName}のプライバシーポリシー`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { siteTitle } = await getSiteAppearance();
+  return {
+    title: `プライバシーポリシー`,
+    description: `${siteTitle}のプライバシーポリシー`,
+  };
+}
 
 export default async function PrivacyPage() {
   const { siteTitle, operatorName, operatorContactUrl } =

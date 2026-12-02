@@ -1,5 +1,3 @@
-import { siteConfig } from "@/config/site.config";
-
 export function shareOnTwitter(message: string, url: string) {
   const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
     message
@@ -28,12 +26,12 @@ export function shareOnThreads(message: string, url: string) {
   window.open(shareUrl, "_blank", "noopener,noreferrer");
 }
 
-export async function shareNative(message: string, url: string) {
+export async function shareNative(message: string, url: string, title: string) {
   // Web Share API が利用可能な場合
   if (navigator.share) {
     try {
       await navigator.share({
-        title: siteConfig.siteName,
+        title,
         text: message,
         url: url,
       });

@@ -1,5 +1,6 @@
 import { siteConfig } from "../config/site-config";
 import { DEFAULT_BRAND_COLOR, isBrandColor } from "./brand-palette";
+import { normalizeBrandName } from "./site-name";
 
 type Field = {
   section: string;
@@ -28,7 +29,8 @@ const APPEARANCE_SECTION = "サイト全体の見た目";
 const OPERATION_SECTION = "サイト運営・外部リンク";
 
 export type HomepageMunicipality = {
-  siteName: string;
+  /** サイト名（ブランド名）。「サイト名＠自治体名」の「サイト名」の部分 */
+  brandName: string;
   cityName: string;
   councilName: string;
   catchphrase: string;
@@ -46,7 +48,7 @@ const EMPTY_SESSION = { name: "", startDate: "", endDate: "" };
  */
 export function createHomepageFields(municipality: HomepageMunicipality) {
   const {
-    siteName,
+    brandName,
     cityName,
     councilName,
     catchphrase,
@@ -57,11 +59,12 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
   const citySection = `${cityName}紹介`;
 
   return {
-    siteTitle: {
+    siteBrandName: {
       section: APPEARANCE_SECTION,
-      label: "サイトの表示名（ヘッダー・ブラウザのタブ・フッターなど）",
+      label:
+        "サイト名（例: みらいぎかいっち。「＠自治体名」は自動で付き、ヘッダー・ブラウザのタブ・フッター・各ページの文章など、サイト全体が一斉に変わります）",
       kind: "text",
-      value: siteName,
+      value: brandName,
     },
     siteSymbol: {
       section: APPEARANCE_SECTION,
@@ -409,9 +412,9 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
     },
     aboutBadge: {
       section: "サイト紹介",
-      label: "サイト紹介ラベル",
+      label: "サイト紹介ラベル（{siteName} はサイト名＠自治体名に自動で置き換わります）",
       kind: "text",
-      value: `${siteName}とは`,
+      value: "{siteName}とは",
     },
     aboutHeadline: {
       section: "サイト紹介",
@@ -421,9 +424,9 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
     },
     aboutDescription: {
       section: "サイト紹介",
-      label: "サイト紹介文",
+      label: "サイト紹介文（{siteName} はサイト名＠自治体名に自動で置き換わります）",
       kind: "body",
-      value: `${siteName}は、${councilName}を暮らしの視点でやさしく伝えるプラットフォームです。${siteConfig.residentShortLabel}の暮らしと政治が近づくように、わかりやすく整えて発信していきます。`,
+      value: `{siteName}は、${councilName}を暮らしの視点でやさしく伝えるプラットフォームです。${siteConfig.residentShortLabel}の暮らしと政治が近づくように、わかりやすく整えて発信していきます。`,
     },
     sessionStatusName: {
       section: "議会の活動ステータス",
@@ -456,7 +459,7 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
 const configuredSession = siteConfig.councilSchedule[0];
 
 export const homepageFields = createHomepageFields({
-  siteName: siteConfig.siteName,
+  brandName: siteConfig.brandName,
   cityName: siteConfig.cityName,
   councilName: siteConfig.councilName,
   catchphrase: siteConfig.catchphrase,
@@ -509,19 +512,29 @@ export function parseHomepageContent(input: unknown): HomepageContent {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     throw new Error("トップページの入力形式が不正です");
   }
-  const entries = Object.entries(input);
+  // 以前の保存データ（サイトの表示名 siteTitle）は、サイト名 siteBrandName として読み替える
+  const source: Record<string, unknown> = { ...input };
+  if (Object.hasOwn(source, "siteTitle")) {
+    if (!Object.hasOwn(source, "siteBrandName")) {
+      source.siteBrandName = source.siteTitle;
+    }
+    delete source.siteTitle;
+  }
+  const entries = Object.entries(source);
   if (entries.some(([key]) => !Object.hasOwn(homepageFields, key))) {
     throw new Error("不明なフィールドが含まれています。再読み込みしてください");
   }
   const content = { ...homepageDefaults };
   for (const key of homepageKeys) {
     const field: Field = homepageFields[key];
-    const raw: unknown = Reflect.get(input, key);
+    const raw: unknown = Reflect.get(source, key);
     // 旧DBデータに新フィールドが存在しない場合はデフォルト値のまま使用
     if (raw === undefined) continue;
     if (typeof raw !== "string")
       throw new Error(`${field.label}は文字列で入力してください`);
-    const value = raw.trim();
+    // 「みらいぎかいっち＠自治体名」まで入力されても、自治体名は自動で付くのでサイト名の部分だけにする
+    const value =
+      key === "siteBrandName" ? normalizeBrandName(raw.trim()) : raw.trim();
     // 画像・色を空にした場合は、公開ページが壊れないよう標準のものに戻す
     if (!value && (field.kind === "image" || field.kind === "color")) {
       content[key] = homepageDefaults[key];
