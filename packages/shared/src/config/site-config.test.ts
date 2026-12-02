@@ -38,6 +38,22 @@ describe("createSiteConfig", () => {
     expect(config.catchphrase).toBe("別府市議会、いま何してる？");
   });
 
+  it("自治体の種類に応じて首長・議会・住民の呼び方が切り替わる", () => {
+    const pick = (cityName: string) => {
+      const c = createSiteConfig({ cityName });
+      return [
+        c.mayorLabel,
+        c.councilShortLabel,
+        c.councilMemberLabel,
+        c.residentShortLabel,
+      ];
+    };
+    expect(pick("○○市")).toEqual(["市長", "市議会", "市議会議員", "市民"]);
+    expect(pick("○○町")).toEqual(["町長", "町議会", "町議会議員", "町民"]);
+    expect(pick("○○村")).toEqual(["村長", "村議会", "村議会議員", "村民"]);
+    expect(pick("○○県")).toEqual(["知事", "県議会", "県議会議員", "県民"]);
+  });
+
   it("記録の掲載範囲の注記は既定値があり、環境変数で変更できる", () => {
     expect(createSiteConfig().records).toEqual({
       since: "令和8年",

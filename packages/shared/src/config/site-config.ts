@@ -41,14 +41,12 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
   const siteName = pick(env.siteName, `みらいぎかいっち＠${cityName}`);
   // 「大分市」→「大分市民」、「○○町」→「○○町民」、「○○県」→「○○県民」
   const residentLabel = `${cityName}民`;
+  // 自治体の種類（市・町・村・県）。末尾で判定し、判定できない場合は「市」
+  const municipalityKind = (["県", "町", "村"] as const).find((kind) =>
+    cityName.endsWith(kind)
+  ) ?? "市";
   // 「○○市」→「市長」、「○○町」→「町長」、「○○村」→「村長」、「○○県」→「知事」
-  const mayorLabel = cityName.endsWith("県")
-    ? "知事"
-    : cityName.endsWith("町")
-      ? "町長"
-      : cityName.endsWith("村")
-        ? "村長"
-        : "市長";
+  const mayorLabel = municipalityKind === "県" ? "知事" : `${municipalityKind}長`;
   const interviewTone: InterviewToneConfig = localizeTone(
     resolveInterviewTone(env.interviewTone),
     { resident: residentLabel, councilName, cityName }
@@ -66,6 +64,14 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
     residentLabel,
     /** 首長の役職名 例: 市長 / 町長 / 村長 / 知事 */
     mayorLabel,
+    /** 自治体の種類 市 / 町 / 村 / 県（cityName の末尾で判定） */
+    municipalityKind: municipalityKind as "市" | "町" | "村" | "県",
+    /** 議会の短い呼び方 例: 市議会 / 町議会 / 村議会 / 県議会 */
+    councilShortLabel: `${municipalityKind}議会`,
+    /** 議員の呼び方 例: 市議会議員 / 町議会議員 / 村議会議員 / 県議会議員 */
+    councilMemberLabel: `${municipalityKind}議会議員`,
+    /** 住民の短い呼び方 例: 市民 / 町民 / 村民 / 県民 */
+    residentShortLabel: `${municipalityKind}民`,
     /**
      * 会期スケジュール（DBの定例会に加えて、トップの開会ステータスに使用）
      * 例: { name: "令和8年第4回", start_date: "2026-11-30", end_date: "2026-12-14" }
