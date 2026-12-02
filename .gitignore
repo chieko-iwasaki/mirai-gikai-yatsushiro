@@ -15,3 +15,7 @@ node_modules
 
 # python
 __pycache__/
+
+# GitHub Pages のローカル確認用の出力
+_pages_src/
+_site/

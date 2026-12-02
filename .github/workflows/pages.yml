@@ -1,0 +1,64 @@
+name: Deploy manual site
+
+# docs/ のマニュアルを GitHub Pages の Web サイトとして公開する。
+# 使うには、リポジトリの Settings → Pages → Build and deployment → Source を「GitHub Actions」にする。
+# プルリクエストでは「組み立てが成功するか」の確認だけを行い、公開は main ブランチへの反映時だけ。
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "pages/**"
+      - "scripts/build-pages.mjs"
+      - ".github/workflows/pages.yml"
+  pull_request:
+    paths:
+      - "docs/**"
+      - "pages/**"
+      - "scripts/build-pages.mjs"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # フォークされたリポジトリでは動かさない（自分のサイトにしたい場合は、この条件を外す）
+    if: github.repository_owner == 'shiosasa'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Assemble site source
+        run: node scripts/build-pages.mjs _pages_src
+
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./_pages_src
+          destination: ./_site
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./_site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.repository_owner == 'shiosasa'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -46,6 +46,7 @@ pnpm dev
 
 **プログラミングの経験がない方**は、ブラウザだけで導入・公開・更新まで進められる
 [はじめての導入・公開・更新マニュアル](docs/20261202_2230_はじめての導入・公開・更新マニュアル.md)（GitHub・Supabase・Vercel を使用）から始めてください。
+読みやすい Web 版は <https://shiosasa.github.io/mirai-gikai-template/> です（GitHub Pages。`docs/` のマニュアルから自動で作られます）。
 
 ## 自治体ごとの設定
 
