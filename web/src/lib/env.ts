@@ -45,10 +45,6 @@ export const env = {
   chat: {
     dailyCostLimitUsd: chatDailyCostLimitUsd,
   },
-  jimuJigyo: {
-    // 事務事業評価の評価書PDFの公開先（相対パスで保存されたPDFの前置URL）
-    pdfBaseUrl: process.env.JIMU_JIGYO_PDF_BASE_URL ?? "",
-  },
 } as const;
 
 // 型定義

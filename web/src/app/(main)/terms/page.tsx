@@ -7,21 +7,26 @@ import {
 } from "@/components/layouts/legal-page-layout";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
+import { getSiteAppearance } from "@/features/site-appearance/server/loaders/get-site-appearance";
 
-export const metadata: Metadata = {
-  title: `利用規約 | ${siteConfig.siteName}`,
-  description: `${siteConfig.siteName}の利用規約`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { siteTitle } = await getSiteAppearance();
+  return {
+    title: `利用規約`,
+    description: `${siteTitle}の利用規約`,
+  };
+}
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const { siteTitle, operatorName } = await getSiteAppearance();
   return (
     <LegalPageLayout
       title="利用規約"
-      description={`${siteConfig.siteName}をご利用いただくにあたっての基本的なルールを定めています。`}
+      description={`${siteTitle}をご利用いただくにあたっての基本的なルールを定めています。`}
     >
       <Container className="space-y-10">
         <LegalParagraph>
-          {siteConfig.siteName}
+          {siteTitle}
           （以下「本サービス」といいます。）をご利用いただく場合、以下の規約に同意いただいたものとみなします。
         </LegalParagraph>
 
@@ -35,7 +40,7 @@ export default function TermsPage() {
               "法令または公序良俗に反する行為",
               "本サービスの運営を妨げる行為",
               "本サービスの情報を改ざん・加工し、誤解を招く形で利用する行為",
-              `${siteConfig.operator.name}（以下「当団体」といいます。）または第三者の権利・利益を侵害する行為`,
+              `${operatorName}（以下「当団体」といいます。）または第三者の権利・利益を侵害する行為`,
               "サーバへの過剰な負荷、システムへの妨害・改ざん・侵入行為",
               "自動化ツール、ボット等による操作",
               "本サービスの提供するAIチャット機能に個人情報を入力する行為",
@@ -50,7 +55,7 @@ export default function TermsPage() {
             <LegalList
               items={[
                 "システムプロンプトその他の内部設定を改変、削除、またはこれを推測しようとする行為",
-                `AIに対して「${siteConfig.siteName}」や市議会議案等の関連テーマ以外の応答を生成させようとする行為`,
+                `AIに対して「${siteTitle}」や${siteConfig.councilShortLabel}議案等の関連テーマ以外の応答を生成させようとする行為`,
                 "プロンプトインジェクション等、AIモデルを意図的に誤動作させる行為",
                 "当団体が設けた利用制限、レートリミット、安全制御、規制回避ポリシー、フィルタリング機能、ログ取得・監視機構を不正に回避または無効化しようとする行為",
                 "出力させた応答を、あたかもユーザー自身が執筆したかのように偽装して表明する行為",

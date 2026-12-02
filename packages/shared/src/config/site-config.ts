@@ -1,4 +1,8 @@
 import {
+  buildSiteTitle,
+  normalizeBrandName,
+} from "../homepage/site-name";
+import {
   type InterviewToneConfig,
   localizeTone,
   resolveInterviewTone,
@@ -20,12 +24,15 @@ export type CouncilScheduleItem = {
 
 export type SiteConfigEnv = {
   siteName?: string;
+  brandName?: string;
   siteDescription?: string;
   cityName?: string;
   councilName?: string;
   councilBaseUrl?: string;
   councilBillsDetailUrl?: string;
   interviewTone?: string;
+  recordsSince?: string;
+  recordsBefore?: string;
 };
 
 function pick(value: string | undefined, fallback: string): string {
@@ -36,24 +43,38 @@ function pick(value: string | undefined, fallback: string): string {
 export function createSiteConfig(env: SiteConfigEnv = {}) {
   const cityName = pick(env.cityName, "○○市");
   const councilName = pick(env.councilName, `${cityName}議会`);
-  const siteName = pick(env.siteName, `みらいぎかいっち＠${cityName}`);
+  // サイト名（ブランド名）。「みらいぎかいっち」の部分。管理画面から変更できる。
+  // 旧設定 NEXT_PUBLIC_SITE_NAME（「サイト名＠自治体名」）だけが指定されている場合は、その「＠」より前を使う
+  const brandName = pick(
+    env.brandName,
+    env.siteName
+      ? pick(normalizeBrandName(env.siteName), "みらいぎかいっち")
+      : "みらいぎかいっち"
+  );
+  // 画面に出る名前は「サイト名＠自治体名」
+  const siteName = pick(env.siteName, buildSiteTitle(brandName, cityName));
   // 「大分市」→「大分市民」、「○○町」→「○○町民」、「○○県」→「○○県民」
   const residentLabel = `${cityName}民`;
+  // 自治体の種類（市・町・村・県）。末尾で判定し、判定できない場合は「市」
+  const municipalityKind = (["県", "町", "村"] as const).find((kind) =>
+    cityName.endsWith(kind)
+  ) ?? "市";
   // 「○○市」→「市長」、「○○町」→「町長」、「○○村」→「村長」、「○○県」→「知事」
-  const mayorLabel = cityName.endsWith("県")
-    ? "知事"
-    : cityName.endsWith("町")
-      ? "町長"
-      : cityName.endsWith("村")
-        ? "村長"
-        : "市長";
+  const mayorLabel = municipalityKind === "県" ? "知事" : `${municipalityKind}長`;
   const interviewTone: InterviewToneConfig = localizeTone(
     resolveInterviewTone(env.interviewTone),
-    { resident: residentLabel, councilName, cityName }
+    {
+      resident: residentLabel,
+      residentShort: `${municipalityKind}民`,
+      councilName,
+      cityName,
+    }
   );
 
   return {
     siteName,
+    /** サイト名（ブランド名）。「みらいぎかいっち」の部分。画面に出る名前は「サイト名＠自治体名」 */
+    brandName,
     siteDescription: pick(
       env.siteDescription,
       `${councilName}の審議内容を暮らしの視点でやさしく伝えるプラットフォームです`
@@ -64,6 +85,14 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
     residentLabel,
     /** 首長の役職名 例: 市長 / 町長 / 村長 / 知事 */
     mayorLabel,
+    /** 自治体の種類 市 / 町 / 村 / 県（cityName の末尾で判定） */
+    municipalityKind: municipalityKind as "市" | "町" | "村" | "県",
+    /** 議会の短い呼び方 例: 市議会 / 町議会 / 村議会 / 県議会 */
+    councilShortLabel: `${municipalityKind}議会`,
+    /** 議員の呼び方 例: 市議会議員 / 町議会議員 / 村議会議員 / 県議会議員 */
+    councilMemberLabel: `${municipalityKind}議会議員`,
+    /** 住民の短い呼び方 例: 市民 / 町民 / 村民 / 県民 */
+    residentShortLabel: `${municipalityKind}民`,
     /**
      * 会期スケジュール（DBの定例会に加えて、トップの開会ステータスに使用）
      * 例: { name: "令和8年第4回", start_date: "2026-11-30", end_date: "2026-12-14" }
@@ -72,7 +101,7 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
     catchphrase: interviewTone.catchphrase,
     subCatchphrase: "むずかしい議会をわかりやすく。",
     keywords: [
-      "みらいぎかいっち",
+      brandName,
       cityName,
       councilName,
       "議案",
@@ -86,7 +115,7 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
     councilBillsDetailUrl: pick(env.councilBillsDetailUrl, ""),
     /** AI情報収集のプロンプトで使う会派名の例 */
     councilFactionExamples: "自民党、公明党、共産党、立憲民主党等",
-    twitterHashtag: "みらいぎかいっち", // # なし
+    twitterHashtag: brandName, // # なし
     /** 公開用のOGP画像・アイコン（web/public からの相対パス。自治体ごとに差し替える） */
     assets: {
       ogpImage: "/ogp-default.png",
@@ -101,8 +130,8 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
       aboutNote: "",
       /** AGPL-3.0: 公開サイトのソースコード（フォーク先のリポジトリURLに変更する）。フッターにリンク表示 */
       github: "https://github.com/shiosasa/mirai-gikai-template",
-      /** 地域ポータルサイトのURL（空の場合は非表示） */
-      localPortal: "",
+      /** 全国「地方版みらい議会」リンク集のURL（空にすると非表示） */
+      localPortal: "https://mirai-gikai-portal.vercel.app/",
       /** 運営元（チームみらい）の紹介・寄附ページ。showTeamMiraiSection が true のときのみ使用 */
       teamAbout: "https://team-mir.ai/about",
       donation: "https://team-mir.ai/support/donation",
@@ -128,6 +157,15 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
     /** AIインタビュー（聞き役AI）の口調設定。NEXT_PUBLIC_INTERVIEW_TONE で切り替え */
     interviewTone,
     /**
+     * 記録の掲載範囲の注記（議員・市長・会見・FAQなどに表示）
+     * since: 掲載開始 例「令和8年」 / before: 掲載しない期間 例「令和7年以前」
+     * サイトの運用開始に合わせて NEXT_PUBLIC_RECORDS_SINCE / NEXT_PUBLIC_RECORDS_BEFORE で変更する
+     */
+    records: {
+      since: pick(env.recordsSince, "令和8年"),
+      before: pick(env.recordsBefore, "令和7年以前"),
+    },
+    /**
      * AI機能の有効/無効設定
      * 本番環境のコスト管理のため、機能ごとにオン/オフを切り替えられます。
      */
@@ -151,12 +189,15 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
 // NEXT_PUBLIC_* は Next.js がビルド時に静的置換するため、参照は個別に記述する
 export const siteConfig = createSiteConfig({
   siteName: process.env.NEXT_PUBLIC_SITE_NAME,
+  brandName: process.env.NEXT_PUBLIC_SITE_BRAND_NAME,
   siteDescription: process.env.NEXT_PUBLIC_SITE_DESCRIPTION,
   cityName: process.env.NEXT_PUBLIC_CITY_NAME,
   councilName: process.env.NEXT_PUBLIC_COUNCIL_NAME,
   councilBaseUrl: process.env.NEXT_PUBLIC_COUNCIL_BASE_URL,
   councilBillsDetailUrl: process.env.NEXT_PUBLIC_COUNCIL_BILLS_URL,
   interviewTone: process.env.NEXT_PUBLIC_INTERVIEW_TONE,
+  recordsSince: process.env.NEXT_PUBLIC_RECORDS_SINCE,
+  recordsBefore: process.env.NEXT_PUBLIC_RECORDS_BEFORE,
 });
 
 export type SiteConfig = typeof siteConfig;

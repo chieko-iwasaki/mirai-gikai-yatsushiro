@@ -5,7 +5,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site.config";
 
 export const metadata = {
-  title: `本会議 | ${siteConfig.siteName}`,
+  title: `本会議`,
 };
 
 export default async function PlenaryPage() {

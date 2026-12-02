@@ -7,7 +7,7 @@ import { NewPostBadge } from "@/features/new-posts/client/components/new-post-pr
 import { siteConfig } from "@/config/site.config";
 
 export const metadata = {
-  title: `委員会 | ${siteConfig.siteName}`,
+  title: `委員会`,
 };
 
 interface CommitteeDetailPageProps {

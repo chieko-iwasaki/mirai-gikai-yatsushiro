@@ -5,7 +5,7 @@ import { buildMayorTitle } from "@/features/politicians/shared/utils/mayor-title
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: `市長紹介 | ${siteConfig.siteName}`,
+  title: `${siteConfig.mayorLabel}紹介`,
   description: `${buildMayorTitle(siteConfig.cityName, siteConfig.mayorLabel)}のプロフィール、議会への提案理由、記者会見を紹介します。`,
 };
 

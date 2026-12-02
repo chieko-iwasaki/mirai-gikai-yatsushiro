@@ -4,7 +4,7 @@ import NextTopLoader from "nextjs-toploader";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
-import { siteConfig } from "@/config/site.config";
+import { getAdminSiteName } from "@/features/homepage/server/loaders/get-admin-site-name";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,17 +16,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const isDev = process.env.NODE_ENV === "development";
-
-export const metadata: Metadata = {
-  title: `${siteConfig.siteName} Admin`,
-  description: `${siteConfig.siteName}の管理者向けダッシュボード`,
-  icons: {
-    icon: isDev
-      ? "/icons/pwa/icon_dev_192_v3.png"
-      : "/icons/pwa/icon_android_192.png",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { siteTitle } = await getAdminSiteName();
+  return {
+    title: `${siteTitle} Admin`,
+    description: `${siteTitle}の管理者向けダッシュボード`,
+    icons: { icon: "/icons/pwa/icon_default.svg" },
+  };
+}
 
 export default function RootLayout({
   children,

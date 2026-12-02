@@ -210,7 +210,7 @@ export const SAMPLE_GENERAL_QUESTIONS: QuestionBrowserItem[] = [
           {
             id: "ex-3-1-2",
             speakerRole: "executive",
-            speakerLabel: "市長",
+            speakerLabel: siteConfig.mayorLabel,
             turnType: "答弁",
             summary:
               "利用実績が好調な地区から順次運行日数を増やし、来年度は新たに2地区で実証を開始します。",
@@ -320,7 +320,7 @@ export function attachPrototypeAvatars(
           avatarUrl:
             turn.speakerRole === "questioner"
               ? questionerAvatar
-              : turn.speakerLabel === "市長"
+              : turn.speakerLabel === siteConfig.mayorLabel
                 ? (mayorImageUrl ?? null)
                 : null,
         })),
@@ -433,7 +433,7 @@ export function mapSupabaseQuestionsToPrototype(
           topic.answerer_role,
           topic.answerer_name
         );
-        const isMayor = topic.answerer_role.includes("市長");
+        const isMayor = topic.answerer_role.includes(siteConfig.mayorLabel);
 
         return {
           id: `${row.id}-topic-${index + 1}`,

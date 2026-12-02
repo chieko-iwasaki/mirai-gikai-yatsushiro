@@ -82,4 +82,28 @@ describe("画面文言の組み立て", () => {
     expect(buildChatWelcomeMessage(standard, null)).toContain("この取り組み");
     expect(buildChatWelcomeMessage(standard, "条例")).toContain("「条例」");
   });
+
+  it("ボタン等の画面文言は口調ごとに用意され、標準語に方言が混ざらない", () => {
+    const dialectWords = /みらん|ちょる|けん|っち|しよん/;
+    for (const key of [
+      "talkButtonLabel",
+      "talkBadgeLabel",
+      "chatGeneratingLabel",
+    ] as const) {
+      expect(oita[key]).toBeTruthy();
+      expect(standard[key]).toBeTruthy();
+      expect(standard[key]).not.toMatch(dialectWords);
+    }
+    expect(oita.talkButtonLabel).toContain("話してみらん");
+  });
+
+  it("「市民の声」の見出しは自治体の種類に合わせて置換される", () => {
+    const localized = localizeTone(standard, {
+      resident: "○○町民",
+      residentShort: "町民",
+      councilName: "○○町議会",
+      cityName: "○○町",
+    });
+    expect(localized.citizenVoiceHeading).toBe("町民の声");
+  });
 });

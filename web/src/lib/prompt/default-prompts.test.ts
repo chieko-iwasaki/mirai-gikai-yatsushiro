@@ -49,6 +49,16 @@ describe("getDefaultPrompt", () => {
     expect(prompt.content).toContain("○○市予算案");
   });
 
+  it("サイト名を渡すと、プロンプトにそのサイト名が入る", () => {
+    const prompt = getDefaultPrompt(
+      "top-chat-system",
+      { billSummary: "" },
+      "みらい議会＠△△町"
+    );
+    expect(prompt.content).toContain("「みらい議会＠△△町」");
+    expect(prompt.content).not.toContain(siteConfig.siteName);
+  });
+
   it("未知のプロンプト名の場合は標準の議案プロンプトにフォールバックする", () => {
     const prompt = getDefaultPrompt("unknown-prompt");
     expect(prompt.content).toContain(siteConfig.siteName);

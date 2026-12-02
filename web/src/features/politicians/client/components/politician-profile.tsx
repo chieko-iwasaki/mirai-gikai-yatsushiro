@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site.config";
 import type { Politician } from "@/features/politicians/shared/types/politician";
 
 interface PoliticianProfileProps {
@@ -19,7 +20,7 @@ export function PoliticianProfile({ politician }: PoliticianProfileProps) {
         className="inline-flex items-center gap-1 text-sm text-mirai-text-secondary hover:text-primary transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
-        市長・議員紹介へ戻る
+        {siteConfig.mayorLabel}・議員紹介へ戻る
       </Link>
 
       <div className="bg-white border border-mirai-border rounded-2xl p-6 shadow-xs space-y-6">

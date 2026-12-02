@@ -1,6 +1,7 @@
 import type { Langfuse } from "langfuse";
 import { env } from "@/lib/env";
 import { getDefaultPrompt } from "../default-prompts";
+import { getSiteTitle } from "../get-site-title";
 import type { PromptProvider } from "../interface/prompt-provider";
 import type { CompiledPrompt, PromptVariables } from "../interface/types";
 import { compilePrompt } from "../shared/compile-prompt";
@@ -22,7 +23,7 @@ export class LangfusePromptProvider implements PromptProvider {
         `[Langfuse] Failed to fetch prompt "${name}", falling back to default built-in prompt:`,
         error
       );
-      return getDefaultPrompt(name, variables);
+      return getDefaultPrompt(name, variables, await getSiteTitle());
     }
   }
 

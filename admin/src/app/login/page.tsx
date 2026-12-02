@@ -1,9 +1,10 @@
 import { Suspense } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { siteConfig } from "@/config/site.config";
+import { getAdminSiteName } from "@/features/homepage/server/loaders/get-admin-site-name";
 import { LoginForm } from "@/features/auth/client/components/login-form";
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  const { siteTitle } = await getAdminSiteName();
   return (
     <div className="min-h-dvh flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 p-4">
       <Card className="w-full max-w-md">
@@ -12,7 +13,7 @@ export default function LoginPage() {
             管理者ログイン
           </CardTitle>
           <p className="text-sm text-muted-foreground text-center">
-            {siteConfig.siteName} Admin
+            {siteTitle} Admin
           </p>
         </CardHeader>
         <CardContent>
@@ -22,7 +23,7 @@ export default function LoginPage() {
 
           <div className="mt-6 text-center">
             <p className="text-xs text-muted-foreground">
-              © 2025 {siteConfig.siteName}. All rights reserved.
+              © 2025 {siteTitle}. All rights reserved.
             </p>
           </div>
         </CardContent>

@@ -10,6 +10,7 @@ import {
   shareOnTwitter,
 } from "@/features/bills/client/utils/share-handlers";
 import { siteConfig } from "@/config/site.config";
+import { useSiteAppearance } from "@/features/site-appearance/client/components/site-appearance-provider";
 
 interface BillShareModalProps {
   isOpen: boolean;
@@ -26,6 +27,7 @@ export function BillShareModal({
   shareUrl,
   thumbnailUrl,
 }: BillShareModalProps) {
+  const { siteTitle } = useSiteAppearance();
   if (!isOpen) return null;
 
   // 共有ボタンの設定
@@ -55,7 +57,7 @@ export function BillShareModal({
     {
       name: "共有",
       iconPath: "/icons/share-general.png",
-      onClick: () => shareNative(shareMessage, shareUrl),
+      onClick: () => shareNative(shareMessage, shareUrl, siteTitle),
       className: "md:hidden",
     },
   ];

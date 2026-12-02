@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "../config/site-config";
+import { resolveCouncilActivityStatus } from "./session-status";
 import {
   createHomepageFields,
   homepageDefaults,
   homepageGuide,
   homepageKeys,
+  isCitySectionVisible,
   isHomepageUrl,
   parseHomepageContent,
   parseHomepageRevision,
@@ -13,7 +15,7 @@ import {
 describe("homepage content", () => {
   it("accepts every existing field and preserves the initial content", () => {
     expect(parseHomepageContent(homepageDefaults)).toEqual(homepageDefaults);
-    expect(homepageKeys).toHaveLength(52);
+    expect(homepageKeys).toHaveLength(66);
   });
   it("derives default texts from siteConfig without municipality literals", () => {
     expect(homepageDefaults.heroBadge).toContain(siteConfig.cityName);
@@ -21,11 +23,24 @@ describe("homepage content", () => {
     expect(homepageDefaults.councilTitle).toBe(
       siteConfig.interviewTone.homeAgendaHeading
     );
-    expect(homepageDefaults.aboutBadge).toContain(siteConfig.siteName);
+    expect(homepageDefaults.aboutBadge).toBe("{siteName}とは");
+    expect(homepageDefaults.siteBrandName).toBe(siteConfig.brandName);
+  });
+  it("旧データの siteTitle はサイト名として読み替え、「＠自治体名」は取り除く", () => {
+    const { siteBrandName: _omit, ...rest } = homepageDefaults;
+    const parsed = parseHomepageContent({
+      ...rest,
+      siteTitle: "みらい議会＠由布市",
+    });
+    expect(parsed.siteBrandName).toBe("みらい議会");
+    expect(
+      parseHomepageContent({ ...homepageDefaults, siteBrandName: "ほげ@町" })
+        .siteBrandName
+    ).toBe("ほげ");
   });
   it("builds fields for another municipality and keeps them parseable", () => {
     const fields = createHomepageFields({
-      siteName: "みらいぎかいっち＠△△町",
+      brandName: "みらいぎかいっち",
       cityName: "△△町",
       councilName: "△△町議会",
       catchphrase: "△△町議会、いま何してる？",
@@ -65,6 +80,86 @@ describe("homepage content", () => {
     { ...homepageDefaults, sessionStatusStartDate: "2026-1-1" },
   ])("rejects malformed or unknown-keyed values", (input) => {
     expect(() => parseHomepageContent(input)).toThrow();
+  });
+  it("画像欄を空にすると標準画像に戻す", () => {
+    const result = parseHomepageContent({
+      ...homepageDefaults,
+      heroImage: "",
+    });
+    expect(result.heroImage).toBe(homepageDefaults.heroImage);
+  });
+  it("会期の初期値は空で、空のままでも保存でき、トップには「次回定例会未定」と出る", () => {
+    expect(homepageDefaults.sessionStatusName).toBe("");
+    expect(homepageDefaults.sessionStatusStartDate).toBe("");
+    const parsed = parseHomepageContent({
+      ...homepageDefaults,
+      sessionStatusName: "",
+      sessionStatusStartDate: "",
+      sessionStatusEndDate: "",
+    });
+    expect(resolveCouncilActivityStatus(parsed).label).toBe(
+      "閉会中（次回定例会未定）"
+    );
+    expect(() =>
+      parseHomepageContent({
+        ...homepageDefaults,
+        sessionStatusStartDate: "2026/11/30",
+      })
+    ).toThrow();
+  });
+  it("「まちの紹介」の表示スイッチは既定で表示、true/false 以外は受け付けない", () => {
+    expect(homepageDefaults.citySectionVisible).toBe("true");
+    expect(isCitySectionVisible(homepageDefaults)).toBe(true);
+    const hidden = parseHomepageContent({
+      ...homepageDefaults,
+      citySectionVisible: "false",
+    });
+    expect(hidden.citySectionVisible).toBe("false");
+    expect(isCitySectionVisible(hidden)).toBe(false);
+    // 空欄や古いデータ（項目なし）は「表示」のまま
+    expect(
+      parseHomepageContent({ ...homepageDefaults, citySectionVisible: "" })
+        .citySectionVisible
+    ).toBe("true");
+    const { citySectionVisible: _removed, ...old } = homepageDefaults;
+    expect(isCitySectionVisible(parseHomepageContent(old))).toBe(true);
+    expect(() =>
+      parseHomepageContent({ ...homepageDefaults, citySectionVisible: "no" })
+    ).toThrow();
+  });
+  it("アイコン・共有画像・運営者・議会URLの既定値があり、リンクは空欄にできる", () => {
+    expect(homepageDefaults.siteIcon).toBeTruthy();
+    expect(homepageDefaults.ogpImage).toBeTruthy();
+    expect(homepageDefaults.operatorName).toBeTruthy();
+    const parsed = parseHomepageContent({
+      ...homepageDefaults,
+      siteIcon: "",
+      operatorContactUrl: "",
+      councilBaseUrl: "https://www.example.lg.jp/",
+    });
+    expect(parsed.siteIcon).toBe(homepageDefaults.siteIcon);
+    expect(parsed.operatorContactUrl).toBe("");
+    expect(parsed.councilBaseUrl).toBe("https://www.example.lg.jp/");
+    expect(() =>
+      parseHomepageContent({ ...homepageDefaults, councilBaseUrl: "javascript:1" })
+    ).toThrow();
+    expect(() =>
+      parseHomepageContent({ ...homepageDefaults, operatorName: "" })
+    ).toThrow();
+  });
+  it("サイト名・シンボル・色の既定値があり、色は #RRGGBB だけ受け付ける", () => {
+    expect(homepageDefaults.siteBrandName).toBeTruthy();
+    expect(homepageDefaults.siteSymbol).toBe("/illustrations/site-symbol.svg");
+    expect(
+      parseHomepageContent({ ...homepageDefaults, brandColor: "#2266cc" })
+        .brandColor
+    ).toBe("#2266cc");
+    expect(
+      parseHomepageContent({ ...homepageDefaults, brandColor: "" }).brandColor
+    ).toBe(homepageDefaults.brandColor);
+    expect(() =>
+      parseHomepageContent({ ...homepageDefaults, brandColor: "blue" })
+    ).toThrow();
   });
   it("accepts empty object (old DB data) and fills defaults for missing fields", () => {
     const result = parseHomepageContent({});

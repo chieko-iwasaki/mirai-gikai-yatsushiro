@@ -1,5 +1,6 @@
 import { ChevronDown, ExternalLink, FileText } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site.config";
 import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import { formatDateJST } from "@/lib/utils/date";
 import { getHttpUrl } from "@/lib/utils/external-url";
@@ -23,7 +24,9 @@ export function MayorConferenceArchive({ conferences }: Props) {
           記者会見アーカイブ
         </h2>
         <p className="mt-2 text-sm leading-6 text-mirai-text-secondary">
-          市長の記者会見を、開催日の新しい順に紹介します（令和8年からの記録のみ掲載しており、令和7年以前の記録は掲載していません）。
+          {siteConfig.mayorLabel}の記者会見を、開催日の新しい順に紹介します（
+          {siteConfig.records.since}からの記録のみ掲載しており、
+          {siteConfig.records.before}の記録は掲載していません）。
         </p>
       </div>
       {conferences.length === 0 ? (

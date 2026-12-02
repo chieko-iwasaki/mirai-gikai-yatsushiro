@@ -1,3 +1,5 @@
+"use client";
+
 import {
   type HomepageContent,
   homepageDefaults,
@@ -6,6 +8,8 @@ import { ExternalLink, Github } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site.config";
+import { useSiteAppearance } from "@/features/site-appearance/client/components/site-appearance-provider";
+import { SiteTitle } from "@/features/site-appearance/client/components/site-symbol";
 import { LinkButton } from "./link-button";
 
 export function About({
@@ -13,6 +17,8 @@ export function About({
 }: {
   content?: HomepageContent;
 }) {
+  const { operatorName, operatorContactUrl, brandName, sourceCodeUrl } =
+    useSiteAppearance();
   return (
     <div className="py-10">
       <div className="flex flex-col gap-4">
@@ -37,9 +43,9 @@ export function About({
             </p>
           </div>
 
-          <details className="group rounded-xl border border-pink-300 bg-pink-100 p-4 text-sm text-mirai-text-secondary">
+          <details className="group rounded-xl border border-home-hero-border bg-home-hero-base p-4 text-sm text-mirai-text-secondary">
             <summary className="cursor-pointer list-none text-sm font-bold leading-snug text-home-about-title">
-              みらいぎかいっちの目的とポリシー
+              {brandName}の目的とポリシー
               <span className="mt-0.5 block text-xs sm:text-sm">
                 （
                 {siteConfig.interviewTone.dialectName
@@ -72,21 +78,19 @@ export function About({
                 </li>
                 <li>
                   <strong>対話の活用：</strong>
-                  インタビュー内容は、市政への提言や公開データとして活用する場合があります。
+                  インタビュー内容は、{siteConfig.municipalityKind}
+                  政への提言や公開データとして活用する場合があります。
                 </li>
                 <li>
                   <strong>情報の正確性：</strong>
                   AIを使って情報を整理しています。正確な情報は
                   {siteConfig.councilName}の公式資料をご確認ください。
                 </li>
-                {siteConfig.externalLinks.github && (
+                {sourceCodeUrl && (
                   <li>
                     <strong>GitHub：</strong>
                     本サイトのソースコードはGitHub（
-                    {siteConfig.externalLinks.github.replace(
-                      /^https?:\/\//,
-                      ""
-                    )}
+                    {sourceCodeUrl.replace(/^https?:\/\//, "")}
                     ）にて公開しています。
                   </li>
                 )}
@@ -117,14 +121,14 @@ export function About({
               </>
             )}
             <div className="flex flex-wrap gap-2">
-              {siteConfig.externalLinks.github && (
+              {sourceCodeUrl && (
                 <Button
                   asChild
                   variant="outline"
                   className="h-auto w-fit rounded-full px-5 py-2.5"
                 >
                   <a
-                    href={siteConfig.externalLinks.github}
+                    href={sourceCodeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2"
@@ -152,7 +156,8 @@ export function About({
                 height: 25,
               }}
             >
-              {siteConfig.siteName}とは
+              <SiteTitle />
+              とは
             </LinkButton>
           )}
 
@@ -198,14 +203,18 @@ export function About({
                   ご意見や不具合等がございましたら党公式への連絡ではなく、
                   <br />
                   開発者の　
-                  <Link
-                    href={siteConfig.operator.contactUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline underline-offset-2 hover:opacity-70 transition-opacity"
-                  >
-                    {siteConfig.operator.name}
-                  </Link>
+                  {operatorContactUrl ? (
+                    <Link
+                      href={operatorContactUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-2 hover:opacity-70 transition-opacity"
+                    >
+                      {operatorName}
+                    </Link>
+                  ) : (
+                    operatorName
+                  )}
                   　にご連絡お願いします。
                 </p>
               </div>

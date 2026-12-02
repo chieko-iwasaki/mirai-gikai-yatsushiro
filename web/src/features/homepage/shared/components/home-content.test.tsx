@@ -14,9 +14,49 @@ import { siteConfig } from "@/config/site.config";
 describe("editable homepage rendering", () => {
   it("uses every editable field on its intended public surface", () => {
     for (const key of homepageKeys) {
+      // サイト全体の見た目・運営設定（表示名・シンボル・色・アイコン・共有画像・運営者・議会URL）は
+      // トップ本体ではなく共通レイアウトや各ページで使う
+      if (
+        [
+          "siteBrandName",
+          "siteSymbol",
+          "brandColor",
+          "siteIcon",
+          "ogpImage",
+          "operatorName",
+          "operatorContactUrl",
+          "sourceCodeUrl",
+          "councilBaseUrl",
+          "councilBillsUrl",
+          // 表示/非表示のスイッチ（true/false）は文言ではないので対象外
+          "citySectionVisible",
+        ].includes(key)
+      ) {
+        continue;
+      }
+      if (key === "sessionStatusName") {
+        // 会期名は開始日と一緒に入っているときだけ表示される
+        const named = {
+          ...homepageDefaults,
+          sessionStatusName: "homepage-test-sessionStatusName",
+          sessionStatusStartDate: "2026-11-30",
+          sessionStatusEndDate: "2026-12-14",
+        };
+        expect(
+          renderToStaticMarkup(
+            <CurrentCouncilSession
+              currentSession={null}
+              nextSession={null}
+              content={named}
+            />
+          )
+        ).toContain("homepage-test-sessionStatusName");
+        continue;
+      }
       if (key === "sessionStatusStartDate" || key === "sessionStatusEndDate") {
         const sessionContent = {
           ...homepageDefaults,
+          sessionStatusName: "令和8年第4回定例会",
           sessionStatusStartDate: "2026-11-30",
           sessionStatusEndDate: "2026-12-14",
         };
@@ -58,6 +98,7 @@ describe("editable homepage rendering", () => {
           <HomeCouncilHeading content={content} />
           {(
             [
+              "bills",
               "questions",
               "topics",
               "committees",
@@ -69,7 +110,9 @@ describe("editable homepage rendering", () => {
               key={kind}
               kind={kind}
               content={content}
-              sessionSlug={key === "questionsUrl" ? undefined : "r8"}
+              sessionSlug={
+                key === "questionsUrl" || key === "billsUrl" ? undefined : "r8"
+              }
             />
           ))}
           <CityIntroduction content={content} />
@@ -103,6 +146,32 @@ describe("editable homepage rendering", () => {
     );
     expect(html).toContain(siteConfig.externalLinks.localPortal);
     expect(html).toContain("AIを使って情報を整理しています");
+  });
+  it("議案バナーは最新会期の議案一覧へ自動でつながり、会期もリンク先もないときは出ない", () => {
+    const withSession = renderToStaticMarkup(
+      <HomeGuideBanner
+        kind="bills"
+        content={homepageDefaults}
+        sessionSlug="r8-1-teirei"
+      />
+    );
+    expect(withSession).toContain('href="/sessions/r8-1-teirei/bills"');
+    expect(withSession).toContain(homepageDefaults.billsTitle);
+
+    const custom = renderToStaticMarkup(
+      <HomeGuideBanner
+        kind="bills"
+        content={{ ...homepageDefaults, billsUrl: "/sessions/custom/bills" }}
+        sessionSlug="r8-1-teirei"
+      />
+    );
+    expect(custom).toContain('href="/sessions/custom/bills"');
+
+    expect(
+      renderToStaticMarkup(
+        <HomeGuideBanner kind="bills" content={homepageDefaults} />
+      )
+    ).toBe("");
   });
   it("retains latest-session links and safely renders text rather than HTML", () => {
     const html = renderToStaticMarkup(

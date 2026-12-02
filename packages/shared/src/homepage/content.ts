@@ -1,4 +1,6 @@
 import { siteConfig } from "../config/site-config";
+import { DEFAULT_BRAND_COLOR, isBrandColor } from "./brand-palette";
+import { normalizeBrandName } from "./site-name";
 
 type Field = {
   section: string;
@@ -10,29 +12,35 @@ type Field = {
     | "link"
     | "optional-link"
     | "optional-text"
-    | "date";
+    | "date"
+    | "optional-date"
+    | "toggle"
+    | "color";
   value: string;
 };
 
 /** 画像の既定値（自治体ごとに管理画面から差し替える） */
 export const HOMEPAGE_PLACEHOLDER_IMAGE = "/img/placeholder-photo.png";
 
+/** サイトのシンボル（ヘッダー・フッター・お知らせ見出しに表示）の既定画像 */
+export const DEFAULT_SITE_SYMBOL = "/illustrations/site-symbol.svg";
+
+const APPEARANCE_SECTION = "サイト全体の見た目";
+const OPERATION_SECTION = "サイト運営・外部リンク";
+
 export type HomepageMunicipality = {
-  siteName: string;
+  /** サイト名（ブランド名）。「サイト名＠自治体名」の「サイト名」の部分 */
+  brandName: string;
   cityName: string;
   councilName: string;
   catchphrase: string;
   subCatchphrase: string;
   homeAgendaHeading: string;
-  /** 会期ステータスの初期値に使う直近の会期（未指定なら例示の値） */
+  /** 会期ステータスの初期値に使う直近の会期（未指定なら空。トップには「閉会中（次回定例会未定）」と出る） */
   session?: { name: string; startDate: string; endDate: string };
 };
 
-const FALLBACK_SESSION = {
-  name: "令和8年第4回定例会",
-  startDate: "2026-11-30",
-  endDate: "2026-12-14",
-};
+const EMPTY_SESSION = { name: "", startDate: "", endDate: "" };
 
 /**
  * トップページの既定文言を自治体設定から組み立てる。
@@ -40,17 +48,79 @@ const FALLBACK_SESSION = {
  */
 export function createHomepageFields(municipality: HomepageMunicipality) {
   const {
-    siteName,
+    brandName,
     cityName,
     councilName,
     catchphrase,
     subCatchphrase,
     homeAgendaHeading,
   } = municipality;
-  const session = municipality.session ?? FALLBACK_SESSION;
+  const session = municipality.session ?? EMPTY_SESSION;
   const citySection = `${cityName}紹介`;
 
   return {
+    siteBrandName: {
+      section: APPEARANCE_SECTION,
+      label:
+        "サイト名（例: みらいぎかいっち。「＠自治体名」は自動で付き、ヘッダー・ブラウザのタブ・フッター・各ページの文章など、サイト全体が一斉に変わります）",
+      kind: "text",
+      value: brandName,
+    },
+    siteSymbol: {
+      section: APPEARANCE_SECTION,
+      label: "シンボル画像（ヘッダー左の小さな絵。正方形に近いPNG・WebP推奨）",
+      kind: "image",
+      value: DEFAULT_SITE_SYMBOL,
+    },
+    brandColor: {
+      section: APPEARANCE_SECTION,
+      label: "サイト全体の色（ボタン・見出し・背景のもとになる1色）",
+      kind: "color",
+      value: DEFAULT_BRAND_COLOR,
+    },
+    siteIcon: {
+      section: APPEARANCE_SECTION,
+      label: "ブラウザのタブのアイコン（正方形のPNG・SVGなど）",
+      kind: "image",
+      value: siteConfig.assets.icon,
+    },
+    ogpImage: {
+      section: APPEARANCE_SECTION,
+      label: "SNSで共有されたときに表示される画像（横長 1200×630 推奨）",
+      kind: "image",
+      value: siteConfig.assets.ogpImage,
+    },
+    operatorName: {
+      section: OPERATION_SECTION,
+      label: "運営者名（フッター・利用規約・お問い合わせ先に表示）",
+      kind: "text",
+      value: siteConfig.operator.name,
+    },
+    operatorContactUrl: {
+      section: OPERATION_SECTION,
+      label: "運営者への連絡先URL（空欄でリンクなし）",
+      kind: "optional-link",
+      value: siteConfig.operator.contactUrl,
+    },
+    councilBaseUrl: {
+      section: OPERATION_SECTION,
+      label: "議会の公式サイトのURL（空欄でリンクなし）",
+      kind: "optional-link",
+      value: siteConfig.councilBaseUrl,
+    },
+    councilBillsUrl: {
+      section: OPERATION_SECTION,
+      label: "議会の議案・議決結果ページのURL（空欄でリンクなし）",
+      kind: "optional-link",
+      value: siteConfig.councilBillsDetailUrl,
+    },
+    sourceCodeUrl: {
+      section: OPERATION_SECTION,
+      label:
+        "ソースコード（GitHub）のURL。TOPとフッターに表示（AGPLの条件のため、フォーク先のURLにしてください。空欄でリンクなし）",
+      kind: "optional-link",
+      value: siteConfig.externalLinks.github,
+    },
     heroBadge: {
       section: "メイン画像・文章",
       label: "肩書き",
@@ -87,6 +157,24 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
       kind: "text",
       value: homeAgendaHeading,
     },
+    billsTitle: {
+      section: "案内バナー",
+      label: "議案の見出し",
+      kind: "text",
+      value: "議案",
+    },
+    billsDescription: {
+      section: "案内バナー",
+      label: "議案の説明",
+      kind: "body",
+      value: "議会に提出された議案を、暮らしへの影響などからわかりやすく解説します",
+    },
+    billsUrl: {
+      section: "案内バナー",
+      label: "議案のリンク先（空欄で最新会期の議案一覧に自動設定）",
+      kind: "optional-link",
+      value: "",
+    },
     questionsTitle: {
       section: "案内バナー",
       label: "一般質問の見出し",
@@ -97,7 +185,7 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
       section: "案内バナー",
       label: "一般質問の説明",
       kind: "body",
-      value: "議員が市長や担当部局に質問した内容をわかりやすく解説します",
+      value: `議員が${siteConfig.mayorLabel}や担当部局に質問した内容をわかりやすく解説します`,
     },
     questionsUrl: {
       section: "案内バナー",
@@ -143,19 +231,19 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
     },
     politiciansTitle: {
       section: "案内バナー",
-      label: "市長・議員紹介の見出し",
+      label: `${siteConfig.mayorLabel}・議員紹介の見出し`,
       kind: "text",
-      value: "市長・議員紹介",
+      value: `${siteConfig.mayorLabel}・議員紹介`,
     },
     politiciansDescription: {
       section: "案内バナー",
-      label: "市長・議員紹介の説明",
+      label: `${siteConfig.mayorLabel}・議員紹介の説明`,
       kind: "body",
       value: `${cityName}の首長と${councilName}の議員を紹介します`,
     },
     politiciansUrl: {
       section: "案内バナー",
-      label: "市長・議員紹介のリンク先",
+      label: `${siteConfig.mayorLabel}・議員紹介のリンク先`,
       kind: "link",
       value: "/politicians",
     },
@@ -176,6 +264,12 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
       label: "予算ビューのリンク先（空欄で非表示）",
       kind: "optional-link",
       value: "",
+    },
+    citySectionVisible: {
+      section: citySection,
+      label: `トップページに「${cityName}紹介」（花・木・観光・グルメなど）を表示する`,
+      kind: "toggle",
+      value: "true",
     },
     cityBadge: {
       section: citySection,
@@ -205,7 +299,7 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
       section: citySection,
       label: "花の見出し",
       kind: "text",
-      value: "市の花",
+      value: `${siteConfig.municipalityKind}の花`,
     },
     flowerImage: {
       section: citySection,
@@ -235,7 +329,7 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
       section: citySection,
       label: "木の見出し",
       kind: "text",
-      value: "市の木",
+      value: `${siteConfig.municipalityKind}の木`,
     },
     treeDescription: {
       section: citySection,
@@ -307,13 +401,13 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
     },
     citySourceLabel: {
       section: "観光・グルメ",
-      label: "市の公式出典の表示名",
+      label: `${siteConfig.municipalityKind}の公式出典の表示名`,
       kind: "text",
       value: `${cityName}のあらまし（公式）`,
     },
     citySourceUrl: {
       section: "観光・グルメ",
-      label: "市の公式出典のリンク先（空欄で非表示）",
+      label: `${siteConfig.municipalityKind}の公式出典のリンク先（空欄で非表示）`,
       kind: "optional-link",
       value: "",
     },
@@ -325,9 +419,9 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
     },
     aboutBadge: {
       section: "サイト紹介",
-      label: "サイト紹介ラベル",
+      label: "サイト紹介ラベル（{siteName} はサイト名＠自治体名に自動で置き換わります）",
       kind: "text",
-      value: `${siteName}とは`,
+      value: "{siteName}とは",
     },
     aboutHeadline: {
       section: "サイト紹介",
@@ -337,26 +431,27 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
     },
     aboutDescription: {
       section: "サイト紹介",
-      label: "サイト紹介文",
+      label: "サイト紹介文（{siteName} はサイト名＠自治体名に自動で置き換わります）",
       kind: "body",
-      value: `${siteName}は、${councilName}を暮らしの視点でやさしく伝えるプラットフォームです。市民の暮らしと政治が近づくように、わかりやすく整えて発信していきます。`,
+      value: `{siteName}は、${councilName}を暮らしの視点でやさしく伝えるプラットフォームです。${siteConfig.residentShortLabel}の暮らしと政治が近づくように、わかりやすく整えて発信していきます。`,
     },
     sessionStatusName: {
       section: "議会の活動ステータス",
-      label: "会期名（例: 令和8年第4回定例会、令和8年第1回臨時会）",
-      kind: "text",
+      label:
+        "会期名（例: 令和8年第4回定例会。空欄のときは「閉会中（次回定例会未定）」と表示）",
+      kind: "optional-text",
       value: session.name,
     },
     sessionStatusStartDate: {
       section: "議会の活動ステータス",
       label: "会期開始日（YYYY-MM-DD）",
-      kind: "date",
+      kind: "optional-date",
       value: session.startDate,
     },
     sessionStatusEndDate: {
       section: "議会の活動ステータス",
       label: "会期終了日（YYYY-MM-DD）",
-      kind: "date",
+      kind: "optional-date",
       value: session.endDate,
     },
     sessionStatusCustomText: {
@@ -371,7 +466,7 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
 const configuredSession = siteConfig.councilSchedule[0];
 
 export const homepageFields = createHomepageFields({
-  siteName: siteConfig.siteName,
+  brandName: siteConfig.brandName,
   cityName: siteConfig.cityName,
   councilName: siteConfig.councilName,
   catchphrase: siteConfig.catchphrase,
@@ -424,39 +519,70 @@ export function parseHomepageContent(input: unknown): HomepageContent {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     throw new Error("トップページの入力形式が不正です");
   }
-  const entries = Object.entries(input);
+  // 以前の保存データ（サイトの表示名 siteTitle）は、サイト名 siteBrandName として読み替える
+  const source: Record<string, unknown> = { ...input };
+  if (Object.hasOwn(source, "siteTitle")) {
+    if (!Object.hasOwn(source, "siteBrandName")) {
+      source.siteBrandName = source.siteTitle;
+    }
+    delete source.siteTitle;
+  }
+  const entries = Object.entries(source);
   if (entries.some(([key]) => !Object.hasOwn(homepageFields, key))) {
     throw new Error("不明なフィールドが含まれています。再読み込みしてください");
   }
   const content = { ...homepageDefaults };
   for (const key of homepageKeys) {
     const field: Field = homepageFields[key];
-    const raw: unknown = Reflect.get(input, key);
+    const raw: unknown = Reflect.get(source, key);
     // 旧DBデータに新フィールドが存在しない場合はデフォルト値のまま使用
     if (raw === undefined) continue;
     if (typeof raw !== "string")
       throw new Error(`${field.label}は文字列で入力してください`);
-    const value = raw.trim();
+    // 「みらいぎかいっち＠自治体名」まで入力されても、自治体名は自動で付くのでサイト名の部分だけにする
+    const value =
+      key === "siteBrandName" ? normalizeBrandName(raw.trim()) : raw.trim();
+    // 画像・色を空にした場合は、公開ページが壊れないよう標準のものに戻す
+    if (!value && (field.kind === "image" || field.kind === "color")) {
+      content[key] = homepageDefaults[key];
+      continue;
+    }
+    // 表示/非表示のスイッチは "true" / "false" だけを受け付ける（空欄は既定の「表示」）
+    if (field.kind === "toggle") {
+      if (value && value !== "true" && value !== "false") {
+        throw new Error(`${field.label}は表示する／しないのどちらかを選んでください`);
+      }
+      content[key] = value || homepageDefaults[key];
+      continue;
+    }
     const limit =
       field.kind === "body"
         ? 5000
         : field.kind === "text" || field.kind === "optional-text"
           ? 200
-          : field.kind === "date"
+          : field.kind === "date" || field.kind === "optional-date"
             ? 20
             : 4000;
     if (
       value.length > limit ||
       (!value &&
         field.kind !== "optional-link" &&
-        field.kind !== "optional-text")
+        field.kind !== "optional-text" &&
+        field.kind !== "optional-date")
     ) {
       throw new Error(`${field.label}は1〜${limit}文字で入力してください`);
     }
-    if (value && field.kind === "date" && !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    if (
+      value &&
+      (field.kind === "date" || field.kind === "optional-date") &&
+      !/^\d{4}-\d{2}-\d{2}$/.test(value)
+    ) {
       throw new Error(
         `${field.label}はYYYY-MM-DD形式（例: 2026-11-30）で入力してください`
       );
+    }
+    if (field.kind === "color" && !isBrandColor(value)) {
+      throw new Error(`${field.label}は #RRGGBB 形式で指定してください`);
     }
     if (
       value &&
@@ -479,9 +605,16 @@ export function parseHomepageRevision(value: unknown): number {
   return value;
 }
 
+/** トップページの「まちの紹介」（このまちのこと）を表示するか。既定は表示 */
+export function isCitySectionVisible(
+  content: Pick<HomepageContent, "citySectionVisible">
+): boolean {
+  return content.citySectionVisible !== "false";
+}
+
 export function homepageGuide(
   content: HomepageContent,
-  kind: "questions" | "topics" | "committees" | "politicians" | "budget",
+  kind: "bills" | "questions" | "topics" | "committees" | "politicians" | "budget",
   sessionSlug?: string
 ) {
   return {
@@ -491,7 +624,10 @@ export function homepageGuide(
       kind === "questions"
         ? content.questionsUrl ||
           (sessionSlug ? `/sessions/${sessionSlug}/questions` : "")
-        : content[`${kind}Url`],
+        : kind === "bills"
+          ? content.billsUrl ||
+            (sessionSlug ? `/sessions/${sessionSlug}/bills` : "")
+          : content[`${kind}Url`],
   };
 }
 

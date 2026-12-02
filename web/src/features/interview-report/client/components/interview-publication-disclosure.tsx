@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site.config";
+import { useSiteAppearance } from "@/features/site-appearance/client/components/site-appearance-provider";
 
 function CheckListItem({ children }: { children: ReactNode }) {
   return (
@@ -20,10 +21,11 @@ function CheckListItem({ children }: { children: ReactNode }) {
 }
 
 export function InterviewPublicationDisclosure() {
+  const { siteTitle } = useSiteAppearance();
   return (
     <div className="space-y-4">
       <CheckListItem>
-        公開を許可すると、今後{siteConfig.siteName}
+        公開を許可すると、今後{siteTitle}
         にあなたの意見の要約や{siteConfig.cityName}
         とのつながり・賛否などが掲載されることがあります。
       </CheckListItem>

@@ -2,6 +2,7 @@ import "server-only";
 
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { siteConfig } from "@/config/site.config";
 import { getBillById } from "@/features/bills/server/loaders/get-bill-by-id";
 import { PublicStatusSection } from "@/features/interview-report/client/components/public-status-section";
 import { getInterviewReportById } from "@/features/interview-report/server/loaders/get-interview-report-by-id";
@@ -97,7 +98,8 @@ export async function ReportCompletePage({
 
           {/* 活用メッセージ */}
           <p className="text-sm text-gray-800">
-            いただいた声は市政への提言や公開データとして最大限活用します
+            いただいた声は{siteConfig.municipalityKind}
+            政への提言や公開データとして最大限活用します
           </p>
         </div>
       </div>

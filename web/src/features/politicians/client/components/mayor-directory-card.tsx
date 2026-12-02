@@ -2,6 +2,7 @@ import { ArrowRight, BookOpen, Globe, Share2 } from "lucide-react";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
+import { siteConfig } from "@/config/site.config";
 import { getHttpUrl } from "@/lib/utils/external-url";
 import type { MayorProfile } from "../../shared/types/mayor";
 import { calculateAge } from "../../shared/utils/calculate-age";
@@ -38,7 +39,7 @@ export function MayorDirectoryCard({ mayor }: Props) {
         aria-label={
           mayorName
             ? `${mayorName}のプロフィールを見る`
-            : "市長プロフィールを見る"
+            : `${siteConfig.mayorLabel}プロフィールを見る`
         }
         className="block p-5 outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary sm:p-6"
       >
@@ -49,7 +50,7 @@ export function MayorDirectoryCard({ mayor }: Props) {
               alt=""
             />
             <AvatarFallback className="bg-brand-light text-2xl text-mirai-text">
-              {mayorName?.slice(0, 1) ?? "市"}
+              {mayorName?.slice(0, 1) ?? siteConfig.municipalityKind}
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0">
@@ -59,7 +60,7 @@ export function MayorDirectoryCard({ mayor }: Props) {
               </p>
             )}
             <h3 className="mt-1 break-words text-xl font-bold text-mirai-text">
-              {mayorName || "市長プロフィール"}
+              {mayorName || `${siteConfig.mayorLabel}プロフィール`}
             </h3>
             {age !== null && (
               <p className="mt-2 text-sm text-mirai-text-secondary">

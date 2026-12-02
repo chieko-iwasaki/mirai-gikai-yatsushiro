@@ -1,4 +1,5 @@
 import { getDefaultPrompt } from "./default-prompts";
+import { getSiteTitle } from "./get-site-title";
 import type { PromptProvider } from "./interface/prompt-provider";
 import type { CompiledPrompt, PromptVariables } from "./interface/types";
 import { getLangfuseClient } from "./langfuse/client";
@@ -9,7 +10,7 @@ class FallbackPromptProvider implements PromptProvider {
     name: string,
     variables?: PromptVariables
   ): Promise<CompiledPrompt> {
-    return getDefaultPrompt(name, variables);
+    return getDefaultPrompt(name, variables, await getSiteTitle());
   }
 }
 

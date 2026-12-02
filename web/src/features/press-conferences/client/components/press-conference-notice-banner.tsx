@@ -2,6 +2,7 @@
 
 import { ArrowRight, CalendarDays, Megaphone } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site.config";
 import type { PressConference } from "../../shared/types";
 
 type Props = {
@@ -25,7 +26,7 @@ export function PressConferenceNoticeBanner({ pressConference }: Props) {
       <div className="bg-gradient-to-r from-mirai-gradient-start to-mirai-gradient-end px-5 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2 text-primary-accent font-bold text-sm">
           <Megaphone className="w-4 h-4" />
-          市長記者会見 最新情報
+          {siteConfig.mayorLabel}記者会見 最新情報
         </div>
         <div className="flex items-center gap-1.5 text-xs text-primary-accent">
           <CalendarDays className="w-3.5 h-3.5" />

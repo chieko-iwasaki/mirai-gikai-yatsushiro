@@ -8,7 +8,7 @@ import { formatDateJST } from "@/lib/utils/date";
 import { BillDetailShareButton } from "../../../client/components/bill-detail/bill-detail-share-button";
 import { BillStatusBadge } from "../../../client/components/bill-list/bill-status-badge";
 import { BillTag } from "../../../client/components/bill-list/bill-tag";
-import { getBillShareData } from "../../../client/utils/share";
+import { getBillShareData } from "../../loaders/get-bill-share-data";
 import type { BillWithContent } from "../../../shared/types";
 
 interface BillDetailHeaderProps {

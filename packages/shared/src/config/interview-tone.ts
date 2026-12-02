@@ -42,6 +42,12 @@ export type InterviewToneConfig = {
   chatWelcomeMessage: string;
   /** インタビュー画面の初期メッセージの補足 */
   chatWelcomeNote: string;
+  /** 議案カード・記事カードの「話してみる」ボタンの文言 */
+  talkButtonLabel: string;
+  /** インタビュー案内ページ上部のバッジの文言 */
+  talkBadgeLabel: string;
+  /** AIチャットが回答を生成している間の表示 */
+  chatGeneratingLabel: string;
 };
 
 export type InterviewToneId = "standard" | "oita";
@@ -60,7 +66,7 @@ const STANDARD_TONE: InterviewToneConfig = {
   consentPlaceholder: "例：まちが好き",
   nicknameDialogText:
     "AI聞き役がお呼びする名前を入力してください。匿名でも大丈夫です。未入力のときは「{anonymousNickname}」とお呼びします。",
-  citizenVoiceHeading: "市民の声",
+  citizenVoiceHeading: "{residentShort}の声",
   catchphrase: "{councilName}、いま何してる？",
   homeAgendaHeading: "議会で話し合われていること",
   nicknameDialogTitle: "ニックネームを教えてください",
@@ -70,6 +76,9 @@ const STANDARD_TONE: InterviewToneConfig = {
   chatWelcomeMessage:
     "来てくださってありがとうございます！{billTitle}について、気軽にあなたの本音を聞かせてください。",
   chatWelcomeNote: "思ったことをそのままお話しください。",
+  talkButtonLabel: "これをどう思いますか？話してみませんか？",
+  talkBadgeLabel: "ちょっと話してみませんか？",
+  chatGeneratingLabel: "AIが回答を考えています（回答を生成中）...",
 };
 
 const OITA_TONE: InterviewToneConfig = {
@@ -94,7 +103,7 @@ const OITA_TONE: InterviewToneConfig = {
   consentPlaceholder: "例：おおいた好き",
   nicknameDialogText:
     "大分弁AI聞き役がお呼びする名前を入力してな。匿名でもいいんよ。未入力のときは「{anonymousNickname}」ってお呼びするけんな。",
-  citizenVoiceHeading: "市民の声（大分弁のリアルな声）",
+  citizenVoiceHeading: "{residentShort}の声（大分弁のリアルな声）",
   catchphrase: "{councilName}、いま何しよん？",
   homeAgendaHeading: "議会で話し合われよんこと",
   nicknameDialogTitle: "ニックネームを教えてな",
@@ -103,6 +112,9 @@ const OITA_TONE: InterviewToneConfig = {
   chatWelcomeMessage:
     "あ、来てくれてありがとう！{billTitle}について、ざっくばらんにあなたの本音を教えてほしいっちゃ。",
   chatWelcomeNote: "思ったことをそのまま話してくれたらいいけんな。",
+  talkButtonLabel: "これ、どう思う？話してみらん？",
+  talkBadgeLabel: "ちょっと話してみらん？",
+  chatGeneratingLabel: "AIが回答を考えちょるよ（回答を生成中）...",
 };
 
 export const INTERVIEW_TONE_PRESETS: Record<
@@ -128,11 +140,13 @@ export function resolveInterviewTone(
 export type ToneMunicipality = {
   /** 住民の呼称 例: 大分市民 / ○○町民 */
   resident: string;
+  /** 住民の短い呼び方 例: 市民 / 町民 / 県民（省略時は「市民」） */
+  residentShort?: string;
   councilName: string;
   cityName: string;
 };
 
-/** 口調の文言に含まれる {resident} {councilName} {cityName} を自治体の値に置換する */
+/** 口調の文言に含まれる {resident} {residentShort} {councilName} {cityName} を自治体の値に置換する */
 export function localizeTone(
   tone: InterviewToneConfig,
   municipality: ToneMunicipality
@@ -140,12 +154,14 @@ export function localizeTone(
   const replace = (text: string) =>
     text
       .replaceAll("{resident}", municipality.resident)
+      .replaceAll("{residentShort}", municipality.residentShort ?? "市民")
       .replaceAll("{councilName}", municipality.councilName)
       .replaceAll("{cityName}", municipality.cityName);
   return {
     ...tone,
     anonymousNickname: replace(tone.anonymousNickname),
     nicknameDialogText: replace(tone.nicknameDialogText),
+    citizenVoiceHeading: replace(tone.citizenVoiceHeading),
     catchphrase: replace(tone.catchphrase),
     homeAgendaHeading: replace(tone.homeAgendaHeading),
     chatWelcomeMessage: replace(tone.chatWelcomeMessage),

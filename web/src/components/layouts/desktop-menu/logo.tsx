@@ -1,6 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site.config";
+import {
+  SiteSymbol,
+  SiteTitle,
+} from "@/features/site-appearance/client/components/site-symbol";
 
 /**
  * デスクトップメニュー: ロゴ (画面左上)
@@ -11,15 +14,9 @@ export function DesktopMenuLogo() {
       href="/"
       className="fixed top-6 left-6 z-50 flex items-center gap-6 hover:opacity-90 transition-opacity"
     >
-      {/* ロゴ */}
-      <div className="relative w-[116px] h-[98.38px]">
-        <Image
-          src="/img/logo.svg"
-          alt={`${siteConfig.siteName}ロゴ`}
-          fill
-          className="object-contain"
-          priority
-        />
+      {/* シンボル */}
+      <div className="relative flex h-[98px] w-[116px] items-center justify-center">
+        <SiteSymbol className="h-full w-full" />
       </div>
 
       {/* テキスト */}
@@ -33,7 +30,7 @@ export function DesktopMenuLogo() {
             whiteSpace: "nowrap",
           }}
         >
-          {siteConfig.siteName}
+          <SiteTitle />
         </h1>
         <p
           className="font-bold text-black"
@@ -42,7 +39,7 @@ export function DesktopMenuLogo() {
             lineHeight: "2em",
           }}
         >
-          市議会の議論をわかりやすく
+          {siteConfig.councilShortLabel}の議論をわかりやすく
         </p>
       </div>
     </Link>

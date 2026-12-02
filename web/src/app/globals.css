@@ -55,19 +55,19 @@
 
   --color-gray-300: #c7c7cc;
 
-  /* Brand (Pink) Theme Tokens */
-  --color-home-hero-base: #f7dfe8;
-  --color-home-hero-middle: #f9e8ee;
-  --color-home-hero-surface: #fffafc;
-  --color-home-hero-border: #f3bfd3;
-  --color-home-hero-badge: #8a496b;
-  --color-home-hero-title: #5a2d3f;
-  --color-home-hero-subtitle: #7f3d5a;
-  --color-home-hero-scroll: #7a4f62;
+  /* Brand Theme Tokens（値は :root の変数。管理画面で選んだ色で上書きされる） */
+  --color-home-hero-base: var(--home-hero-base);
+  --color-home-hero-middle: var(--home-hero-middle);
+  --color-home-hero-surface: var(--home-hero-surface);
+  --color-home-hero-border: var(--home-hero-border);
+  --color-home-hero-badge: var(--home-hero-badge);
+  --color-home-hero-title: var(--home-hero-title);
+  --color-home-hero-subtitle: var(--home-hero-subtitle);
+  --color-home-hero-scroll: var(--home-hero-scroll);
   --color-home-about-title: #2d231f;
-  --color-brand: #d97792;
-  --color-brand-light: #fff5f7;
-  --color-brand-accent: #ebdbe0;
+  --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
+  --color-brand-accent: var(--brand-accent);
 
   /* --- Mirai Design System Color Tokens --- */
 
@@ -115,30 +115,16 @@
   --color-mirai-progress-fill: #a9e89d;
 
   /* Gradient endpoints */
-  --color-mirai-gradient-start: #fbbdd0;
-  --color-mirai-gradient-end: #fce4ed;
+  --color-mirai-gradient-start: var(--mirai-gradient-start);
+  --color-mirai-gradient-end: var(--mirai-gradient-end);
 
-  /* 事務事業評価: 3軸方向インジケータ */
+  /* 方向インジケータ（増加=緑 / 減少=赤 / 横ばい=灰） */
   --color-trend-up: #1f8a4c;
   --color-trend-up-bg: #e5f4ea;
   --color-trend-down: #c0392b;
   --color-trend-down-bg: #fbeae7;
   --color-trend-flat: #6b7280;
   --color-trend-flat-bg: #eef0f2;
-
-  /* 事務事業評価: 見直し区分バッジ（拡充=緑/改善系=青/縮小=琥珀/完了=灰/再構築=紫/廃止=赤） */
-  --color-review-kakuju-bg: #e5f4ea;
-  --color-review-kakuju-text: #1f8a4c;
-  --color-review-kaizen-bg: #e6f0fa;
-  --color-review-kaizen-text: #1f5f9e;
-  --color-review-shukusho-bg: #fdf1e0;
-  --color-review-shukusho-text: #9a6410;
-  --color-review-kanryo-bg: #eef0f2;
-  --color-review-kanryo-text: #4b5563;
-  --color-review-saikochiku-bg: #efe8fa;
-  --color-review-saikochiku-text: #6b3fa0;
-  --color-review-haishi-bg: #fbeae7;
-  --color-review-haishi-text: #c0392b;
 }
 
 :root {
@@ -149,11 +135,24 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #a495d6;
-  --primary-accent: #7a6cc0;
   --primary: #d97792;
   --primary-accent: #c96581;
   --primary-foreground: oklch(0.985 0 0);
+
+  /* ブランドカラー（既定: ピンク）。管理画面の「サイト全体の色」で上書きされる */
+  --brand: #d97792;
+  --brand-light: #fff5f7;
+  --brand-accent: #ebdbe0;
+  --home-hero-base: #f7dfe8;
+  --home-hero-middle: #f9e8ee;
+  --home-hero-surface: #fffafc;
+  --home-hero-border: #f3bfd3;
+  --home-hero-badge: #8a496b;
+  --home-hero-title: #5a2d3f;
+  --home-hero-subtitle: #7f3d5a;
+  --home-hero-scroll: #7a4f62;
+  --mirai-gradient-start: #fbbdd0;
+  --mirai-gradient-end: #fce4ed;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);

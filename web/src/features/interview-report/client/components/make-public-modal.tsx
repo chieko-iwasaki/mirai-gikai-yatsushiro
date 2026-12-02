@@ -44,7 +44,7 @@ export function MakePublicModal({
               非公開で提出した場合でも、ご意見は
               {siteConfig.managingParty
                 ? `${formatPolicyReviewPhrase(siteConfig.managingParty, "での")}に`
-                : "市政への提言などに"}
+                : `${siteConfig.municipalityKind}政への提言などに`}
               活用させていただきます。
             </p>
           </div>

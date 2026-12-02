@@ -25,6 +25,7 @@ import {
   type PromptProvider,
 } from "@/lib/prompt";
 import { getDefaultPrompt } from "@/lib/prompt/default-prompts";
+import { getSiteTitle } from "@/lib/prompt/get-site-title";
 import { resolveChatModel } from "../utils/resolve-chat-model";
 import { getUsageCostUsd, recordChatUsage } from "./cost-tracker";
 
@@ -228,7 +229,11 @@ async function buildPrompt(
       `[Chat Prompt] Prompt fetch failed for "${promptName}", using built-in default:`,
       error
     );
-    const fallbackResult = getDefaultPrompt(promptName, variables);
+    const fallbackResult = getDefaultPrompt(
+      promptName,
+      variables,
+      await getSiteTitle()
+    );
     return { promptName, promptResult: fallbackResult };
   }
 }

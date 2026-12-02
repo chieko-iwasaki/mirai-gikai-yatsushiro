@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { siteConfig } from "@/config/site.config";
+import { useSiteAppearance } from "@/features/site-appearance/client/components/site-appearance-provider";
 import { formatContactorName } from "@/lib/utils/party-text";
 import { registerExpert } from "../../server/actions/register-expert";
 import { expertRegistrationSchema } from "../../shared/utils/expert-registration-validation";
@@ -27,6 +28,7 @@ export function ExpertRegistrationModal({
   onOpenChange,
   onRegistered,
 }: ExpertRegistrationModalProps) {
+  const { operatorName } = useSiteAppearance();
   const [isSuccess, setIsSuccess] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [name, setName] = useState("");
@@ -101,11 +103,9 @@ export function ExpertRegistrationModal({
             </DialogTitle>
           </DialogHeader>
           <p className="text-sm font-medium text-gray-800">
-            市政への提言に役立てるために、有識者として
-            {formatContactorName(
-              siteConfig.managingParty,
-              siteConfig.operator.name
-            )}
+            {siteConfig.municipalityKind}
+            政への提言に役立てるために、有識者として
+            {formatContactorName(siteConfig.managingParty, operatorName)}
             から連絡をする可能性があります。登録情報は公開されません。
           </p>
           <div className="mt-6">
@@ -128,11 +128,8 @@ export function ExpertRegistrationModal({
         </DialogHeader>
 
         <p className="text-sm text-gray-800 mt-2 font-medium">
-          市政への提言に役立てるために、有識者として
-          {formatContactorName(
-            siteConfig.managingParty,
-            siteConfig.operator.name
-          )}
+          {siteConfig.municipalityKind}政への提言に役立てるために、有識者として
+          {formatContactorName(siteConfig.managingParty, operatorName)}
           から連絡をする可能性があります。登録情報は公開されません。
         </p>
 

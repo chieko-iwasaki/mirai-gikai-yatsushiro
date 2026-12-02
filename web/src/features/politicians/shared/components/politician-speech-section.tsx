@@ -1,6 +1,7 @@
 import { buildSessionPath } from "@mirai-gikai/shared/meetings/session-path";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site.config";
 import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import { formatDateJST } from "@/lib/utils/date";
 import type {
@@ -25,7 +26,8 @@ export function PoliticianSpeechSection({
     <section className="pt-7">
       <h2 className="text-lg font-bold text-mirai-text">議会での発言</h2>
       <p className="mt-2 text-sm text-mirai-text-secondary">
-        令和8年からの記録をもとに掲載しています（令和7年以前の記録は掲載していません）。
+        {siteConfig.records.since}からの記録をもとに掲載しています（
+        {siteConfig.records.before}の記録は掲載していません）。
       </p>
       {isPreview && highlights.length > 0 && (
         <p className="mt-2 text-sm text-mirai-text-secondary">

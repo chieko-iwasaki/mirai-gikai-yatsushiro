@@ -313,7 +313,7 @@ export function BillCard({ bill, onOpenAiModal }: BillCardProps) {
             className="gap-1.5 bg-brand text-xs font-bold text-white hover:bg-brand/90"
           >
             <MessageSquareText aria-hidden="true" className="size-4" />
-            これ、どう思う？話してみらん？
+            {siteConfig.interviewTone.talkButtonLabel}
           </Button>
         ) : (
           <Button
@@ -323,7 +323,7 @@ export function BillCard({ bill, onOpenAiModal }: BillCardProps) {
           >
             <Link href={`/bills/${bill.id}`}>
               <MessageSquareText aria-hidden="true" className="size-4" />
-              これ、どう思う？話してみらん？
+              {siteConfig.interviewTone.talkButtonLabel}
             </Link>
           </Button>
         )}

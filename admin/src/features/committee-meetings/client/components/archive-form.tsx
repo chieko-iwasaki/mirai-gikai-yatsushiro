@@ -1,6 +1,7 @@
 "use client";
 
 import type { Database } from "@mirai-gikai/supabase";
+import { siteConfig } from "@/config/site.config";
 import {
   EditField,
   SelectField,
@@ -68,7 +69,7 @@ export function ArchiveTopicForm({ topic }: { topic: Topic }) {
       <EditField name="title" label="議題名" value={topic.title} required />
       <EditField
         name="summary"
-        label="市民向け要約"
+        label={`${siteConfig.residentShortLabel}向け要約`}
         value={topic.summary}
         multiline
       />

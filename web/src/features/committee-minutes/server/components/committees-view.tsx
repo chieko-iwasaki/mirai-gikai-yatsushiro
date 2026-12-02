@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PhotoBackground } from "@/components/layouts/photo-background";
 import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import type { MeetingArchive } from "../repositories/meeting-repository";
+import { buildCommitteesIntro } from "../../shared/utils/build-committees-intro";
 import { siteConfig } from "@/config/site.config";
 
 type Props = {
@@ -37,6 +38,14 @@ export function CommitteesView({
   });
 
   const hasContent = plenaryMeetings.length > 0 || sortedCommittees.length > 0;
+  // 自治体によっては本会議だけ（または委員会だけ）の議事録しか入手できないため、説明文を合わせる
+  const hasPlenary = plenaryMeetings.length > 0;
+  const hasCommittees = sortedCommittees.length > 0;
+  const introText = buildCommitteesIntro({
+    councilName: siteConfig.councilName,
+    hasPlenary,
+    hasCommittees,
+  });
 
   return (
     <div className="flex flex-col gap-10">
@@ -50,9 +59,7 @@ export function CommitteesView({
           本会議・委員会で話し合われたこと
         </h1>
         <p className="text-sm text-mirai-text-secondary leading-relaxed">
-          {siteConfig.councilName}
-          には、議案の最終決定を行う「本会議」と、テーマごとにくわしく議論する「委員会」があります。
-          それぞれでどんな議題が話し合われたのかを、会議ごとに記録して残していきます。
+          {introText}
         </p>
       </header>
 
@@ -62,25 +69,26 @@ export function CommitteesView({
         </p>
       )}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <Link href="/committees/bill-pickups">
-          <div className="flex h-full items-center justify-between gap-2 rounded-2xl border border-mirai-border bg-white p-6 transition-all duration-200 hover:border-primary/50 hover:shadow-md">
-            <div>
-              <div className="mb-2 text-xs text-mirai-text-muted">
-                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
-                  議案一覧
-                </span>
+        {billPickupCount > 0 && (
+          <Link href="/committees/bill-pickups">
+            <div className="flex h-full items-center justify-between gap-2 rounded-2xl border border-mirai-border bg-white p-6 transition-all duration-200 hover:border-primary/50 hover:shadow-md">
+              <div>
+                <div className="mb-2 text-xs text-mirai-text-muted">
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
+                    議案一覧
+                  </span>
+                </div>
+                <div className="text-lg font-bold text-mirai-text">
+                  議案ピックアップ
+                </div>
+                <div className="mt-1 text-xs text-mirai-text-muted">
+                  {billPickupCount}件の議案
+                </div>
               </div>
-              <div className="text-lg font-bold text-mirai-text">
-                議案ピックアップ
-              </div>
-              <div className="mt-1 text-xs text-mirai-text-muted">
-                {billPickupCount}件の議案
-              </div>
+              <ChevronRight className="w-5 h-5 shrink-0 text-primary-accent" />
             </div>
-            <ChevronRight className="w-5 h-5 shrink-0 text-primary-accent" />
-          </div>
-        </Link>
-
+          </Link>
+        )}
         {/* 本会議への入り口 */}
         {plenaryMeetings.length > 0 && (
           <Link href={`/committees/plenary`}>

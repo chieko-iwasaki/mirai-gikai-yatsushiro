@@ -4,7 +4,6 @@ import {
   BookOpen,
   CalendarDays,
   FileText,
-  Globe,
   Landmark,
   LayoutDashboard,
   LayoutTemplate,
@@ -16,6 +15,7 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
+import { siteConfig } from "@/config/site.config";
 
 export const contentLinks = [
   {
@@ -58,25 +58,25 @@ export const contentLinks = [
   {
     href: "/press-conferences",
     label: "記者会見",
-    description: "市長会見の発表・質疑・配付資料を編集",
+    description: `${siteConfig.mayorLabel}会見の発表・質疑・配付資料を編集`,
     icon: Mic,
   },
   {
     href: "/mayor-proposals",
-    label: "市長提案理由",
+    label: `${siteConfig.mayorLabel}提案理由`,
     description: "会議ごとの提案理由・要約・公式出典を更新",
     icon: Landmark,
   },
   {
     href: "/office-history",
     label: "交代と任期履歴",
-    description: "市長・議員の退任・後任登録・再選・再就任を管理",
+    description: `${siteConfig.mayorLabel}・議員の退任・後任登録・再選・再就任を管理`,
     icon: Users,
   },
   {
     href: "/mayor-profile",
-    label: "市長プロフィール",
-    description: "市長の氏名・写真・経歴・公式リンクを更新",
+    label: `${siteConfig.mayorLabel}プロフィール`,
+    description: `${siteConfig.mayorLabel}の氏名・写真・経歴・公式リンクを更新`,
     icon: UserRound,
   },
   {
@@ -96,12 +96,6 @@ export const contentLinks = [
     label: "インタビュー確認・公開",
     description: "回答・チャット履歴を確認し、要約を記事の「生の声」に掲載",
     icon: MessagesSquare,
-  },
-  {
-    href: "/portal",
-    label: "全国リンク集",
-    description: "届いた掲載申請・変更・リンク切れ報告の承認と掲載サイト管理",
-    icon: Globe,
   },
 ];
 

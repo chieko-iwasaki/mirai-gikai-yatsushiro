@@ -8,9 +8,10 @@ import {
   homepageKeys,
   parseHomepageContent,
 } from "@mirai-gikai/shared/homepage/content";
+import { isBrandColor } from "@mirai-gikai/shared/homepage/brand-palette";
 import { resolveCouncilActivityStatus } from "@mirai-gikai/shared/homepage/session-status";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -20,6 +21,7 @@ import {
   homepageImageAccept,
   homepageImageLimit,
 } from "../../shared/utils/image-file";
+import { resolvePreviewUrl } from "../../shared/utils/resolve-preview-url";
 import { cn } from "@/lib/utils";
 
 const sections = [
@@ -28,10 +30,12 @@ const sections = [
 
 export function HomepageForm({
   initial,
+  webUrl = "",
   onSave,
   onUpload,
 }: {
   initial: HomepageRecord;
+  webUrl?: string;
   onSave: (
     content: HomepageContent,
     revision: number
@@ -47,6 +51,16 @@ export function HomepageForm({
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const hasFiles = Object.keys(files).length > 0;
+  const errorRef = useRef<HTMLParagraphElement>(null);
+  const previewRef = useRef<HTMLElement>(null);
+
+  // 確認ボタンはフォームの下端にあるため、結果（エラー/プレビュー）が見える位置まで移動する
+  useEffect(() => {
+    if (error) errorRef.current?.scrollIntoView?.({ block: "center" });
+  }, [error]);
+  useEffect(() => {
+    if (preview) previewRef.current?.scrollIntoView?.({ block: "start" });
+  }, [preview]);
 
   function invalidatePreview() {
     setPreview(null);
@@ -141,7 +155,11 @@ export function HomepageForm({
 
   return (
     <form onSubmit={submit} className="space-y-5">
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p role="alert" ref={errorRef}>
+          {error}
+        </p>
+      )}
       {message && <p role="status">{message}</p>}
       <p className="text-sm text-muted-foreground">
         画像はPNG・JPEG・GIF・WebP（5MB以下）をアップロードするか、httpsの画像URL・サイト内パスを入力できます。アップロードした画像は公開URLに保存されるため、個人情報や利用権限のない画像を選ばないでください。アップロードだけではトップの表示は変わりません。既存の画像は削除しません。
@@ -193,7 +211,41 @@ export function HomepageForm({
                         value={form[key]}
                         onChange={(event) => change(key, event.target.value)}
                       />
-                    ) : field.kind === "date" ? (
+                    ) : field.kind === "color" ? (
+                      <div className="flex items-center gap-3">
+                        <input
+                          type="color"
+                          aria-label={`${field.label}（色の選択）`}
+                          value={
+                            isBrandColor(form[key]) ? form[key] : "#d97792"
+                          }
+                          onChange={(event) => change(key, event.target.value)}
+                          className="h-10 w-14 cursor-pointer rounded border"
+                        />
+                        <Input
+                          id={`home-${key}`}
+                          value={form[key]}
+                          placeholder="#d97792"
+                          onChange={(event) => change(key, event.target.value)}
+                          className="max-w-40"
+                        />
+                      </div>
+                    ) : field.kind === "toggle" ? (
+                      <div className="flex items-center gap-2">
+                        <Checkbox
+                          id={`home-${key}`}
+                          checked={form[key] !== "false"}
+                          onCheckedChange={(checked) =>
+                            change(key, checked === true ? "true" : "false")
+                          }
+                        />
+                        <span className="text-sm">
+                          {form[key] !== "false"
+                            ? "表示する"
+                            : "表示しない（トップページから消えます）"}
+                        </span>
+                      </div>
+                    ) : field.kind === "optional-date" ? (
                       <Input
                         id={`home-${key}`}
                         type="date"
@@ -286,6 +338,7 @@ export function HomepageForm({
         </div>
         {preview && (
           <section
+            ref={previewRef}
             aria-label="保存前のトップページ"
             className="space-y-5 rounded-lg border bg-card p-5"
           >
@@ -335,7 +388,7 @@ export function HomepageForm({
                           <dd className="whitespace-pre-wrap break-words">
                             {field.kind === "image" ? (
                               <Image
-                                src={preview[key]}
+                                src={resolvePreviewUrl(preview[key], webUrl)}
                                 alt={`${field.label}プレビュー`}
                                 width={640}
                                 height={240}
@@ -353,9 +406,27 @@ export function HomepageForm({
                                 >
                                   {preview[key]}
                                 </a>
-                              ) : (
+                              ) : key === "questionsUrl" ||
+                                key === "billsUrl" ? (
                                 "最新会期へ自動設定"
+                              ) : (
+                                "なし（表示しません）"
                               )
+                            ) : field.kind === "toggle" ? (
+                              preview[key] === "false" ? (
+                                "表示しない"
+                              ) : (
+                                "表示する"
+                              )
+                            ) : field.kind === "color" ? (
+                              <span className="inline-flex items-center gap-2">
+                                <span
+                                  aria-hidden="true"
+                                  className="inline-block size-5 rounded border"
+                                  style={{ backgroundColor: preview[key] }}
+                                />
+                                {preview[key]}
+                              </span>
                             ) : (
                               preview[key]
                             )}

@@ -2,6 +2,7 @@
 
 import type { Database } from "@mirai-gikai/supabase";
 import { useRouter } from "next/navigation";
+import { siteConfig } from "@/config/site.config";
 import {
   EditField,
   SelectField,
@@ -20,7 +21,7 @@ export function ConferenceForm({ conference }: { conference?: Conference }) {
       label={
         conference ? "基本情報・公開状態を保存" : "下書きを作成して項目を追加"
       }
-      confirmMessage="基本情報と公開状態を保存します。公開を選ぶと市長紹介・会見ページに掲載されます。既存のURL識別名を変えるとリンクが変わります。内容を確認しましたか？"
+      confirmMessage={`基本情報と公開状態を保存します。公開を選ぶと${siteConfig.mayorLabel}紹介・会見ページに掲載されます。既存のURL識別名を変えるとリンクが変わります。内容を確認しましたか？`}
       save={async (data) => {
         const id = await saveConference(
           conference?.id ?? null,

@@ -54,9 +54,12 @@ describe("管理画面の導線", () => {
       "/politician-speeches",
       "/information",
       "/topic-voices",
-      "/portal",
     ]);
     expect(screen.getByText(/下書き状態がありません/)).toBeTruthy();
+  });
+  it("ダッシュボードの見出しは渡されたサイト名に追従する", () => {
+    render(createElement(DashboardContent, { brandName: "みらい議会" }));
+    expect(screen.getByText("みらい議会の更新")).toBeTruthy();
   });
   it("深い編集ページでも現在地を示し、モバイルのリンク選択で閉じる", () => {
     const { container } = render(

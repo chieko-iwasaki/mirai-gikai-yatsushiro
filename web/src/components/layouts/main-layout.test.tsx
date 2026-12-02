@@ -17,7 +17,6 @@ describe("MainLayout", () => {
     "/bills/example/interview",
     "/bills/example/interview/chat",
     "/interview-reports/example",
-    "/jimu-jigyo",
   ])("reserves fixed-header space at every viewport size on %s", (pathname) => {
     const { container, getByText } = render(
       <PathnameContext.Provider value={pathname}>
@@ -35,7 +34,6 @@ describe("MainLayout", () => {
 
   it.each([
     ["/committees", "max-w-[700px]"],
-    ["/jimu-jigyo", "max-w-[1440px]"],
   ])("preserves the content width on %s", (pathname, widthClass) => {
     const { container } = render(
       <PathnameContext.Provider value={pathname}>

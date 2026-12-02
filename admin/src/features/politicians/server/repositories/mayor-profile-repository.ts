@@ -1,5 +1,6 @@
 import "server-only";
 import { createAdminClient } from "@mirai-gikai/supabase";
+import { siteConfig } from "@/config/site.config";
 import type { MayorProfileInput } from "../../shared/utils/mayor-profile";
 
 const profileColumns =
@@ -20,7 +21,10 @@ export async function listMayorsForAdmin() {
     .from("mayor_profile")
     .select("id,name,is_current")
     .order("id");
-  if (error) throw new Error(`市長一覧を取得できません: ${error.message}`);
+  if (error)
+    throw new Error(
+      `${siteConfig.mayorLabel}一覧を取得できません: ${error.message}`
+    );
   return data;
 }
 
@@ -39,7 +43,7 @@ export async function findMayorForAdmin(id: number) {
       .single();
     if (fallback.error)
       throw new Error(
-        `市長プロフィールを取得できません: ${fallback.error.message}`
+        `${siteConfig.mayorLabel}プロフィールを取得できません: ${fallback.error.message}`
       );
     return {
       ...fallback.data,
@@ -49,7 +53,9 @@ export async function findMayorForAdmin(id: number) {
     };
   }
   if (error)
-    throw new Error(`市長プロフィールを取得できません: ${error.message}`);
+    throw new Error(
+      `${siteConfig.mayorLabel}プロフィールを取得できません: ${error.message}`
+    );
   return data;
 }
 
@@ -83,12 +89,12 @@ export async function saveMayorProfile(input: MayorProfileInput) {
         .single();
   if (result.error) {
     throw new Error(
-      `市長プロフィールの保存に失敗しました: ${result.error.message}`
+      `${siteConfig.mayorLabel}プロフィールの保存に失敗しました: ${result.error.message}`
     );
   }
   if (!result.data) {
     throw new Error(
-      "市長情報が見つかりません。再読み込みして確認してください。"
+      `${siteConfig.mayorLabel}情報が見つかりません。再読み込みして確認してください。`
     );
   }
   return result.data;

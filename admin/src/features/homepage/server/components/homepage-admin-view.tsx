@@ -1,5 +1,6 @@
 import "server-only";
 import { requireAdmin } from "@/features/auth/server/lib/auth-server";
+import { env } from "@/lib/env";
 import { HomepageForm } from "../../client/components/homepage-form";
 import { saveHomepage } from "../actions/save-homepage";
 import { uploadHomepageImage } from "../actions/upload-homepage-image";
@@ -19,6 +20,7 @@ export async function HomepageAdminView() {
       </p>
       <HomepageForm
         initial={initial}
+        webUrl={env.webUrl}
         onSave={saveHomepage}
         onUpload={uploadHomepageImage}
       />

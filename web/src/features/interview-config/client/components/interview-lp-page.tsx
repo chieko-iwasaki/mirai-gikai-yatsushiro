@@ -36,7 +36,7 @@ const FEATURES: {
     iconSize: { w: 33, h: 26 },
     text: siteConfig.managingParty
       ? `ご意見は${siteConfig.managingParty}の\n政策検討に活かします`
-      : "ご意見は市政への提言や\n公開データとして活かします",
+      : `ご意見は${siteConfig.municipalityKind}政への提言や\n公開データとして活かします`,
   },
   ...(siteConfig.managingParty
     ? [
@@ -88,7 +88,7 @@ function _InterviewLPHero({
       <div className="flex flex-col items-center gap-3">
         <div className="inline-flex items-center justify-center gap-2 px-6 py-2 mb-3 bg-primary rounded-2xl">
           <span className="text-[15px] font-medium text-white leading-tight">
-            ちょっと話してみらん？
+            {siteConfig.interviewTone.talkBadgeLabel}
           </span>
         </div>
         <h1 className="text-2xl font-bold text-center leading-[1.5]">
@@ -162,7 +162,8 @@ function _InterviewOverviewSection({
           について、AIがあなたの考えを深堀りするチャット型インタビューです
         </p>
         <p>
-          皆さんからいただいたインタビュー内容は、市政への提言や公開データとして活用させていただく場合があります。
+          皆さんからいただいたインタビュー内容は、{siteConfig.municipalityKind}
+          政への提言や公開データとして活用させていただく場合があります。
         </p>
       </div>
       <div>

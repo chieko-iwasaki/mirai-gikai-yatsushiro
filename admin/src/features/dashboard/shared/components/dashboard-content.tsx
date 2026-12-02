@@ -1,12 +1,17 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site.config";
 import { contentLinks } from "../navigation";
 
-export function DashboardContent() {
+export function DashboardContent({
+  brandName = siteConfig.brandName,
+}: {
+  brandName?: string;
+}) {
   return (
     <div className="space-y-8">
       <header className="space-y-2">
-        <p className="text-sm text-muted-foreground">みらいぎかいっちの更新</p>
+        <p className="text-sm text-muted-foreground">{brandName}の更新</p>
         <h1 className="text-2xl font-bold">今日は何を更新しますか？</h1>
         <p className="text-muted-foreground">
           公開サイトの内容から、更新したいものを選んでください。
@@ -41,7 +46,8 @@ export function DashboardContent() {
             AIが作った文章は、原文・数字・発言者を確認してから保存してください。
           </li>
           <li>
-            議事録要約と市長提案理由には下書き状態がありません。保存すると公開サイトに反映され得ます。
+            議事録要約と{siteConfig.mayorLabel}
+            提案理由には下書き状態がありません。保存すると公開サイトに反映され得ます。
           </li>
           <li>
             公開中の会見の項目・発言も、保存すると反映されます。編集中は会見を下書きに戻すことをおすすめします。

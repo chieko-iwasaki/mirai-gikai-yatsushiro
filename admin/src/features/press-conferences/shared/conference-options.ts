@@ -1,3 +1,5 @@
+import { siteConfig } from "@/config/site.config";
+
 export const statusOptions = [
   { value: "draft", label: "下書き" },
   { value: "structuring", label: "構造化中" },
@@ -10,7 +12,7 @@ export const itemOptions = [
   { value: "qa", label: "質疑" },
 ] as const;
 export const speakerOptions = [
-  { value: "governor", label: "市長" },
+  { value: "governor", label: siteConfig.mayorLabel },
   { value: "reporter", label: "記者" },
   { value: "secretariat", label: "事務局・担当課" },
 ] as const;

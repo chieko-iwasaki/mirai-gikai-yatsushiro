@@ -29,13 +29,16 @@ export async function PoliticiansDirectory() {
           href="/politicians/history"
           className="mt-3 inline-block text-primary underline"
         >
-          歴代市長・元議員を見る
+          歴代{siteConfig.mayorLabel}・元議員を見る
         </Link>
         <h1 className="mt-2 text-2xl font-bold text-mirai-text">
-          市長・議員紹介
+          {siteConfig.mayorLabel}・議員紹介
         </h1>
         <p className="mt-2 text-sm text-mirai-text-secondary">
-          市長と市議会議員を紹介します。議員は会派別、会派内は議席番号順です。掲載している発言・在任履歴・提案理由・記者会見などの記録は令和8年以降のものです（令和7年以前の記録は掲載していません）。
+          {siteConfig.mayorLabel}と{siteConfig.councilMemberLabel}
+          を紹介します。議員は会派別、会派内は議席番号順です。掲載している発言・在任履歴・提案理由・記者会見などの記録は
+          {siteConfig.records.since}以降のものです（{siteConfig.records.before}
+          の記録は掲載していません）。
         </p>
       </header>
 
@@ -44,7 +47,7 @@ export async function PoliticiansDirectory() {
           id="mayor-directory-heading"
           className="mb-4 border-l-4 border-brand pl-3 text-lg font-bold text-mirai-text"
         >
-          市長
+          {siteConfig.mayorLabel}
         </h2>
         <MayorDirectoryCard mayor={mayor} />
       </section>
@@ -54,7 +57,7 @@ export async function PoliticiansDirectory() {
           id={COUNCILLORS_DIRECTORY_HEADING_ID}
           className="mb-3 scroll-mt-24 text-lg font-bold text-mirai-text"
         >
-          市議会議員
+          {siteConfig.councilMemberLabel}
         </h2>
         <p className="mb-5 rounded-lg border border-mirai-border bg-mirai-surface p-3 text-xs leading-5 text-mirai-text-secondary">
           {POLITICIAN_LINKS_FAIRNESS_NOTICE}

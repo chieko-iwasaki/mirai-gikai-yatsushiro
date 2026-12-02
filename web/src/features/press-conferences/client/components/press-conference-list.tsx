@@ -14,11 +14,15 @@ export function PressConferenceList({ pressConferences }: Props) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
-        <h1 className="text-xl font-bold text-mirai-text">市長記者会見</h1>
+        <h1 className="text-xl font-bold text-mirai-text">
+          {siteConfig.mayorLabel}記者会見
+        </h1>
         <p className="text-sm text-mirai-text-secondary">
           {siteConfig.cityName}
           {siteConfig.mayorLabel}
-          と記者のやりとりを紹介します（令和8年からの記録のみ掲載しており、令和7年以前の記録は掲載していません）。
+          と記者のやりとりを紹介します（{siteConfig.records.since}
+          からの記録のみ掲載しており、{siteConfig.records.before}
+          の記録は掲載していません）。
         </p>
       </div>
 
@@ -51,7 +55,7 @@ export function PressConferenceList({ pressConferences }: Props) {
                   <span className="text-sm font-medium">{formattedDate}</span>
                 </div>
                 <span className="text-xs text-primary-accent bg-white/60 rounded-full px-2 py-0.5 font-medium">
-                  市長定例記者会見
+                  {siteConfig.mayorLabel}定例記者会見
                 </span>
               </div>
 
