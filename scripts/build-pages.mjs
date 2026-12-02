@@ -63,19 +63,28 @@ function mapOutsideFences(body, fn) {
     .join("\n");
 }
 
-/** 公開ページへの相対リンク（例: /manual/ch1/ から /setup/ → ../../setup/） */
+/** 公開ページへの相対リンク（例: /manual/ch1/ から /setup/ → ../../setup/）。画像などのファイルは末尾に / を付けない */
 function relativeLink(fromPath, toPath) {
-  return `${posix.relative(fromPath, toPath) || "."}/`;
+  const rel = posix.relative(fromPath, toPath) || ".";
+  return toPath.startsWith(ASSET_PREFIX) ? rel : `${rel}/`;
 }
+
+/** 画像は、サイトの assets/manual-images/ にコピーして使う */
+const IMAGE_DIR = posix.join(DOCS_DIR, "images", "manual");
+const ASSET_PREFIX = "/assets/manual-images/";
 
 /**
  * Markdown のリンクを直す。
- * 公開するページへのリンクはサイト内の相対URLに、それ以外のファイルへのリンクは GitHub のURLにする。
+ * 公開するページへのリンクはサイト内の相対URLに、画像はサイト内のコピーに、
+ * それ以外のファイルへのリンクは GitHub のURLにする。
  */
 function rewriteLinks(body, fromPath, sourceDocName, docPaths) {
   return mapOutsideFences(body, (line) =>
     line.replace(/\]\((?!https?:\/\/|mailto:|#)([^)\s#]+)(#[^)\s]*)?\)/g, (all, target, hash = "") => {
       const normalized = posix.normalize(posix.join(DOCS_DIR, dirname(sourceDocName), target));
+      if (normalized.startsWith(`${IMAGE_DIR}/`)) {
+        return `](${relativeLink(fromPath, ASSET_PREFIX + posix.basename(normalized))})`;
+      }
       const docName = posix.basename(normalized);
       const published = normalized === posix.join(DOCS_DIR, docName) ? docPaths.get(docName) : undefined;
       if (published) return `](${relativeLink(fromPath, published)}${hash})`;
@@ -235,7 +244,14 @@ function assertLinksResolve(generated, publishedPaths) {
     const from = /^permalink: (.+)$/m.exec(content)?.[1];
     if (!from) continue;
     for (const match of content.matchAll(/\]\(((?:\.\.?\/)[^)\s#]*)(?:#[^)]*)?\)/g)) {
-      const target = posix.normalize(posix.join(from, match[1])).replace(/\/?$/, "/");
+      const resolved = posix.normalize(posix.join(from, match[1]));
+      if (resolved.startsWith(ASSET_PREFIX)) {
+        if (!existsSync(join(IMAGE_DIR, posix.basename(resolved)))) {
+          throw new Error(`${file}: 画像 ${posix.basename(resolved)} が ${IMAGE_DIR}/ にありません`);
+        }
+        continue;
+      }
+      const target = resolved.replace(/\/?$/, "/");
       if (!publishedPaths.has(target)) {
         throw new Error(`${file}: リンク先 ${match[1]}（${target}）のページがありません`);
       }
@@ -248,6 +264,7 @@ function main() {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
   cpSync(PAGES_DIR, OUT, { recursive: true });
+  if (existsSync(IMAGE_DIR)) cpSync(IMAGE_DIR, join(OUT, ASSET_PREFIX), { recursive: true });
 
   const manualName = findDoc(MANUAL);
   const setupName = findDoc(SETUP);
