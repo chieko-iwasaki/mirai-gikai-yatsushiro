@@ -18,10 +18,19 @@ heading_anchors: true
 back_to_top: true
 back_to_top_text: "ページの先頭へ戻る"
 
-# ページ内の目次は、章（##）だけを並べる
+# ページ内の目次は、章（##）と節（###）を並べる
 kramdown:
   input: GFM
-  toc_levels: 2..2
+  toc_levels: 2..3
+
+# {: .warning } などの囲み表示（ご注意・メモ）
+callouts:
+  warning:
+    title: ご注意
+    color: red
+  note:
+    title: メモ
+    color: blue
 
 aux_links:
   "GitHubで見る":
