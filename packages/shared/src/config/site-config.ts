@@ -101,8 +101,8 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
       aboutNote: "",
       /** AGPL-3.0: 公開サイトのソースコード（フォーク先のリポジトリURLに変更する）。フッターにリンク表示 */
       github: "https://github.com/shiosasa/mirai-gikai-template",
-      /** 地域ポータルサイトのURL（空の場合は非表示） */
-      localPortal: "",
+      /** 全国「地方版みらい議会」リンク集のURL（空にすると非表示） */
+      localPortal: "https://mirai-gikai-portal.vercel.app/",
       /** 運営元（チームみらい）の紹介・寄附ページ。showTeamMiraiSection が true のときのみ使用 */
       teamAbout: "https://team-mir.ai/about",
       donation: "https://team-mir.ai/support/donation",
