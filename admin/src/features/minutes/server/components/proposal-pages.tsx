@@ -1,6 +1,7 @@
 import "server-only";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { siteConfig } from "@/config/site.config";
 import { requireAdmin } from "@/features/auth/server/lib/auth-server";
 import { ListPagination } from "@/features/content-management/server/components/list-pagination";
 import {
@@ -20,9 +21,10 @@ export async function ProposalList({ search }: { search: ListSearchParams }) {
   const { entries, count } = await listProposalMeetings(page);
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">市長提案理由</h1>
+      <h1 className="text-2xl font-bold">{siteConfig.mayorLabel}提案理由</h1>
       <p className="rounded-md border bg-card p-4">
-        市長紹介ページに表示する提案理由を編集します。下書きはなく、保存で公開サイトに反映されます。
+        {siteConfig.mayorLabel}
+        紹介ページに表示する提案理由を編集します。下書きはなく、保存で公開サイトに反映されます。
       </p>
       <p className="text-sm text-muted-foreground">
         対象の会議がない場合は、

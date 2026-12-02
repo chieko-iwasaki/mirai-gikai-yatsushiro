@@ -1,5 +1,6 @@
 "use client";
 
+import { siteConfig } from "@/config/site.config";
 import type { PressConferenceTurn } from "../../shared/types";
 
 type Props = {
@@ -16,7 +17,7 @@ export function TurnBubble({ turn }: Props) {
     ? "記者"
     : isSecretariat
       ? turn.speakerName || "事務局"
-      : "市長";
+      : siteConfig.mayorLabel;
   const avatar = isReporter ? "🎤" : isSecretariat ? "📋" : "🏛️";
 
   return (

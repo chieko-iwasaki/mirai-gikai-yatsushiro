@@ -31,7 +31,7 @@ export default async function GeneralQuestionsPage({
             {siteConfig.councilName} 一般質問（一問一答）
           </p>
           <h1 className="text-2xl font-bold text-mirai-text">
-            議員の質問と市のこたえ（一般質問）
+            議員の質問と{siteConfig.municipalityKind}のこたえ（一般質問）
           </h1>
           <p className="text-sm text-mirai-text-secondary">
             暮らしやまちの課題について、議員が市に質問し、市が答えた内容（一般質問）をわかりやすくまとめました。気になるカードを選ぶと、詳しいやりとりや関連する議事録、議員のプロフィールを確認できます。

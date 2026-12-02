@@ -106,7 +106,7 @@ export async function PoliticianProfile({ id }: PoliticianProfileProps) {
         className="inline-flex items-center gap-2 text-sm font-semibold text-mirai-text-secondary hover:text-mirai-text"
       >
         <ArrowLeft aria-hidden="true" className="size-4" />
-        市長・議員紹介へ戻る
+        {siteConfig.mayorLabel}・議員紹介へ戻る
       </Link>
 
       <section className="mt-6 border-b border-brand-accent pb-7">

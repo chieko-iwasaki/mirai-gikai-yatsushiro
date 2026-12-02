@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { siteConfig } from "@/config/site.config";
 import { requireAdmin } from "@/features/auth/server/lib/auth-server";
 import {
   invalidateWebCache,
@@ -33,7 +34,7 @@ export async function saveMayorProfile(input: unknown) {
       error:
         error instanceof Error
           ? error.message
-          : "市長情報を保存できませんでした",
+          : `${siteConfig.mayorLabel}情報を保存できませんでした`,
     };
   }
 }

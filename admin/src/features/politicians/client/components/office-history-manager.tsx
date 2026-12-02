@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { siteConfig } from "@/config/site.config";
 import {
   type OfficeChangeInput,
   type OfficePerson,
@@ -138,7 +139,7 @@ export function OfficeHistoryManager({
       <p>
         新しい人は先に
         <Link href="/mayor-profile" className="underline">
-          市長プロフィール
+          {siteConfig.mayorLabel}プロフィール
         </Link>
         または
         <Link href="/politicians" className="underline">
@@ -177,8 +178,8 @@ export function OfficeHistoryManager({
                   key={`${item.role}:${item.id}`}
                   value={`${item.role}:${item.id}`}
                 >
-                  {item.role === "mayor" ? "市長" : "議員"}：{item.name}（
-                  {item.isCurrent ? "現職" : "非現職"}）
+                  {item.role === "mayor" ? siteConfig.mayorLabel : "議員"}：
+                  {item.name}（{item.isCurrent ? "現職" : "非現職"}）
                 </option>
               ))}
             </select>
@@ -374,7 +375,9 @@ export function OfficeHistoryManager({
                 </p>
               )}
               <p>
-                過去の人物ID・発言・議事録は残ります。市長の提案理由・会見は確認済みの任期の日付で振り分け、日付不明・任期不明の資料を新市長に引き継ぎません。
+                過去の人物ID・発言・議事録は残ります。{siteConfig.mayorLabel}
+                の提案理由・会見は確認済みの任期の日付で振り分け、日付不明・任期不明の資料を新
+                {siteConfig.mayorLabel}に引き継ぎません。
               </p>
               <p>
                 退任した人は現職一覧から外れ、歴代一覧に表示されます。保存後は公開対象になります。

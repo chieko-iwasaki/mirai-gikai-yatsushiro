@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { siteConfig } from "@/config/site.config";
 
 const operations = [
   {
@@ -15,14 +16,13 @@ const operations = [
     support: "退任・後任交代・再選・再就任を記録",
     details:
       "人物IDと過去の活動を維持して、現職と歴代の表示を切り替えます。新しい人は先にプロフィールで登録し、公式出典・就退任日・期数を確認します。同じ人の再選・再就任は既存人物を選びます。",
-    note: "保存すると公開対象が変わります。未来日の予約はできません。退任日は在任最終日、新任は翌日以降です。導入前の議員の就任日は未確認で、公式資料で確定できます。市長の資料は確認済み任期の開催日で振り分けます。",
+    note: `保存すると公開対象が変わります。未来日の予約はできません。退任日は在任最終日、新任は翌日以降です。導入前の議員の就任日は未確認で、公式資料で確定できます。${siteConfig.mayorLabel}の資料は確認済み任期の開催日で振り分けます。`,
   },
   {
     href: "/mayor-profile",
-    label: "市長プロフィール",
-    support: "現職・歴代市長の編集と新しい人物の登録",
-    details:
-      "氏名、ふりがな、生年月日、写真URL、市長室の公式URL、紹介文・経歴・基本方針を編集します。就任日・期数は任期管理で登録します。一覧の5つの柱はプレビューを確認してください。",
+    label: `${siteConfig.mayorLabel}プロフィール`,
+    support: `現職・歴代${siteConfig.mayorLabel}の編集と新しい人物の登録`,
+    details: `氏名、ふりがな、生年月日、写真URL、${siteConfig.mayorLabel}室の公式URL、紹介文・経歴・基本方針を編集します。就任日・期数は任期管理で登録します。一覧の5つの柱はプレビューを確認してください。`,
     note: "新規人物の登録だけでは一覧に掲載されません。就任を別途登録してください。既存人物の保存は公開に反映されます。別人への氏名の上書きは禁止です。提案理由と記者会見の本文・公開日・NEWは変更しません。",
   },
   {
@@ -59,7 +59,7 @@ const operations = [
   },
   {
     href: "/press-conferences",
-    label: "市長記者会見",
+    label: `${siteConfig.mayorLabel}記者会見`,
     support: "新規下書き・項目と発言の編集・公開",
     details:
       "開催日、タイトル、動画、発表・質疑、要約・詳細、配付資料URL、発言を手入力します。",
@@ -67,7 +67,7 @@ const operations = [
   },
   {
     href: "/mayor-proposals",
-    label: "市長提案理由",
+    label: `${siteConfig.mayorLabel}提案理由`,
     support: "本会議に紐付けて原文・要約・URLを編集",
     details:
       "新しい会期は先に「議事録要約」で本会議を追加し、その会議の提案理由を登録します。",
@@ -107,7 +107,8 @@ export function ManualUpdateGuide() {
           文章の手入力・保存・公開にはAIトークンを使用しません。出典を確認した文章を入力し、保存前の確認を行ってください。
         </p>
         <p className="text-sm text-muted-foreground">
-          トピックスの新規追加・出典編集、議員紹介、市長プロフィールの手動更新を整備。未対応の項目は下に明記しています。
+          トピックスの新規追加・出典編集、議員紹介、{siteConfig.mayorLabel}
+          プロフィールの手動更新を整備。未対応の項目は下に明記しています。
         </p>
       </header>
       <section className="space-y-4">

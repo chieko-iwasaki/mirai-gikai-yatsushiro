@@ -76,7 +76,7 @@ export function MayorDetailContent({
         className="inline-flex items-center gap-2 text-sm font-semibold text-mirai-text-secondary hover:text-mirai-text"
       >
         <ArrowLeft aria-hidden="true" className="size-4" />
-        市長・議員紹介へ戻る
+        {siteConfig.mayorLabel}・議員紹介へ戻る
       </Link>
 
       {localPreview && (
@@ -94,14 +94,16 @@ export function MayorDetailContent({
           {siteConfig.cityName}
         </p>
         <h1 className="mt-2 text-2xl font-bold text-mirai-text">
-          {former ? "歴代市長紹介" : "市長紹介"}
+          {former
+            ? `歴代${siteConfig.mayorLabel}紹介`
+            : `${siteConfig.mayorLabel}紹介`}
         </h1>
         <p className="mt-3 text-sm leading-6 text-mirai-text-secondary">
           {former
-            ? "退任した市長のプロフィールと在任中の資料を紹介します。プロフィールは退任時点の記録です。"
-            : "市長のプロフィール、議会への提案理由、記者会見を紹介します。"}
+            ? `退任した${siteConfig.mayorLabel}のプロフィールと在任中の資料を紹介します。プロフィールは退任時点の記録です。`
+            : `${siteConfig.mayorLabel}のプロフィール、議会への提案理由、記者会見を紹介します。`}
         </p>
-        <nav aria-label="市長紹介の目次" className="mt-5">
+        <nav aria-label={`${siteConfig.mayorLabel}紹介の目次`} className="mt-5">
           <ul className="flex flex-wrap gap-2 text-sm">
             {[
               ["#profile", "プロフィール"],
@@ -127,14 +129,14 @@ export function MayorDetailContent({
             id="mayor-profile-heading"
             className="border-l-4 border-brand pl-3 text-xl font-bold text-mirai-text"
           >
-            市長プロフィール
+            {siteConfig.mayorLabel}プロフィール
           </h2>
           <div className="mt-4 rounded-lg border border-mirai-border bg-card p-5 sm:p-6">
             <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
               <Avatar className="size-36 shrink-0 sm:size-48">
                 <AvatarImage src={imageUrl ?? undefined} alt="" />
                 <AvatarFallback className="bg-brand-light text-2xl text-mirai-text">
-                  {mayorName?.slice(0, 1) ?? "市"}
+                  {mayorName?.slice(0, 1) ?? siteConfig.municipalityKind}
                 </AvatarFallback>
               </Avatar>
               <div className="min-w-0">
@@ -216,7 +218,7 @@ export function MayorDetailContent({
               id="mayor-personal-links-heading"
               className="border-l-4 border-brand pl-3 text-xl font-bold text-mirai-text"
             >
-              市長本人の日々の発信・活動報告はこちら
+              {siteConfig.mayorLabel}本人の日々の発信・活動報告はこちら
             </h2>
             <ul className="mt-4 flex flex-wrap gap-3">
               {personalLinks.map((item) => (
@@ -245,7 +247,7 @@ export function MayorDetailContent({
             href="/politicians/history"
             className="ml-1 text-primary underline"
           >
-            歴代市長・元議員を見る
+            歴代{siteConfig.mayorLabel}・元議員を見る
           </Link>
         </p>
 
@@ -255,10 +257,11 @@ export function MayorDetailContent({
               id="mayor-proposals-heading"
               className="text-xl font-bold text-mirai-text"
             >
-              市議会への提案理由
+              {siteConfig.councilShortLabel}への提案理由
             </h2>
             <p className="mt-2 text-sm leading-6 text-mirai-text-secondary">
-              定例会などで市長が説明した提案理由の要点を紹介します（
+              定例会などで{siteConfig.mayorLabel}
+              が説明した提案理由の要点を紹介します（
               {siteConfig.records.since}からの記録のみ掲載しており、
               {siteConfig.records.before}の記録は掲載していません）。
             </p>

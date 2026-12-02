@@ -24,7 +24,11 @@ const fields = [
   { key: "start_date", label: "就任日", type: "date" },
   { key: "term_number", label: "期数", type: "number" },
   { key: "image_url", label: "顔写真URL", type: "url" },
-  { key: "official_url", label: "公式の市長室URL", type: "url" },
+  {
+    key: "official_url",
+    label: `公式の${siteConfig.mayorLabel}室URL`,
+    type: "url",
+  },
   { key: "homepage", label: "個人公式HP URL", type: "url" },
   { key: "blog_url", label: "ブログURL", type: "url" },
   { key: "sns_x", label: "X（旧Twitter）URL", type: "url" },
@@ -112,13 +116,13 @@ export function MayorProfileForm({
       setConfirmed(false);
       setMessage(
         saved.id
-          ? "市長プロフィールを保存しました。公開サイトの更新対象になりました。"
+          ? `${siteConfig.mayorLabel}プロフィールを保存しました。公開サイトの更新対象になりました。`
           : "人物を登録しました。「交代と任期履歴」で就任を登録すると一覧に掲載されます。"
       );
       setError(result.warning ?? "");
     } catch (error) {
       console.error("Mayor profile form error:", error);
-      setError("市長プロフィールを保存できませんでした");
+      setError(`${siteConfig.mayorLabel}プロフィールを保存できませんでした`);
     } finally {
       setSubmitting(false);
     }
@@ -168,7 +172,7 @@ export function MayorProfileForm({
         </Button>
         {preview && (
           <section
-            aria-label="保存前の市長プロフィール"
+            aria-label={`保存前の${siteConfig.mayorLabel}プロフィール`}
             className="space-y-4 rounded-lg border bg-card p-5"
           >
             <div className="flex items-center gap-4">
@@ -213,7 +217,7 @@ export function MayorProfileForm({
                 rel="noopener noreferrer"
                 className="underline"
               >
-                {siteConfig.cityName}公式サイトの市長室を見る
+                {siteConfig.cityName}公式サイトの{siteConfig.mayorLabel}室を見る
               </a>
             )}
             <section

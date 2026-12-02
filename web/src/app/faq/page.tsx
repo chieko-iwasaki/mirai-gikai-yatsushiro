@@ -25,7 +25,8 @@ const buildFaqs = (siteName: string): FaqItem[] => [
     answer: (
       <>
         {siteConfig.siteDescription}
-        。議案の情報収集や解説にAIを活用し、市民の皆さまが議会の動向を把握しやすくすることを目的としています。
+        。議案の情報収集や解説にAIを活用し、{siteConfig.residentShortLabel}
+        の皆さまが議会の動向を把握しやすくすることを目的としています。
       </>
     ),
   },
@@ -70,7 +71,8 @@ const buildFaqs = (siteName: string): FaqItem[] => [
     answer: (
       <>
         このサイトは、{siteConfig.records.since}
-        からの記録をもとに掲載しています。市議会の会議や議案だけでなく、議員や市長の情報も対象です。
+        からの記録をもとに掲載しています。{siteConfig.councilShortLabel}
+        の会議や議案だけでなく、議員や{siteConfig.mayorLabel}の情報も対象です。
         {siteConfig.records.before}
         の記録は掲載していません。それより前の情報は、
         <Link
@@ -144,7 +146,8 @@ const buildFaqs = (siteName: string): FaqItem[] => [
     answer: (
       <>
         議事録や議案の内容などをＡＩで分析しながら、暮らしに身近な記事をＡＩが作成したものから、開発者が選定しています。
-        なお、記事の中の市民の声などはＡＩが想定されるものを生成しています。{" "}
+        なお、記事の中の{siteConfig.residentShortLabel}
+        の声などはＡＩが想定されるものを生成しています。{" "}
       </>
     ),
   },

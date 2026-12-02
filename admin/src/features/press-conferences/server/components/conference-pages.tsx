@@ -2,6 +2,7 @@ import "server-only";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site.config";
 import { requireAdmin } from "@/features/auth/server/lib/auth-server";
 import { SelectField } from "@/features/content-management/client/components/edit-field";
 import { ListPagination } from "@/features/content-management/server/components/list-pagination";
@@ -30,7 +31,8 @@ export async function ConferenceList({ search }: { search: ListSearchParams }) {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">記者会見</h1>
       <p className="text-muted-foreground">
-        市長の発表・質疑・動画・配付資料を管理します。まず下書きを作成し、内容を確認してから公開します。
+        {siteConfig.mayorLabel}
+        の発表・質疑・動画・配付資料を管理します。まず下書きを作成し、内容を確認してから公開します。
       </p>
       <Button asChild>
         <Link href="/press-conferences/new">新しい会見を追加</Link>

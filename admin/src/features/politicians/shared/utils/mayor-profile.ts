@@ -1,6 +1,7 @@
 import { parsePoliticianBirthDate } from "@mirai-gikai/shared/politicians/birth-date";
 import type { Database } from "@mirai-gikai/supabase";
 import { z } from "zod";
+import { siteConfig } from "@/config/site.config";
 import {
   dateInput,
   httpUrl,
@@ -27,7 +28,11 @@ const SNS_KEYS = [
 ] as const;
 
 const baseMayorFields = {
-  name: z.string().trim().min(1, "市長の氏名を入力してください").max(200),
+  name: z
+    .string()
+    .trim()
+    .min(1, `${siteConfig.mayorLabel}の氏名を入力してください`)
+    .max(200),
   name_kana: optionalText,
   birth_date: optionalText.refine(
     (value) => value === null || parsePoliticianBirthDate(value) !== null,

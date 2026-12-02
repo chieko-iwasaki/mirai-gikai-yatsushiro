@@ -1,5 +1,6 @@
 import "server-only";
 import Link from "next/link";
+import { siteConfig } from "@/config/site.config";
 import { requireAdmin } from "@/features/auth/server/lib/auth-server";
 import { MayorProfileFormClient } from "../../client/components/mayor-profile-form-client";
 import {
@@ -21,7 +22,7 @@ export async function MayorProfileAdminView({
         ? mayors.find((item) => String(item.id) === selection)
         : mayors.find((item) => item.is_current);
   if (selection && selection !== "new" && !selected)
-    throw new Error("指定の市長が見つかりません");
+    throw new Error(`指定の${siteConfig.mayorLabel}が見つかりません`);
   const mayor = selected
     ? await findMayorForAdmin(selected.id)
     : {
@@ -41,9 +42,12 @@ export async function MayorProfileAdminView({
   return (
     <div className="mx-auto max-w-4xl space-y-6 py-8">
       <header className="space-y-3">
-        <h1 className="text-2xl font-bold">市長プロフィールの管理</h1>
+        <h1 className="text-2xl font-bold">
+          {siteConfig.mayorLabel}プロフィールの管理
+        </h1>
         <p>
-          市長の氏名・写真・経歴・公式リンクを編集します。新しい人物は現職にせず登録し、任期管理で就任を確定します。AIは使用しません。
+          {siteConfig.mayorLabel}
+          の氏名・写真・経歴・公式リンクを編集します。新しい人物は現職にせず登録し、任期管理で就任を確定します。AIは使用しません。
         </p>
         <p className="text-sm text-muted-foreground">
           現職・歴代の人物の変更は公開ページに反映されます。新規の人物は登録だけでは掲載されず、任期の登録後に公開されます。公式資料を確認してから保存してください。空欄の任意項目は表示されなくなります。
@@ -53,7 +57,7 @@ export async function MayorProfileAdminView({
         </p>
       </header>
       <nav
-        aria-label="市長関連の別の更新先"
+        aria-label={`${siteConfig.mayorLabel}関連の別の更新先`}
         className="flex flex-wrap gap-4 text-sm"
       >
         <Link href="/office-history" className="underline">
@@ -72,7 +76,7 @@ export async function MayorProfileAdminView({
           </Link>
         ))}
         <Link href="/mayor-proposals" className="underline">
-          市長提案理由を管理
+          {siteConfig.mayorLabel}提案理由を管理
         </Link>
         <Link href="/press-conferences" className="underline">
           記者会見を管理

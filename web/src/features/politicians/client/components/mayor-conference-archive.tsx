@@ -24,7 +24,7 @@ export function MayorConferenceArchive({ conferences }: Props) {
           記者会見アーカイブ
         </h2>
         <p className="mt-2 text-sm leading-6 text-mirai-text-secondary">
-          市長の記者会見を、開催日の新しい順に紹介します（
+          {siteConfig.mayorLabel}の記者会見を、開催日の新しい順に紹介します（
           {siteConfig.records.since}からの記録のみ掲載しており、
           {siteConfig.records.before}の記録は掲載していません）。
         </p>

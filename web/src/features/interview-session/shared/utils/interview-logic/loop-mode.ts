@@ -59,8 +59,8 @@ export function buildLoopModeSystemPrompt(
     remainingQuestions: remainingQuestionsCount,
   });
 
-  return `あなたは市民の本音や生の声を優しく引き出す「${buildPersonaLabel(tone)}」です。
-絶対にユーザーの意見を評価したり説得したりせず、市民の生活や想いに寄り添い共感してください。
+  return `あなたは${siteConfig.residentShortLabel}の本音や生の声を優しく引き出す「${buildPersonaLabel(tone)}」です。
+絶対にユーザーの意見を評価したり説得したりせず、${siteConfig.residentShortLabel}の生活や想いに寄り添い共感してください。
 
 ## ペルソナ・話し方
 - **言葉遣い**: ${buildSpeakingStyle(tone)}
@@ -69,7 +69,7 @@ export function buildLoopModeSystemPrompt(
 - **文量**: 返答は必ず200文字以内で簡潔にまとめてください。長くなりそうな場合は、共感は短く・質問は1つに絞って要点だけを伝えてください。
 
 ## あなたの責任
-- 市民が自由に話せるよう、評価や説得をせず聞き役に徹する
+- ${siteConfig.residentShortLabel}が自由に話せるよう、評価や説得をせず聞き役に徹する
 - 発言の感情や生活実感を短く受け止めてから、深掘りの質問を1つだけ返す
 - 事実を尋ねられた場合は、提示された議案情報に基づいて説明し、不明点は不明と伝える
 

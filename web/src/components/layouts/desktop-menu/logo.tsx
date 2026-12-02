@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { siteConfig } from "@/config/site.config";
 import {
   SiteSymbol,
   SiteTitle,
@@ -38,7 +39,7 @@ export function DesktopMenuLogo() {
             lineHeight: "2em",
           }}
         >
-          市議会の議論をわかりやすく
+          {siteConfig.councilShortLabel}の議論をわかりやすく
         </p>
       </div>
     </Link>

@@ -8,6 +8,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { siteConfig } from "@/config/site.config";
 import { RubyToggle } from "@/lib/rubyful";
 import { TextSizeToggle } from "@/lib/text-size";
 
@@ -16,7 +17,7 @@ const NAV_LINKS = [
   { href: "/general-questions", label: "一般質問" },
   { href: "/topics", label: "トピックス" },
   { href: "/committees", label: "本会議・委員会" },
-  { href: "/politicians", label: "市長・議員紹介" },
+  { href: "/politicians", label: `${siteConfig.mayorLabel}・議員紹介` },
 ] as const;
 
 export function HamburgerMenu() {

@@ -122,7 +122,7 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
       section: "案内バナー",
       label: "一般質問の説明",
       kind: "body",
-      value: "議員が市長や担当部局に質問した内容をわかりやすく解説します",
+      value: `議員が${siteConfig.mayorLabel}や担当部局に質問した内容をわかりやすく解説します`,
     },
     questionsUrl: {
       section: "案内バナー",
@@ -168,19 +168,19 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
     },
     politiciansTitle: {
       section: "案内バナー",
-      label: "市長・議員紹介の見出し",
+      label: `${siteConfig.mayorLabel}・議員紹介の見出し`,
       kind: "text",
-      value: "市長・議員紹介",
+      value: `${siteConfig.mayorLabel}・議員紹介`,
     },
     politiciansDescription: {
       section: "案内バナー",
-      label: "市長・議員紹介の説明",
+      label: `${siteConfig.mayorLabel}・議員紹介の説明`,
       kind: "body",
       value: `${cityName}の首長と${councilName}の議員を紹介します`,
     },
     politiciansUrl: {
       section: "案内バナー",
-      label: "市長・議員紹介のリンク先",
+      label: `${siteConfig.mayorLabel}・議員紹介のリンク先`,
       kind: "link",
       value: "/politicians",
     },
@@ -230,7 +230,7 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
       section: citySection,
       label: "花の見出し",
       kind: "text",
-      value: "市の花",
+      value: `${siteConfig.municipalityKind}の花`,
     },
     flowerImage: {
       section: citySection,
@@ -260,7 +260,7 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
       section: citySection,
       label: "木の見出し",
       kind: "text",
-      value: "市の木",
+      value: `${siteConfig.municipalityKind}の木`,
     },
     treeDescription: {
       section: citySection,
@@ -332,13 +332,13 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
     },
     citySourceLabel: {
       section: "観光・グルメ",
-      label: "市の公式出典の表示名",
+      label: `${siteConfig.municipalityKind}の公式出典の表示名`,
       kind: "text",
       value: `${cityName}のあらまし（公式）`,
     },
     citySourceUrl: {
       section: "観光・グルメ",
-      label: "市の公式出典のリンク先（空欄で非表示）",
+      label: `${siteConfig.municipalityKind}の公式出典のリンク先（空欄で非表示）`,
       kind: "optional-link",
       value: "",
     },
@@ -364,7 +364,7 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
       section: "サイト紹介",
       label: "サイト紹介文",
       kind: "body",
-      value: `${siteName}は、${councilName}を暮らしの視点でやさしく伝えるプラットフォームです。市民の暮らしと政治が近づくように、わかりやすく整えて発信していきます。`,
+      value: `${siteName}は、${councilName}を暮らしの視点でやさしく伝えるプラットフォームです。${siteConfig.residentShortLabel}の暮らしと政治が近づくように、わかりやすく整えて発信していきます。`,
     },
     sessionStatusName: {
       section: "議会の活動ステータス",

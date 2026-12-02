@@ -23,7 +23,7 @@ const TERMS_MARKDOWN = `本サービスは、AIを活用したインタビュー
 
 ## 1. データの利用目的
 
-回答内容は、議案に関する論点整理、市民の声の分析、およびサービス改善の参考として利用されます。
+回答内容は、議案に関する論点整理、${siteConfig.residentShortLabel}の声の分析、およびサービス改善の参考として利用されます。
 
 ## 2. 個人情報の取り扱い
 
@@ -144,7 +144,8 @@ export function InterviewConsentModal({
             に利用します。
           </p>
           <p className="text-sm font-bold leading-[22px]">
-            対話内容は保存され、AI処理と市民の声の整理に利用されます。本名・住所・連絡先など、個人を特定できる情報は入力しないでください。
+            対話内容は保存され、AI処理と{siteConfig.residentShortLabel}
+            の声の整理に利用されます。本名・住所・連絡先など、個人を特定できる情報は入力しないでください。
           </p>
           <div className="space-y-2">
             <Label htmlFor="interview-nickname">ニックネーム（任意）</Label>
