@@ -7,9 +7,10 @@ import {
   LegalSectionTitle,
 } from "@/components/layouts/legal-page-layout";
 import { siteConfig } from "@/config/site.config";
+import { getSiteAppearance } from "@/features/site-appearance/server/loaders/get-site-appearance";
 
 export const metadata: Metadata = {
-  title: `よくあるご質問 | ${siteConfig.siteName}`,
+  title: `よくあるご質問`,
   description: `${siteConfig.siteName}に関するよくあるご質問`,
 };
 
@@ -18,9 +19,9 @@ type FaqItem = {
   answer: React.ReactNode;
 };
 
-const faqs: FaqItem[] = [
+const buildFaqs = (siteName: string): FaqItem[] => [
   {
-    question: `${siteConfig.siteName}とは何ですか？`,
+    question: `${siteName}とは何ですか？`,
     answer: (
       <>
         {siteConfig.siteDescription}
@@ -32,7 +33,7 @@ const faqs: FaqItem[] = [
     question: "チームみらいの公式サービスですか？",
     answer: (
       <>
-        いいえ、{siteConfig.siteName}
+        いいえ、{siteName}
         はチームみらいの公式サービスではありません。「チームみらい」が開発・公開した「みらい議会」をベースに、有志が独自に運営している非公式サービスです。
         <br />
         ご意見・不具合等は、チームみらい公式ではなく、開発者（
@@ -158,11 +159,13 @@ const faqs: FaqItem[] = [
   },
 ];
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const { siteTitle } = await getSiteAppearance();
+  const faqs = buildFaqs(siteTitle);
   return (
     <LegalPageLayout
       title="よくあるご質問"
-      description={`${siteConfig.siteName}に関するよくあるご質問をまとめています。`}
+      description={`${siteTitle}に関するよくあるご質問をまとめています。`}
       className="pt-24 md:pt-12"
     >
       <Container className="space-y-10">

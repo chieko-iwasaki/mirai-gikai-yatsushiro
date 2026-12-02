@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${question.questioner_name} 議員の一般質問 | ${siteConfig.siteName}`,
+    title: `${question.questioner_name} 議員の一般質問`,
     description: question.summary ?? undefined,
   };
 }

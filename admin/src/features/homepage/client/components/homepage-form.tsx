@@ -8,6 +8,7 @@ import {
   homepageKeys,
   parseHomepageContent,
 } from "@mirai-gikai/shared/homepage/content";
+import { isBrandColor } from "@mirai-gikai/shared/homepage/brand-palette";
 import { resolveCouncilActivityStatus } from "@mirai-gikai/shared/homepage/session-status";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -210,6 +211,25 @@ export function HomepageForm({
                         value={form[key]}
                         onChange={(event) => change(key, event.target.value)}
                       />
+                    ) : field.kind === "color" ? (
+                      <div className="flex items-center gap-3">
+                        <input
+                          type="color"
+                          aria-label={`${field.label}（色の選択）`}
+                          value={
+                            isBrandColor(form[key]) ? form[key] : "#d97792"
+                          }
+                          onChange={(event) => change(key, event.target.value)}
+                          className="h-10 w-14 cursor-pointer rounded border"
+                        />
+                        <Input
+                          id={`home-${key}`}
+                          value={form[key]}
+                          placeholder="#d97792"
+                          onChange={(event) => change(key, event.target.value)}
+                          className="max-w-40"
+                        />
+                      </div>
                     ) : field.kind === "date" ? (
                       <Input
                         id={`home-${key}`}
@@ -374,6 +394,15 @@ export function HomepageForm({
                               ) : (
                                 "最新会期へ自動設定"
                               )
+                            ) : field.kind === "color" ? (
+                              <span className="inline-flex items-center gap-2">
+                                <span
+                                  aria-hidden="true"
+                                  className="inline-block size-5 rounded border"
+                                  style={{ backgroundColor: preview[key] }}
+                                />
+                                {preview[key]}
+                              </span>
                             ) : (
                               preview[key]
                             )}

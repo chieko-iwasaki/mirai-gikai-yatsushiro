@@ -1,8 +1,8 @@
 import "server-only";
 import { createAdminClient } from "@mirai-gikai/supabase";
 import { unstable_noStore } from "next/cache";
-import Image from "next/image";
 import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
+import { SiteSymbol } from "@/features/site-appearance/client/components/site-symbol";
 import { formatDateJST } from "@/lib/utils/date";
 
 export async function InformationSection() {
@@ -15,17 +15,11 @@ export async function InformationSection() {
         id="information-heading"
         className="flex items-center gap-2 text-2xl font-bold text-mirai-text"
       >
-        <Image
-          src="/illustrations/site-symbol.svg"
-          alt=""
-          width={44}
-          height={40}
-          className="h-10 w-11 shrink-0"
-        />
+        <SiteSymbol className="h-10 w-11 shrink-0" />
         information
       </h2>
       <div
-        className="h-48 sm:h-56 overflow-y-auto rounded-xl border border-pink-300 bg-pink-100 p-5 sm:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="h-48 sm:h-56 overflow-y-auto rounded-xl border border-home-hero-border bg-home-hero-base p-5 sm:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to focus and scroll this region.
         tabIndex={0}
         role="region"

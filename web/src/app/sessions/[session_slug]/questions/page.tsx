@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props) {
   }
 
   return {
-    title: `${session.name}の一般質問 | ${siteConfig.siteName}`,
+    title: `${session.name}の一般質問`,
     description: `${session.name}で行われた一般質問の一覧です。議員が知事・局長に直接質問した内容をわかりやすく解説します。`,
   };
 }

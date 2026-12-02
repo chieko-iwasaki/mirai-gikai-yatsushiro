@@ -1,4 +1,5 @@
 import { siteConfig } from "../config/site-config";
+import { DEFAULT_BRAND_COLOR, isBrandColor } from "./brand-palette";
 
 type Field = {
   section: string;
@@ -10,12 +11,18 @@ type Field = {
     | "link"
     | "optional-link"
     | "optional-text"
-    | "date";
+    | "date"
+    | "color";
   value: string;
 };
 
 /** 画像の既定値（自治体ごとに管理画面から差し替える） */
 export const HOMEPAGE_PLACEHOLDER_IMAGE = "/img/placeholder-photo.png";
+
+/** サイトのシンボル（ヘッダー・フッター・お知らせ見出しに表示）の既定画像 */
+export const DEFAULT_SITE_SYMBOL = "/illustrations/site-symbol.svg";
+
+const APPEARANCE_SECTION = "サイト全体の見た目";
 
 export type HomepageMunicipality = {
   siteName: string;
@@ -51,6 +58,24 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
   const citySection = `${cityName}紹介`;
 
   return {
+    siteTitle: {
+      section: APPEARANCE_SECTION,
+      label: "サイトの表示名（ヘッダー・ブラウザのタブ・フッターなど）",
+      kind: "text",
+      value: siteName,
+    },
+    siteSymbol: {
+      section: APPEARANCE_SECTION,
+      label: "シンボル画像（ヘッダー左の小さな絵。正方形に近いPNG・WebP推奨）",
+      kind: "image",
+      value: DEFAULT_SITE_SYMBOL,
+    },
+    brandColor: {
+      section: APPEARANCE_SECTION,
+      label: "サイト全体の色（ボタン・見出し・背景のもとになる1色）",
+      kind: "color",
+      value: DEFAULT_BRAND_COLOR,
+    },
     heroBadge: {
       section: "メイン画像・文章",
       label: "肩書き",
@@ -437,8 +462,8 @@ export function parseHomepageContent(input: unknown): HomepageContent {
     if (typeof raw !== "string")
       throw new Error(`${field.label}は文字列で入力してください`);
     const value = raw.trim();
-    // 画像を空にした場合は、公開ページが壊れないよう標準画像に戻す
-    if (!value && field.kind === "image") {
+    // 画像・色を空にした場合は、公開ページが壊れないよう標準のものに戻す
+    if (!value && (field.kind === "image" || field.kind === "color")) {
       content[key] = homepageDefaults[key];
       continue;
     }
@@ -462,6 +487,9 @@ export function parseHomepageContent(input: unknown): HomepageContent {
       throw new Error(
         `${field.label}はYYYY-MM-DD形式（例: 2026-11-30）で入力してください`
       );
+    }
+    if (field.kind === "color" && !isBrandColor(value)) {
+      throw new Error(`${field.label}は #RRGGBB 形式で指定してください`);
     }
     if (
       value &&

@@ -15,7 +15,7 @@ import { NewPostBadge } from "@/features/new-posts/client/components/new-post-pr
 import { siteConfig } from "@/config/site.config";
 
 export const metadata = {
-  title: `本会議詳細 | ${siteConfig.siteName}`,
+  title: `本会議詳細`,
 };
 
 interface PlenarySessionDetailPageProps {

@@ -14,6 +14,10 @@ import { siteConfig } from "@/config/site.config";
 describe("editable homepage rendering", () => {
   it("uses every editable field on its intended public surface", () => {
     for (const key of homepageKeys) {
+      // サイト全体の見た目（表示名・シンボル・色）はトップ本体ではなく共通レイアウトで使う
+      if (key === "siteTitle" || key === "siteSymbol" || key === "brandColor") {
+        continue;
+      }
       if (key === "sessionStatusStartDate" || key === "sessionStatusEndDate") {
         const sessionContent = {
           ...homepageDefaults,

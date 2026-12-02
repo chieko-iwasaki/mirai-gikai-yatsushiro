@@ -6,6 +6,7 @@ import { ExternalLink, Github } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site.config";
+import { SiteTitle } from "@/features/site-appearance/client/components/site-symbol";
 import { LinkButton } from "./link-button";
 
 export function About({
@@ -37,7 +38,7 @@ export function About({
             </p>
           </div>
 
-          <details className="group rounded-xl border border-pink-300 bg-pink-100 p-4 text-sm text-mirai-text-secondary">
+          <details className="group rounded-xl border border-home-hero-border bg-home-hero-base p-4 text-sm text-mirai-text-secondary">
             <summary className="cursor-pointer list-none text-sm font-bold leading-snug text-home-about-title">
               みらいぎかいっちの目的とポリシー
               <span className="mt-0.5 block text-xs sm:text-sm">
@@ -152,7 +153,8 @@ export function About({
                 height: 25,
               }}
             >
-              {siteConfig.siteName}とは
+              <SiteTitle />
+              とは
             </LinkButton>
           )}
 

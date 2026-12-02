@@ -13,7 +13,7 @@ import {
 describe("homepage content", () => {
   it("accepts every existing field and preserves the initial content", () => {
     expect(parseHomepageContent(homepageDefaults)).toEqual(homepageDefaults);
-    expect(homepageKeys).toHaveLength(52);
+    expect(homepageKeys).toHaveLength(55);
   });
   it("derives default texts from siteConfig without municipality literals", () => {
     expect(homepageDefaults.heroBadge).toContain(siteConfig.cityName);
@@ -72,6 +72,20 @@ describe("homepage content", () => {
       heroImage: "",
     });
     expect(result.heroImage).toBe(homepageDefaults.heroImage);
+  });
+  it("サイト名・シンボル・色の既定値があり、色は #RRGGBB だけ受け付ける", () => {
+    expect(homepageDefaults.siteTitle).toBeTruthy();
+    expect(homepageDefaults.siteSymbol).toBe("/illustrations/site-symbol.svg");
+    expect(
+      parseHomepageContent({ ...homepageDefaults, brandColor: "#2266cc" })
+        .brandColor
+    ).toBe("#2266cc");
+    expect(
+      parseHomepageContent({ ...homepageDefaults, brandColor: "" }).brandColor
+    ).toBe(homepageDefaults.brandColor);
+    expect(() =>
+      parseHomepageContent({ ...homepageDefaults, brandColor: "blue" })
+    ).toThrow();
   });
   it("accepts empty object (old DB data) and fills defaults for missing fields", () => {
     const result = parseHomepageContent({});

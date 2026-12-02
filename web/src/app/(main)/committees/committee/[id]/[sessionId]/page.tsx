@@ -15,7 +15,7 @@ import { NewPostBadge } from "@/features/new-posts/client/components/new-post-pr
 import { siteConfig } from "@/config/site.config";
 
 export const metadata = {
-  title: `セッション詳細 | ${siteConfig.siteName}`,
+  title: `セッション詳細`,
 };
 
 interface SessionDetailPageProps {

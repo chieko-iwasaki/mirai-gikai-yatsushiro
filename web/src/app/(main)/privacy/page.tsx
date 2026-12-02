@@ -7,18 +7,20 @@ import {
   LegalSectionTitle,
 } from "@/components/layouts/legal-page-layout";
 import { siteConfig } from "@/config/site.config";
+import { getSiteAppearance } from "@/features/site-appearance/server/loaders/get-site-appearance";
 
 export const metadata: Metadata = {
-  title: `プライバシーポリシー | ${siteConfig.siteName}`,
+  title: `プライバシーポリシー`,
   description: `${siteConfig.siteName}のプライバシーポリシー`,
 };
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const { siteTitle } = await getSiteAppearance();
   return (
     <LegalPageLayout
       className="bg-transparent"
       title="プライバシーポリシー"
-      description={`${siteConfig.siteName}における個人情報の取り扱いについてご説明します。`}
+      description={`${siteTitle}における個人情報の取り扱いについてご説明します。`}
     >
       <Container className="space-y-8">
         <section className="space-y-4">

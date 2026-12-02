@@ -2,6 +2,7 @@ import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site.config";
 import type { ComingSoonBill } from "@/features/bills/shared/types";
+import { SiteTitle } from "@/features/site-appearance/client/components/site-symbol";
 import { Card, CardContent } from "../ui/card";
 
 interface ComingSoonSectionProps {
@@ -17,7 +18,8 @@ export function ComingSoonSection({ bills }: ComingSoonSectionProps) {
           これから掲載される議案
         </h2>
         <p className="text-xs text-mirai-text-secondary">
-          {siteConfig.siteName}は、順次更新されていきます
+          <SiteTitle />
+          は、順次更新されていきます
         </p>
       </div>
 

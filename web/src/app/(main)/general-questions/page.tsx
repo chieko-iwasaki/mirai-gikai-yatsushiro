@@ -7,7 +7,7 @@ import { loadGeneralQuestions } from "@/features/general-questions/server/loader
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: `一般質問 | ${siteConfig.siteName}`,
+  title: `一般質問`,
   description: `${siteConfig.councilName}の一般質問を、暮らしに関わるテーマ別・議員別の一問一答形式でわかりやすく確認できます。`,
 };
 

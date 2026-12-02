@@ -9,6 +9,10 @@ import { DifficultySelector } from "@/features/bill-difficulty/client/components
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { InterviewHeaderActions } from "@/features/interview-session/client/components/interview-header-actions";
 import {
+  SiteSymbol,
+  SiteTitle,
+} from "@/features/site-appearance/client/components/site-symbol";
+import {
   isInterviewPage,
   shouldShowDifficultySelector,
 } from "@/lib/page-layout-utils";
@@ -34,13 +38,7 @@ export function HeaderClient({ difficultyLevel }: HeaderClientProps) {
               className="flex min-w-0 items-center gap-1 sm:gap-2"
               aria-label="ホーム"
             >
-              <Image
-                src="/illustrations/site-symbol.svg"
-                alt=""
-                width={44}
-                height={40}
-                className="h-7 w-8 shrink-0 sm:h-10 sm:w-11"
-              />
+              <SiteSymbol className="h-7 w-8 shrink-0 sm:h-10 sm:w-11" />
               {siteConfig.features.showTeamMiraiSection && (
                 <Image
                   src="/img/logo.svg"
@@ -50,7 +48,7 @@ export function HeaderClient({ difficultyLevel }: HeaderClientProps) {
                 />
               )}
               <div className="text-xs max-[360px]:text-[10px] sm:text-base font-bold leading-tight sm:whitespace-nowrap">
-                {siteConfig.siteName}
+                <SiteTitle />
               </div>
             </Link>
           </div>

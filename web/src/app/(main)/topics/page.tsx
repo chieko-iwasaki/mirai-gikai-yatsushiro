@@ -5,7 +5,7 @@ import { getPublishedArticlesWithVoices } from "@/features/bills/server/loaders/
 import { siteConfig } from "@/config/site.config";
 
 export const metadata = {
-  title: `トピックス | ${siteConfig.siteName}`,
+  title: `トピックス`,
 };
 
 export default async function TopicsPage() {
