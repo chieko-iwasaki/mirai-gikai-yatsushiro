@@ -26,6 +26,8 @@ export type SiteConfigEnv = {
   councilBaseUrl?: string;
   councilBillsDetailUrl?: string;
   interviewTone?: string;
+  recordsSince?: string;
+  recordsBefore?: string;
 };
 
 function pick(value: string | undefined, fallback: string): string {
@@ -128,6 +130,15 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
     /** AIインタビュー（聞き役AI）の口調設定。NEXT_PUBLIC_INTERVIEW_TONE で切り替え */
     interviewTone,
     /**
+     * 記録の掲載範囲の注記（議員・市長・会見・FAQなどに表示）
+     * since: 掲載開始 例「令和8年」 / before: 掲載しない期間 例「令和7年以前」
+     * サイトの運用開始に合わせて NEXT_PUBLIC_RECORDS_SINCE / NEXT_PUBLIC_RECORDS_BEFORE で変更する
+     */
+    records: {
+      since: pick(env.recordsSince, "令和8年"),
+      before: pick(env.recordsBefore, "令和7年以前"),
+    },
+    /**
      * AI機能の有効/無効設定
      * 本番環境のコスト管理のため、機能ごとにオン/オフを切り替えられます。
      */
@@ -157,6 +168,8 @@ export const siteConfig = createSiteConfig({
   councilBaseUrl: process.env.NEXT_PUBLIC_COUNCIL_BASE_URL,
   councilBillsDetailUrl: process.env.NEXT_PUBLIC_COUNCIL_BILLS_URL,
   interviewTone: process.env.NEXT_PUBLIC_INTERVIEW_TONE,
+  recordsSince: process.env.NEXT_PUBLIC_RECORDS_SINCE,
+  recordsBefore: process.env.NEXT_PUBLIC_RECORDS_BEFORE,
 });
 
 export type SiteConfig = typeof siteConfig;

@@ -18,7 +18,9 @@ export function PressConferenceList({ pressConferences }: Props) {
         <p className="text-sm text-mirai-text-secondary">
           {siteConfig.cityName}
           {siteConfig.mayorLabel}
-          と記者のやりとりを紹介します（令和8年からの記録のみ掲載しており、令和7年以前の記録は掲載していません）。
+          と記者のやりとりを紹介します（{siteConfig.records.since}
+          からの記録のみ掲載しており、{siteConfig.records.before}
+          の記録は掲載していません）。
         </p>
       </div>
 
