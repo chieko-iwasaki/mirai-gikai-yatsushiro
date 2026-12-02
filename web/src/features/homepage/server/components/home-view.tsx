@@ -21,7 +21,10 @@ import { getNextCouncilSession } from "@/features/council-sessions/server/loader
 import { getLatestSessionWithQuestions } from "@/features/general-questions/server/loaders/get-latest-session-with-questions";
 import { getLatestSessionWithBills } from "@/features/bills/server/loaders/get-latest-session-with-bills";
 import { hasPublishedMeetings } from "@/features/committee-minutes/server/loaders/has-published-meetings";
-import { homepageDefaults } from "@mirai-gikai/shared/homepage/content";
+import {
+  homepageDefaults,
+  isCitySectionVisible,
+} from "@mirai-gikai/shared/homepage/content";
 import { InformationSection } from "@/features/information/server/components/information-section";
 import { getJapanTime } from "@/lib/utils/date";
 import {
@@ -222,7 +225,9 @@ export async function HomeView() {
       )}
 
       <Container>
-        <CityIntroduction content={content} />
+        {isCitySectionVisible(content) && (
+          <CityIntroduction content={content} />
+        )}
 
         {/* みらい議会とは セクション */}
 

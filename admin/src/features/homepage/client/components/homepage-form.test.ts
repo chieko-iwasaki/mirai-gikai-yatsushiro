@@ -64,7 +64,7 @@ function preview() {
 }
 
 function confirmAndSave() {
-  fireEvent.click(screen.getByRole("checkbox"));
+  fireEvent.click(screen.getByRole("checkbox", { name: /確認しました/ }));
   fireEvent.click(
     screen.getByRole("button", { name: "トップページを保存して反映" })
   );
@@ -133,7 +133,7 @@ describe("homepage editor", () => {
     });
     preview();
     expect(screen.getByRole("alert").textContent).toContain("https");
-    expect(screen.queryByRole("checkbox")).toBeNull();
+    expect(screen.queryByRole("checkbox", { name: /確認しました/ })).toBeNull();
   });
   it("uploads only on explicit request and does not publish on upload", async () => {
     const { saves, uploads } = setup();

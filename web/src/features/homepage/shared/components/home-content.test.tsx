@@ -27,6 +27,8 @@ describe("editable homepage rendering", () => {
           "operatorContactUrl",
           "councilBaseUrl",
           "councilBillsUrl",
+          // 表示/非表示のスイッチ（true/false）は文言ではないので対象外
+          "citySectionVisible",
         ].includes(key)
       ) {
         continue;

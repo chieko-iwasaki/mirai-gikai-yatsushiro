@@ -6,6 +6,7 @@ import {
   homepageDefaults,
   homepageGuide,
   homepageKeys,
+  isCitySectionVisible,
   isHomepageUrl,
   parseHomepageContent,
   parseHomepageRevision,
@@ -14,7 +15,7 @@ import {
 describe("homepage content", () => {
   it("accepts every existing field and preserves the initial content", () => {
     expect(parseHomepageContent(homepageDefaults)).toEqual(homepageDefaults);
-    expect(homepageKeys).toHaveLength(64);
+    expect(homepageKeys).toHaveLength(65);
   });
   it("derives default texts from siteConfig without municipality literals", () => {
     expect(homepageDefaults.heroBadge).toContain(siteConfig.cityName);
@@ -91,6 +92,26 @@ describe("homepage content", () => {
         ...homepageDefaults,
         sessionStatusStartDate: "2026/11/30",
       })
+    ).toThrow();
+  });
+  it("「まちの紹介」の表示スイッチは既定で表示、true/false 以外は受け付けない", () => {
+    expect(homepageDefaults.citySectionVisible).toBe("true");
+    expect(isCitySectionVisible(homepageDefaults)).toBe(true);
+    const hidden = parseHomepageContent({
+      ...homepageDefaults,
+      citySectionVisible: "false",
+    });
+    expect(hidden.citySectionVisible).toBe("false");
+    expect(isCitySectionVisible(hidden)).toBe(false);
+    // 空欄や古いデータ（項目なし）は「表示」のまま
+    expect(
+      parseHomepageContent({ ...homepageDefaults, citySectionVisible: "" })
+        .citySectionVisible
+    ).toBe("true");
+    const { citySectionVisible: _removed, ...old } = homepageDefaults;
+    expect(isCitySectionVisible(parseHomepageContent(old))).toBe(true);
+    expect(() =>
+      parseHomepageContent({ ...homepageDefaults, citySectionVisible: "no" })
     ).toThrow();
   });
   it("アイコン・共有画像・運営者・議会URLの既定値があり、リンクは空欄にできる", () => {

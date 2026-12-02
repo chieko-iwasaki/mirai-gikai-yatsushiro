@@ -13,6 +13,7 @@ type Field = {
     | "optional-text"
     | "date"
     | "optional-date"
+    | "toggle"
     | "color";
   value: string;
 };
@@ -253,6 +254,12 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
       label: "予算ビューのリンク先（空欄で非表示）",
       kind: "optional-link",
       value: "",
+    },
+    citySectionVisible: {
+      section: citySection,
+      label: `トップページに「${cityName}紹介」（花・木・観光・グルメなど）を表示する`,
+      kind: "toggle",
+      value: "true",
     },
     cityBadge: {
       section: citySection,
@@ -520,6 +527,14 @@ export function parseHomepageContent(input: unknown): HomepageContent {
       content[key] = homepageDefaults[key];
       continue;
     }
+    // 表示/非表示のスイッチは "true" / "false" だけを受け付ける（空欄は既定の「表示」）
+    if (field.kind === "toggle") {
+      if (value && value !== "true" && value !== "false") {
+        throw new Error(`${field.label}は表示する／しないのどちらかを選んでください`);
+      }
+      content[key] = value || homepageDefaults[key];
+      continue;
+    }
     const limit =
       field.kind === "body"
         ? 5000
@@ -568,6 +583,13 @@ export function parseHomepageRevision(value: unknown): number {
     throw new Error("更新番号が不正です。再読み込みしてください");
   }
   return value;
+}
+
+/** トップページの「まちの紹介」（このまちのこと）を表示するか。既定は表示 */
+export function isCitySectionVisible(
+  content: Pick<HomepageContent, "citySectionVisible">
+): boolean {
+  return content.citySectionVisible !== "false";
 }
 
 export function homepageGuide(

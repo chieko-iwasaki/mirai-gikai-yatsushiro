@@ -230,6 +230,21 @@ export function HomepageForm({
                           className="max-w-40"
                         />
                       </div>
+                    ) : field.kind === "toggle" ? (
+                      <div className="flex items-center gap-2">
+                        <Checkbox
+                          id={`home-${key}`}
+                          checked={form[key] !== "false"}
+                          onCheckedChange={(checked) =>
+                            change(key, checked === true ? "true" : "false")
+                          }
+                        />
+                        <span className="text-sm">
+                          {form[key] !== "false"
+                            ? "表示する"
+                            : "表示しない（トップページから消えます）"}
+                        </span>
+                      </div>
                     ) : field.kind === "optional-date" ? (
                       <Input
                         id={`home-${key}`}
@@ -391,8 +406,17 @@ export function HomepageForm({
                                 >
                                   {preview[key]}
                                 </a>
-                              ) : (
+                              ) : key === "questionsUrl" ||
+                                key === "billsUrl" ? (
                                 "最新会期へ自動設定"
+                              ) : (
+                                "なし（表示しません）"
+                              )
+                            ) : field.kind === "toggle" ? (
+                              preview[key] === "false" ? (
+                                "表示しない"
+                              ) : (
+                                "表示する"
                               )
                             ) : field.kind === "color" ? (
                               <span className="inline-flex items-center gap-2">
