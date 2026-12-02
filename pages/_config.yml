@@ -1,0 +1,33 @@
+title: みらい議会 自治体テンプレート
+description: 自治体議会の情報サイトを、はじめての人でも公開・運営できるマニュアル
+lang: ja
+
+# 公開先のURL（フォークして自分のサイトにする場合は、この2行を自分のものに変える）
+url: https://shiosasa.github.io
+baseurl: /mirai-gikai-template
+
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
+  - jekyll-seo-tag
+
+color_scheme: light
+search_enabled: true
+heading_anchors: true
+back_to_top: true
+back_to_top_text: "ページの先頭へ戻る"
+
+# ページ内の目次は、章（##）だけを並べる
+kramdown:
+  input: GFM
+  toc_levels: 2..2
+
+aux_links:
+  "GitHubで見る":
+    - "https://github.com/shiosasa/mirai-gikai-template"
+aux_links_new_tab: true
+
+footer_content: >-
+  このサイトは、チームみらいが開発した「みらい議会」をもとにしたテンプレートの紹介です。
+  政党チームみらいが運営しているものではありません。ライセンスは AGPL-3.0 です。
