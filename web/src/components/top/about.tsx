@@ -17,7 +17,8 @@ export function About({
 }: {
   content?: HomepageContent;
 }) {
-  const { operatorName, operatorContactUrl, brandName } = useSiteAppearance();
+  const { operatorName, operatorContactUrl, brandName, sourceCodeUrl } =
+    useSiteAppearance();
   return (
     <div className="py-10">
       <div className="flex flex-col gap-4">
@@ -85,14 +86,11 @@ export function About({
                   AIを使って情報を整理しています。正確な情報は
                   {siteConfig.councilName}の公式資料をご確認ください。
                 </li>
-                {siteConfig.externalLinks.github && (
+                {sourceCodeUrl && (
                   <li>
                     <strong>GitHub：</strong>
                     本サイトのソースコードはGitHub（
-                    {siteConfig.externalLinks.github.replace(
-                      /^https?:\/\//,
-                      ""
-                    )}
+                    {sourceCodeUrl.replace(/^https?:\/\//, "")}
                     ）にて公開しています。
                   </li>
                 )}
@@ -123,14 +121,14 @@ export function About({
               </>
             )}
             <div className="flex flex-wrap gap-2">
-              {siteConfig.externalLinks.github && (
+              {sourceCodeUrl && (
                 <Button
                   asChild
                   variant="outline"
                   className="h-auto w-fit rounded-full px-5 py-2.5"
                 >
                   <a
-                    href={siteConfig.externalLinks.github}
+                    href={sourceCodeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2"

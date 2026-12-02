@@ -25,6 +25,7 @@ describe("editable homepage rendering", () => {
           "ogpImage",
           "operatorName",
           "operatorContactUrl",
+          "sourceCodeUrl",
           "councilBaseUrl",
           "councilBillsUrl",
           // 表示/非表示のスイッチ（true/false）は文言ではないので対象外

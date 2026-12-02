@@ -10,7 +10,7 @@ import { buildPrimaryLinks, policyLinks } from "./footer.config";
 
 export function Footer() {
   const pathname = usePathname();
-  const { siteTitle } = useSiteAppearance();
+  const { siteTitle, sourceCodeUrl } = useSiteAppearance();
 
   if (isInterviewPage(pathname)) {
     return null;
@@ -22,7 +22,10 @@ export function Footer() {
         {siteConfig.features.showTeamMiraiSection && (
           <FooterLogoSection siteTitle={siteTitle} />
         )}
-        <FooterPrimaryLinks siteTitle={siteTitle} />
+        <FooterPrimaryLinks
+          siteTitle={siteTitle}
+          sourceCodeUrl={sourceCodeUrl}
+        />
         <FooterPolicies />
         <FooterDisclaimer />
         {siteConfig.features.showTeamMiraiSection && <FooterCopyright />}
@@ -47,7 +50,13 @@ function FooterLogoSection({ siteTitle }: { siteTitle: string }) {
   );
 }
 
-function FooterPrimaryLinks({ siteTitle }: { siteTitle: string }) {
+function FooterPrimaryLinks({
+  siteTitle,
+  sourceCodeUrl,
+}: {
+  siteTitle: string;
+  sourceCodeUrl: string;
+}) {
   return (
     <nav aria-label="主要リンク" className="w-full mb-5">
       <ul
@@ -56,7 +65,7 @@ function FooterPrimaryLinks({ siteTitle }: { siteTitle: string }) {
       md:flex-row md:justify-center md:gap-5
       "
       >
-        {buildPrimaryLinks(siteTitle).map((link) => (
+        {buildPrimaryLinks(siteTitle, sourceCodeUrl).map((link) => (
           <li key={link.label}>
             <Link
               href={link.href}

@@ -15,7 +15,7 @@ import {
 describe("homepage content", () => {
   it("accepts every existing field and preserves the initial content", () => {
     expect(parseHomepageContent(homepageDefaults)).toEqual(homepageDefaults);
-    expect(homepageKeys).toHaveLength(65);
+    expect(homepageKeys).toHaveLength(66);
   });
   it("derives default texts from siteConfig without municipality literals", () => {
     expect(homepageDefaults.heroBadge).toContain(siteConfig.cityName);

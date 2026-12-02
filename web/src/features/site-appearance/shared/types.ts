@@ -19,4 +19,6 @@ export type SiteAppearance = {
   councilBaseUrl: string;
   /** 議会の議案・議決結果ページのURL（空ならリンクなし） */
   councilBillsUrl: string;
+  /** ソースコード（GitHub）のURL（空ならリンクなし） */
+  sourceCodeUrl: string;
 };

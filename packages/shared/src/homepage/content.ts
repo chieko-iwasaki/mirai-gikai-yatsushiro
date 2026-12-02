@@ -114,6 +114,13 @@ export function createHomepageFields(municipality: HomepageMunicipality) {
       kind: "optional-link",
       value: siteConfig.councilBillsDetailUrl,
     },
+    sourceCodeUrl: {
+      section: OPERATION_SECTION,
+      label:
+        "ソースコード（GitHub）のURL。TOPとフッターに表示（AGPLの条件のため、フォーク先のURLにしてください。空欄でリンクなし）",
+      kind: "optional-link",
+      value: siteConfig.externalLinks.github,
+    },
     heroBadge: {
       section: "メイン画像・文章",
       label: "肩書き",

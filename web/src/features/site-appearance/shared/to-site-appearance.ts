@@ -16,5 +16,6 @@ export function toSiteAppearance(content: HomepageContent): SiteAppearance {
     operatorContactUrl: content.operatorContactUrl,
     councilBaseUrl: content.councilBaseUrl,
     councilBillsUrl: content.councilBillsUrl,
+    sourceCodeUrl: content.sourceCodeUrl,
   };
 }

@@ -13,7 +13,10 @@ export type FooterPolicyLink = {
 };
 
 /** サイト名の変更に追従させるため、表示名を受け取って組み立てる */
-export function buildPrimaryLinks(siteTitle: string): FooterLink[] {
+export function buildPrimaryLinks(
+  siteTitle: string,
+  sourceCodeUrl: string
+): FooterLink[] {
   return [
     {
       label: "TOP",
@@ -29,11 +32,11 @@ export function buildPrimaryLinks(siteTitle: string): FooterLink[] {
           },
         ]
       : []),
-    ...(siteConfig.externalLinks.github
+    ...(sourceCodeUrl
       ? [
           {
             label: "GitHub",
-            href: siteConfig.externalLinks.github,
+            href: sourceCodeUrl,
             external: true,
           },
         ]
