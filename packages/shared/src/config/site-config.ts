@@ -49,7 +49,12 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
   const mayorLabel = municipalityKind === "県" ? "知事" : `${municipalityKind}長`;
   const interviewTone: InterviewToneConfig = localizeTone(
     resolveInterviewTone(env.interviewTone),
-    { resident: residentLabel, councilName, cityName }
+    {
+      resident: residentLabel,
+      residentShort: `${municipalityKind}民`,
+      councilName,
+      cityName,
+    }
   );
 
   return {

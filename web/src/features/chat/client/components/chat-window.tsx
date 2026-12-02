@@ -155,7 +155,7 @@ function ChatMessages({
       {status === "submitted" && (
         <div className="flex items-center gap-2.5 p-3.5 bg-emerald-50/70 border border-emerald-200/60 rounded-2xl w-fit text-sm text-emerald-950 animate-pulse">
           <Loader2 className="w-4 h-4 text-emerald-600 animate-spin shrink-0" />
-          <span>AIが回答を考えちょるよ（回答を生成中）...</span>
+          <span>{siteConfig.interviewTone.chatGeneratingLabel}</span>
         </div>
       )}
       {status === "error" && (

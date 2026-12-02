@@ -73,7 +73,8 @@ export function About({
                 </li>
                 <li>
                   <strong>対話の活用：</strong>
-                  インタビュー内容は、市政への提言や公開データとして活用する場合があります。
+                  インタビュー内容は、{siteConfig.municipalityKind}
+                  政への提言や公開データとして活用する場合があります。
                 </li>
                 <li>
                   <strong>情報の正確性：</strong>

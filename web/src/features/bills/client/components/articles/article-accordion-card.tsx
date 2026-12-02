@@ -5,6 +5,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site.config";
 import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import type { BillArticle, TopicSourceRef } from "../../../shared/types";
 import { getCategoryLabel } from "../../../shared/utils/article-category";
@@ -310,7 +311,7 @@ export function ArticleAccordionCard({ article }: ArticleAccordionCardProps) {
             href={`/bills/${article.interview_bill_id}/interview`}
             className="block w-full bg-brand text-white rounded-lg py-2 text-sm font-semibold hover:opacity-90 transition text-center"
           >
-            💬 これどう思う？話してみらん？
+            💬 {siteConfig.interviewTone.talkButtonLabel}
           </Link>
         </div>
       )}
