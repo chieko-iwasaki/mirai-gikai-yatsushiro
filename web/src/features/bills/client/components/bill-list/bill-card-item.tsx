@@ -6,7 +6,6 @@ import {
   ChevronUp,
   ExternalLink,
   Info,
-  MessageSquareText,
   Sparkles,
   ThumbsUp,
 } from "lucide-react";
@@ -305,28 +304,6 @@ export function BillCard({ bill, onOpenAiModal }: BillCardProps) {
             <ChevronDown aria-hidden="true" className="size-4" />
           )}
         </Button>
-        {onOpenAiModal ? (
-          <Button
-            type="button"
-            size="sm"
-            onClick={() => onOpenAiModal(bill)}
-            className="gap-1.5 bg-brand text-xs font-bold text-white hover:bg-brand/90"
-          >
-            <MessageSquareText aria-hidden="true" className="size-4" />
-            {siteConfig.interviewTone.talkButtonLabel}
-          </Button>
-        ) : (
-          <Button
-            asChild
-            size="sm"
-            className="gap-1.5 bg-brand text-xs font-bold text-white hover:bg-brand/90"
-          >
-            <Link href={`/bills/${bill.id}`}>
-              <MessageSquareText aria-hidden="true" className="size-4" />
-              {siteConfig.interviewTone.talkButtonLabel}
-            </Link>
-          </Button>
-        )}
       </CardFooter>
     </Card>
   );
