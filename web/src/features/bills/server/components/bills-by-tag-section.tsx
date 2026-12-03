@@ -12,8 +12,30 @@ export function BillsByTagSection({ billsByTag }: BillsByTagSectionProps) {
 
   return (
     <div className="flex flex-col gap-12">
+      {/* テーマ選択タブ（選ぶとそのテーマの議案まで移動） */}
+      <nav
+        aria-label="テーマから議案を探す"
+        className="sticky top-[88px] z-20"
+      >
+        <div className="flex gap-2 overflow-x-auto rounded-2xl bg-white/95 p-2 shadow-sm backdrop-blur">
+          {billsByTag.map(({ tag }) => (
+            <a
+              key={tag.id}
+              href={`#theme-${tag.id}`}
+              className="shrink-0 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-[13px] font-bold text-black transition hover:bg-brand hover:text-white"
+            >
+              {tag.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
       {billsByTag.map(({ tag, bills }) => (
-        <section key={tag.id} className="flex flex-col gap-6">
+        <section
+          key={tag.id}
+          id={`theme-${tag.id}`}
+          className="flex flex-col gap-6 scroll-mt-44"
+        >
           {/* タグヘッダー */}
           <div className="flex flex-col gap-1.5">
             <h2 className="text-[22px] font-bold text-black leading-[1.48]">
