@@ -170,8 +170,8 @@ export function createSiteConfig(env: SiteConfigEnv = {}) {
      * 本番環境のコスト管理のため、機能ごとにオン/オフを切り替えられます。
      */
     features: {
-      /** AIチャット機能（議案への質問・テキスト選択からの質問）*/
-      aiChat: true,
+      /** AIチャット機能（議案への質問・テキスト選択からの質問）※八代版では無効化（2026-12-05 本人判断で削除。AI Gateway のカード登録をしないため） */
+      aiChat: false,
       /** AIインタビュー機能（議案当事者へのヒアリング）※八代版では無効化（意見募集ボタンは表示しない） */
       aiInterview: false,
       /**
