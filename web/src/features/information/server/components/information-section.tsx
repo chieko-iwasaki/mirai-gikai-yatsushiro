@@ -1,12 +1,12 @@
 import "server-only";
 import { createAdminClient } from "@mirai-gikai/supabase";
-import { unstable_noStore } from "next/cache";
+import { unstable_cache } from "next/cache";
 import { NewPostBadge } from "@/features/new-posts/client/components/new-post-provider";
 import { SiteSymbol } from "@/features/site-appearance/client/components/site-symbol";
+import { CACHE_TAGS } from "@/lib/cache-tags";
 import { formatDateJST } from "@/lib/utils/date";
 
 export async function InformationSection() {
-  unstable_noStore();
   const enabled = process.env.SITE_INFORMATION_ENABLED === "true";
   const entries = enabled ? await loadInformation() : null;
   return (
@@ -67,7 +67,13 @@ export async function InformationSection() {
   );
 }
 
-async function loadInformation() {
+const loadInformation = unstable_cache(
+  loadInformationFromDb,
+    ["site-information-entries"],
+  { revalidate: 300, tags: [CACHE_TAGS.SITE_INFORMATION] }
+  );
+
+async function loadInformationFromDb() {
   const { data, error } = await createAdminClient()
     .from("site_information")
     .select("id, title, body, published_at")
