@@ -1,4 +1,3 @@
-import { unstable_noStore } from "next/cache";
 import type { HomepageContent } from "@mirai-gikai/shared/homepage/content";
 import { resolveCouncilActivityStatus } from "@mirai-gikai/shared/homepage/session-status";
 import { siteConfig } from "@/config/site.config";
@@ -17,8 +16,6 @@ export function CurrentCouncilSession({
   nextSession: databaseNextSession,
   content,
 }: CurrentCouncilSessionProps) {
-  unstable_noStore();
-
   const status =
     content?.sessionStatusName || content?.sessionStatusCustomText
       ? resolveCouncilActivityStatus(content, new Date())
