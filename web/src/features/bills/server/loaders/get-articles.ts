@@ -23,13 +23,10 @@ import { findProposalTitles } from "../repositories/meeting-bill-filter";
  * 公開済みの記事（bill_articles）を最新順に取得
  */
 export async function getPublishedArticles(): Promise<BillArticle[]> {
-  if (process.env.TOPIC_PUBLICATION_ENABLED === "true") {
-    unstable_noStore();
-    return loadArticles(true);
-  }
-  return _getCachedArticles(false);
+  return _getCachedArticles(
+      process.env.TOPIC_PUBLICATION_ENABLED === "true"
+  );
 }
-
 export async function getPublishedArticlesWithVoices(): Promise<BillArticle[]> {
   unstable_noStore();
   // 記事と声の対応を古いキャッシュから復元しないよう、両方を毎回取得する。
