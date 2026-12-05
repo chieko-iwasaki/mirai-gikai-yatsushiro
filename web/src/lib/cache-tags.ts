@@ -3,6 +3,7 @@
  */
 export const CACHE_TAGS = {
   HOMEPAGE: "homepage",
+  SITE_INFORMATION: "site-information",
   BILLS: "bills",
   COUNCIL_SESSIONS: "council-sessions",
   DIET_SESSIONS: "diet-sessions",
