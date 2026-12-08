@@ -16,6 +16,8 @@ import { getPublishedArticles } from "@/features/bills/server/loaders/get-articl
 import { loadHomeData } from "@/features/bills/server/loaders/load-home-data";
 
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
+import { getActiveCouncilSession } from "@/features/council-sessions/server/loaders/get-active-council-session";
+import { getAllPastSessions } from "@/features/council-sessions/server/loaders/get-all-past-sessions";
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { getNextCouncilSession } from "@/features/council-sessions/server/loaders/get-next-council-session";
 import { getLatestSessionWithQuestions } from "@/features/general-questions/server/loaders/get-latest-session-with-questions";
@@ -26,6 +28,10 @@ import {
   isCitySectionVisible,
 } from "@mirai-gikai/shared/homepage/content";
 import { InformationSection } from "@/features/information/server/components/information-section";
+import {
+  CurrentSessionBillsHeading,
+  PastSessionsSection,
+} from "@/features/homepage/server/components/home-session-sections";
 import { getJapanTime } from "@/lib/utils/date";
 import {
   HomeCouncilHeading,
@@ -41,6 +47,9 @@ export async function HomeView() {
   let articles: Awaited<ReturnType<typeof getPublishedArticles>> = [];
   let currentSession: Awaited<ReturnType<typeof getCurrentCouncilSession>> =
     null;
+  let activeSession: Awaited<ReturnType<typeof getActiveCouncilSession>> =
+    null;
+  let pastSessions: Awaited<ReturnType<typeof getAllPastSessions>> = [];
   let nextSession: Awaited<ReturnType<typeof getNextCouncilSession>> = null;
   let latestQuestionsSlug: string | null = null;
   let latestBillsSlug: string | null = null;
@@ -84,6 +93,14 @@ export async function HomeView() {
     const next = await getNextCouncilSession(getJapanTime()).catch((e) => {
       console.error("[DEBUG] getNextCouncilSession error:", e);
       return null;
+    });
+    activeSession = await getActiveCouncilSession().catch((e) => {
+      console.error("[DEBUG] getActiveCouncilSession error:", e);
+      return null;
+    });
+    pastSessions = await getAllPastSessions().catch((e) => {
+      console.error("[DEBUG] getAllPastSessions error:", e);
+      return [];
     });
     const latestQuestions = await getLatestSessionWithQuestions().catch((e) => {
       console.error("[DEBUG] getLatestSessionWithQuestions error:", e);
@@ -206,6 +223,11 @@ export async function HomeView() {
         <Container>
           <div className="py-10">
             <main className="flex flex-col gap-16">
+              {/* いま審議中の議案（現在の会期の明示） */}
+              {activeSession && (
+                <CurrentSessionBillsHeading session={activeSession} />
+              )}
+
               {/* 注目の議案セクション */}
               {loadError ? (
                 <FeaturedBillSectionSkeleton />
@@ -220,6 +242,16 @@ export async function HomeView() {
                 <BillsByTagSection billsByTag={billsByTag} />
               )}
             </main>
+          </div>
+        </Container>
+      )}
+
+      {/* これまでの議会（過去の会期への入口） */}
+
+      {pastSessions.length > 0 && (
+        <Container>
+          <div className="pb-10">
+            <PastSessionsSection sessions={pastSessions} />
           </div>
         </Container>
       )}
